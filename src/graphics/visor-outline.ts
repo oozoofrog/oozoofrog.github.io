@@ -35,7 +35,7 @@ export function visorOutline(surface:T.BufferGeometry) {
     first.push(...edge.first.toArray());second.push(...edge.second.toArray());
   }
   const geometry=new T.InstancedBufferGeometry();
-  geometry.setAttribute("position",new T.Float32BufferAttribute([0,-4,0,1,-4,0,0,10,0,1,10,0],3));
+  geometry.setAttribute("position",new T.Float32BufferAttribute([0,-7,0,1,-7,0,0,13,0,1,13,0],3));
   geometry.setIndex([0,1,2,2,1,3]);
   for(const [name,values] of Object.entries({edgeStart:starts,edgeEnd:ends,firstNormal:first,secondNormal:second})){
     geometry.setAttribute(name,new T.InstancedBufferAttribute(new Float32Array(values),3));
@@ -43,7 +43,7 @@ export function visorOutline(surface:T.BufferGeometry) {
   geometry.instanceCount=starts.length/3;
   const material=new T.ShaderMaterial({
     transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
-    uniforms:{brushUnit:{value:paintingScale},pigment:{value:new T.Color(0x322a24)}},
+    uniforms:{brushUnit:{value:paintingScale},pigment:{value:new T.Color(0x181410)}},
     vertexShader:`
       attribute vec3 edgeStart,edgeEnd,firstNormal,secondNormal;
       uniform float brushUnit;
@@ -64,25 +64,40 @@ export function visorOutline(surface:T.BufferGeometry) {
         grainPoint=mix(edgeStart,edgeEnd,position.x);
         strokeOffset=position.y;
         gl_Position=mix(p,q,position.x);
-        gl_Position.xy+=scale*brushUnit*(strokeOffset*inward+.9*(2.*position.x-1.)*along);
+        gl_Position.xy+=scale*brushUnit*(strokeOffset*inward+1.15*(2.*position.x-1.)*along);
       }`,
     fragmentShader:`
       uniform vec3 pigment;
       varying vec3 grainPoint;
       varying float strokeOffset;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       void main(){
         vec3 p=grainPoint;
-        float drag=sin(dot(p,vec3(23.,31.,-17.)))+.45*sin(dot(p,vec3(71.,-57.,65.)));
-        float grain=sin(dot(p,vec3(183.,127.,-117.))+strokeOffset*.8);
-        float aa=clamp(fwidth(strokeOffset)*.52,.22,1.4);
-        float width=1.57+.59*drag+.32*grain;
-        float line=1.-smoothstep(width-aa,width+aa,abs(strokeOffset-.32-.42*drag));
-        float bristle=1.-smoothstep(.38,.38+aa,abs(strokeOffset-5.05-1.28*drag));
-        float load=smoothstep(-.8,.55,drag+.28*grain);
-        float stray=(1.-smoothstep(.36,.36+aa,abs(strokeOffset+2.75+.77*drag)))*smoothstep(.15,1.,drag);
-        float ink=max(max(line*(.55+.45*load),bristle*load*.94),stray*.80);
-        if(ink<.025)discard;
-        gl_FragColor=vec4(pigment,ink);
+        float drag=sin(dot(p,vec3(19.,27.,-15.)))+.52*sin(dot(p,vec3(63.,-49.,57.)));
+        float tooth=sin(dot(p,vec3(167.,113.,-103.))+strokeOffset*.95)*.55
+          +sin(dot(p,vec3(311.,-227.,193.))-strokeOffset*1.4)*.45;
+        float paper=.65+.35*hash(floor(p.xy*190.+strokeOffset*.7));
+        float aa=clamp(fwidth(strokeOffset)*.55,.22,1.3);
+        // Primary hand-inked nib stroke with dry-brush paper tooth along its edge
+        float mainCenter=.45+.62*drag;
+        float mainWidth=2.05+.78*drag+.46*tooth;
+        float mainLine=1.-smoothstep(mainWidth-aa,mainWidth+aa,abs(strokeOffset-mainCenter));
+        // Secondary inner sketch pass (double-line glass rim seen in original)
+        float innerCenter=5.6+1.45*drag+.40*sin(dot(p,vec3(41.,53.,-29.)));
+        float innerWidth=.95+.38*drag+.28*tooth;
+        float innerLoad=smoothstep(-.45,.65,sin(dot(p,vec3(13.,-19.,11.)))+.35*drag);
+        float innerLine=(1.-smoothstep(innerWidth-aa,innerWidth+aa,abs(strokeOffset-innerCenter)))*innerLoad;
+        // Occasional fine outer sketch pass
+        float outerCenter=-3.35-.95*drag;
+        float outerLoad=smoothstep(.05,.95,sin(dot(p,vec3(-23.,17.,29.)))+.30*tooth);
+        float outerLine=(1.-smoothstep(.65-aa,.65+aa,abs(strokeOffset-outerCenter)))*outerLoad;
+        float dry=smoothstep(-.85,.45,drag*.55+tooth*.45);
+        float ink=max(
+          mainLine*(.62+.38*dry)*(.78+.22*paper),
+          max(innerLine*.86*(.72+.28*paper),outerLine*.74*paper)
+        );
+        if(ink<.04)discard;
+        gl_FragColor=vec4(pigment,clamp(ink,0.,.96));
         #include <colorspace_fragment>
       }`,
   });

@@ -75,9 +75,10 @@ function contactMap() {
   map.channel = 1;
   return map;
 }
-// Sample pigment at the same physical scale on flats and slopes. Neither the
-// camera direction nor the outline of the source sheet is a texture coordinate.
-function terrain(map:T.Texture<HTMLImageElement>, orbitalMap:T.Texture) {
+// Sample pigment at the same physical scale on flats and slopes. Inside the
+// original painting footprint, blend in the exact painted lunar regolith and
+// rocks while extending seamlessly across the full viewport.
+function terrain(map:T.Texture<HTMLImageElement>, orbitalMap:T.Texture, originalGround:T.Texture) {
   const geo = new T.SphereGeometry(1,256,160);
   const p = geo.attributes.position;
   const coverage=new Float32Array(p.count);
@@ -88,9 +89,9 @@ function terrain(map:T.Texture<HTMLImageElement>, orbitalMap:T.Texture) {
     const x=lunarRadius*nx,z=lunarRadius*nz+terrainCentreZ;
     const y = surface(x,z,p.getY(i));
     p.setXYZ(i,x,y,z);
-    const relief=craterRelief(x,z),tone=T.MathUtils.clamp(1+1.9*relief,.66,1.12);
+    const relief=craterRelief(x,z),tone=T.MathUtils.clamp(1+1.2*relief,.76,1.08);
     coverage[i]=T.MathUtils.smoothstep(ny,.58,.84);
-    mineralColors.set([tone,tone,tone*(1-.15*relief)],3*i);
+    mineralColors.set([tone,tone,tone*(1-.10*relief)],3*i);
     contactUV[2*i]=(x+2)/4;
     contactUV[2*i+1]=1-(z+2)/4;
   }
@@ -98,16 +99,18 @@ function terrain(map:T.Texture<HTMLImageElement>, orbitalMap:T.Texture) {
   geo.setAttribute("uv1",new T.BufferAttribute(contactUV,2));
   geo.computeVertexNormals();
   geo.setAttribute("localCoverage",new T.BufferAttribute(coverage,1));
-  const material=new T.MeshLambertMaterial({map,aoMap:contactMap(),vertexColors:true});
+  const material=new T.MeshLambertMaterial({map,aoMap:contactMap(),aoMapIntensity:.28,vertexColors:true});
+  const cosElev=Math.cos(elevation),sinElev=Math.sin(elevation);
   material.onBeforeCompile=shader=>{
     shader.uniforms.orbitalMap={value:orbitalMap};
+    shader.uniforms.originalGround={value:originalGround};
     const varyings="varying vec3 groundPoint; varying vec3 groundNormal; varying float landingCoverage;";
     shader.vertexShader=shader.vertexShader.replace("#include <common>",
       "#include <common>\nattribute float localCoverage; "+varyings)
       .replace("#include <uv_vertex>",`#include <uv_vertex>
         groundPoint=position;groundNormal=normal;landingCoverage=localCoverage;`);
     shader.fragmentShader=shader.fragmentShader.replace("#include <common>",
-      "#include <common>\nuniform sampler2D orbitalMap; "+varyings)
+      "#include <common>\nuniform sampler2D orbitalMap; uniform sampler2D originalGround; "+varyings)
       .replace("#include <map_fragment>",`
         vec3 w=pow(abs(normalize(groundNormal)),vec3(4.0));
         w/=dot(w,vec3(1.0));
@@ -115,10 +118,24 @@ function terrain(map:T.Texture<HTMLImageElement>, orbitalMap:T.Texture) {
         vec4 soil=texture2D(map,groundPoint.zy/span)*w.x
                  +texture2D(map,groundPoint.xz/span)*w.y
                  +texture2D(map,groundPoint.xy/span)*w.z;
-        diffuseColor*=mix(texture2D(orbitalMap,vMapUv),soil,landingCoverage);`);
+        vec4 baseGround=mix(texture2D(orbitalMap,vMapUv),soil,landingCoverage);
+        float px=436.0+groundPoint.x/${scale};
+        float py=1036.0-(groundPoint.y*${cosElev}-groundPoint.z*${sinElev})/${scale};
+        vec2 origUv=vec2(px/1254.0,1.0-(py-754.0)/500.0);
+        float inFrame=step(0.0,origUv.x)*step(origUv.x,1.0)*step(0.0,origUv.y)*step(origUv.y,1.0);
+        vec4 orig=texture2D(originalGround,clamp(origUv,0.001,0.999));
+        float origMix=orig.a*inFrame*landingCoverage;
+        diffuseColor.rgb=mix(baseGround.rgb*vColor.rgb,orig.rgb,origMix);`)
+      .replace("#include <color_fragment>","")
+      .replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
+        totalEmissiveRadiance+=diffuseColor.rgb*0.76;`)
+      .replace("#include <lights_fragment_end>",`#include <lights_fragment_end>
+        reflectedLight.directDiffuse*=0.22;
+        reflectedLight.indirectDiffuse*=0.22;`);
   };
   const floor = new T.Mesh(geo,material);
   floor.userData.lunarGround=true;
+  floor.userData.noInk=true;
   floor.receiveShadow = true;
   return floor;
 }
@@ -131,9 +148,9 @@ export async function createLunarScene() {
     map.anisotropy = 4;
     return map;
   }
-  const surfaceRevision="?v=2";
-  const [frog,earthMap,moonMap,soil,paper,starMap,orbitalSoil,sheet] = await Promise.all([
-    loadAstronaut(),texture("earth",surfaceRevision),texture("moon"),texture("regolith",surfaceRevision),texture("paper",surfaceRevision),texture("stars"),texture("lunar-surface",surfaceRevision),texture("pigments"),
+  const surfaceRevision="?v=3";
+  const [frog,earthMap,moonMap,soil,originalGround,paper,starMap,orbitalSoil,sheet] = await Promise.all([
+    loadAstronaut(),texture("earth",surfaceRevision),texture("moon"),texture("regolith",surfaceRevision),texture("regolith-original",surfaceRevision),texture("paper",surfaceRevision),texture("stars"),texture("lunar-surface",surfaceRevision),texture("pigments"),
   ]);
   const paints=readReferencePaints(sheet);
   const scene = new T.Scene();
@@ -147,6 +164,7 @@ export async function createLunarScene() {
     return solid;
   }
   const earth = globe(earthMap,1147,-6,-7.5,611);
+  earth.userData.noInk=true;
   const moon = globe(moonMap,250,289,-4.6,84);
   paper.wrapS = paper.wrapT = T.MirroredRepeatWrapping;
   const sky=new T.SphereGeometry(48,96,64);
@@ -168,7 +186,7 @@ export async function createLunarScene() {
   const paperSky=new T.Mesh(sky,skyPaint);
   paperSky.userData.paperSky=true;scene.add(paperSky);
   soil.wrapS = soil.wrapT = T.MirroredRepeatWrapping;
-  scene.add(terrain(soil,orbitalSoil));
+  scene.add(terrain(soil,orbitalSoil,originalGround));
   const starField=new T.Group();
   scene.add(starField);
   let state=24951;
@@ -195,8 +213,11 @@ export async function createLunarScene() {
       const x=(lunarRadius-.1)*distance*Math.sin(angle),z=terrainCentreZ+(lunarRadius-.1)*distance*Math.cos(angle);
       const radius=.018+rand()**4*.15;
       // The original soil already carries its foreground stones in paint.
-      const r=radius*T.MathUtils.lerp(.1,1,T.MathUtils.smoothstep(Math.abs(x-.40),1.9,3.2));
-      marker.position.set(x,groundHeight(x,z)+r*.10,z);
+      const gy=groundHeight(x,z);
+      const px=436+x/scale,py=1036-(gy*Math.cos(elevation)-z*Math.sin(elevation))/scale;
+      const outsideDisk=T.MathUtils.smoothstep(Math.hypot(px-627,py-627),595,660);
+      const r=radius*outsideDisk;
+      marker.position.set(x,gy+r*.10,z);
       marker.rotation.set(rand()*.5,rand()*6,rand()*.5);
       marker.scale.set(r*(1+rand()),r*.74,r);
       marker.updateMatrix();rocks.setMatrixAt(i,marker.matrix);

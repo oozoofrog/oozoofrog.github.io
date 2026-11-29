@@ -51,7 +51,7 @@ export function createLunarSky(paints:ReferencePaints, arrivalStars:readonly Dra
   for(const [i,material] of [rust,ochre,linen].entries()){
     shape(lens,new T.TorusGeometry(.333+i*.012,.012-i*.002,8,80,Math.PI),material,0,-.035,-.022,1.41,1.19,1);
   }
-  const constellation=body(-135,376,-5.2);
+  const constellation=body(-245,376,-5.2);
   const points=[[-.77,-.25],[-.49,.06],[-.31,.29],[-.17,.12],[.17,.16],[.34,.38],[.53,.14],[.66,-.22]];
   const knots=points.map(([x,y],i)=>shape(constellation,sphere,i%3?slate:ochre,x,y,0,.036));
   const line=new T.Line(new T.BufferGeometry().setFromPoints(knots.map(n=>n.position)),
@@ -107,8 +107,8 @@ export function createLunarSky(paints:ReferencePaints, arrivalStars:readonly Dra
     disk.rotation.x=1.22-accent("blackHole")*.42;
     pair.forEach((star,i)=>star.position.set(.33*Math.cos(orbit+i*Math.PI),.14*Math.sin(orbit+i*Math.PI),.25*Math.sin(orbit+i*Math.PI)));
     knots.forEach((n,i)=>n.scale.setScalar(.032+.009*Math.sin(time*1.22+i*.8)+accent("constellation")*.043));
-    rocket.position.copy(paintingPoint(55+375*Math.sin(time*.091),75+79*Math.sin(time*.182),-3.9+.45*Math.cos(time*.091)));
-    rocket.rotation.z=-Math.atan2(375*Math.cos(time*.091),-158*Math.cos(time*.182));
+    rocket.position.copy(paintingPoint(-210+260*Math.sin(time*.091),95+65*Math.sin(time*.182),-3.9+.45*Math.cos(time*.091)));
+    rocket.rotation.z=-Math.atan2(260*Math.cos(time*.091),-130*Math.cos(time*.182));
     exhaust.scale.y=.82+.16*Math.sin(time*7)+accent("rocket")*2.2;
     exhaust.position.y=-.195-exhaust.scale.y*.10;
     visitor.position.copy(paintingPoint(1790+75*Math.sin(time*.16),680+24*Math.sin(time*.38),-2.2));

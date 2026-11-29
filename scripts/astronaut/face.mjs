@@ -35,8 +35,8 @@ function join(a,b,r){
 function headDistance(x,y,z){
   const skull=ellipsoid(x,y-1,z+13,171,88,138);
   const jaw=ellipsoid(x,y+26,z-28,150,73,134);
-  const brow=ellipsoid(Math.abs(x)-spacing+6,y-64,z-39,67,70,61);
-  return join(join(skull,jaw,22),brow,23);
+  const brow=ellipsoid(Math.abs(x)-spacing+3,y-63,z-31,65,69,50);
+  return join(join(skull,jaw,22),brow,20);
 }
 function direction(u,t){
   const a=(u-.5)*2*Math.PI,b=t*Math.PI;
@@ -46,7 +46,7 @@ function mouthHeight(a){
   return -17 - 6*Math.sin(a)**2 + 10*smooth(.7,1.7,Math.abs(a));
 }
 function nostril(x,y){
-  return Math.hypot((Math.abs(x)-23)/6.1,(y-39)/5.2);
+  return Math.hypot((Math.abs(x)-23.5)/5.8,(y-40.5)/4.8);
 }
 function headPoint(u,t){
   const [dx,dy,dz]=direction(u,t);
@@ -73,9 +73,9 @@ function blend(a,b,t){return a.map((v,i)=>mix(v,b[i],t));}
 function shade(color,amount){return color.map(v=>MathUtils.clamp(v*amount,0,255));}
 // Image-space guide for the mouth that is visible in the original three-quarter view.
 const lipGuide = [
-  [305,783],[350,792],[385,784],[419,762],[445,737],[462,721],[477,707],
-  [485,698],[490,692],[500,684],[510,676],[520,669],[530,664],[540,659],
-  [550,657],[560,655],[568,654],[575,656],[589,658],[604,668],[625,680],
+  [305,783],[350,792],[385,784],[419,762],[445,735],[462,720],[477,705.5],
+  [485,696.5],[490,691.5],[500,683.5],[510,675.5],[520,669],[530,663],
+  [540,659.5],[550,657],[560,654.5],[568,654.5],[575,655.5],[589,658],[604,668],[625,680],
 ];
 function paintedLip(x) {
   for(let i=1; i<lipGuide.length; i++){
@@ -96,16 +96,19 @@ function projectMuzzle(x,y,z) {
   // have different silhouettes in the reference three-quarter view.
   const cheekLift=(18+29*smooth(313,397,px))*(1-smooth(404,481,px));
   const chinDrop=12*smooth(458,503,px)*(1-smooth(529,581,px));
-  const noseInset=20*smooth(553,630,px)*smooth(593,655,py)*(1-smooth(676,730,py));
+  const noseInset=10*smooth(553,630,px)*smooth(593,655,py)*(1-smooth(676,730,py));
   return [px-noseInset,py+(chinDrop-cheekLift)*smooth(738,815,py),pz];
 }
 function lipDistance(angle,x,y,z) {
-  // Both mouth corners occupy the same latitude in the head's own frame.
-  // Transfer the painted near cheek to the far cheek across the sagittal plane.
+  // Follow the exact painted mouth across the visible front of the muzzle,
+  // and mirror the near cheek onto the hidden far side for turnaround symmetry.
+  const [sx,sy]=projectMuzzle(x,y,z);
   const near=-Math.abs(x);
-  const [sx,sy]=projectMuzzle(near,y,z);
-  const weight=mouthFacing(near,y,z)*(1-smooth(1.33,1.95,Math.abs(angle)));
-  return mix(y-mouthHeight(angle),paintedLip(sx)-sy,weight);
+  const [nx,ny]=projectMuzzle(near,y,z);
+  const front=mouthFacing(x,y,z)*(1-smooth(1.33,1.95,Math.abs(angle)));
+  const mirrored=mouthFacing(near,y,z)*(1-smooth(1.33,1.95,Math.abs(angle)));
+  const fallback=mix(y-mouthHeight(angle),paintedLip(nx)-ny,mirrored);
+  return mix(fallback,paintedLip(sx)-sy,front);
 }
 const head={
   name:'Continuous head, cheeks and throat',
@@ -113,52 +116,59 @@ const head={
   project:projectMuzzle,
   color(u,t,p,pixel){
     const [x,y,z]=p,a=(u-.5)*2*Math.PI,angle=Math.abs(a);
-    const [sx,sy]=screen(x,y,z);
+    const [sx,sy]=projectMuzzle(x,y,z);
     let green=headPaint(x,y,z,false,skinPaint(x+.49*z,-y+.23*z));
     const observed=pixel(sx,sy);
-    // Only borrow green brushwork for green skin. Ink contours belong to
-    // individual features and should never stretch onto the opposite cheek.
-    const greenMask=smooth(20,51,observed[1]-observed[2])*
-      (1-smooth(8,25,observed[0]-observed[1]))*
-      smooth(53,107,observed[1]);
-    const facing=smooth(.18,.8,(lateral.z*x/171+up.z*y/90+forward.z*z/140));
-    green=blend(green,observed,.80*greenMask*facing*(1-smooth(741,758,sy)));
+    // Borrow green brushwork for turnaround transitions around the visible face.
+    const greenMask=smooth(12,42,observed[1]-observed[2])*
+      (1-smooth(12,32,observed[0]-observed[1]))*
+      smooth(45,95,observed[1]);
+    const facing=smooth(.08,.65,(lateral.z*x/171+up.z*y/90+forward.z*z/140));
+    green=blend(green,observed,.92*greenMask*facing);
     const lip=lipDistance(a,x,y,z);
     const throat=1-smooth(-2.4,2.4,lip+88*smooth(1.24,2.42,angle));
     const cream=throat>0?headPaint(x,y,z,true,creamPaint(x+.49*z,-y+.23*z)):green;
     let color=blend(green,cream,throat);
     const corner=1-smooth(1.38,1.85,angle);
-    const crease=(1-smooth(.20,2.1,Math.abs(lip)))*corner;
-    color=blend(color,[67,59,38],crease*.83);
+    const crease=(1-smooth(.20,1.9,Math.abs(lip)))*corner*(1-.75*facing);
+    color=blend(color,[67,59,38],crease*.45);
     // The two nostrils sit on the upper muzzle either side of its midline.
-    if(z>80) color=blend(color,[36,34,23],1-smooth(.75,1.22,nostril(x,y)));
-    const light=1+.036*y/100+.028*z/145-.052*throat*(1-smooth(-92,-47,y));
-    return shade(color,light);
+    if(z>80) color=blend(color,[26,23,18],1-smooth(.65,1.15,nostril(x,y)));
+    const light=1+.028*y/100+.022*z/145-.035*throat*(1-smooth(-92,-47,y));
+    return shade(color,mix(light,1,facing));
   },
 };
 
 // A spherical oval cut into the green temple defines both the white of the
 // eye and the eyelid travel. Its sides meet at two fixed corner points.
-const lidSpan=1.45;
+const lidSpan=1.84;
+const eyeHeading=0;
 function eyeWindow(side,x,y,z){
-  const heading=side*.42,lon=Math.atan2(x,z)-heading;
+  const heading=side*eyeHeading,lon=Math.atan2(x,z)-heading;
   const arch=Math.sqrt(Math.max(0,1-(lon/lidSpan)**2));
   const lat=Math.asin(MathUtils.clamp(y,-1,1));
-  return Math.min(lidSpan-Math.abs(lon),1.10*arch+.06-lat,lat+.96*arch-.06);
+  return Math.min(lidSpan-Math.abs(lon),1.36*arch+.06-lat,lat+1.10*arch-.06);
 }
 function eyePoint(side,x,y,z,offset=0){
-  const rim=1.4*Math.exp(-((eyeWindow(side,x,y,z)+.02)**2)/.007)+offset;
-  return [side*spacing+(57+rim)*x,65+(63+rim)*y,64+(56+rim)*z];
+  const rim=1.1*Math.exp(-((eyeWindow(side,x,y,z)+.02)**2)/.007)+offset;
+  return [side*(spacing+2)+(62+rim)*x,65+(63+rim)*y,66+(59+rim)*z];
 }
 function eye(side){
   return {name:side<0?'Near eye':'Far eye',
+    side,
     point:(u,t)=>eyePoint(side,...direction(u,t)),
     color(u,t,p,pixel){
       const [x,y,z]=direction(u,t);
-      const white=pixel(349+14*x+5*z,667+16*y-3*x);
+      const [sx,sy]=faceToPainting(...p);
+      const swatch=pixel(358+12*x+4*z,666+14*y-3*x);
+      const observed=pixel(sx,sy);
+      const scleraLike=smooth(185,220,Math.min(observed[0],observed[1]))*
+        (1-smooth(38,62,observed[0]-observed[2]))*
+        (1-smooth(6,22,observed[2]-observed[0]));
+      const white=blend(swatch,observed,scleraLike);
       const opening=eyeWindow(side,x,y,z);
       const skin=skinPaint(p[0]+.49*p[2],-p[1]+.23*p[2]);
-      return shade(blend(skin,white,smooth(-.025,.025,opening)),.98+.025*y+.02*z);
+      return blend(skin,white,smooth(-.025,.025,opening));
     }};
 }
 function pupil(side){
@@ -208,9 +218,9 @@ function eyelid(side,lower=false){
   function blink(u,t,closed){
     const lon=(2*u-1)*lidSpan;
     const arch=Math.sqrt(Math.max(0,1-(lon/lidSpan)**2));
-    const high=.06+(lower?mix(-.94,-.27,closed):1.22)*arch;
-    const low=.06+(lower?-1.09:mix(1.045,-.28,closed))*arch;
-    const lat=mix(high,low,t),az=side*.42+lon,c=Math.cos(lat);
+    const high=.06+(lower?mix(-1.10,-.27,closed):1.40)*arch;
+    const low=.06+(lower?-1.18:mix(1.34,-.28,closed))*arch;
+    const lat=mix(high,low,t),az=side*eyeHeading+lon,c=Math.cos(lat);
     return eyePoint(side,c*Math.sin(az),Math.sin(lat),c*Math.cos(az),lower?3.05:3.25);
   }
   const name=(side<0?"Near ":"Far ")+(lower?"lower":"upper")+" eyelid";
@@ -222,7 +232,7 @@ function eyelid(side,lower=false){
       const p=blink(u,t,1);
       const c=skinPaint(p[0]+.37*p[2],-p[1]+.24*p[2]);
       const edge=lower?1-t:t;
-      return blend(c,[57,53,34],smooth(.955,.985,edge)*(.76+.12*Math.cos(58*u)));
+      return blend(c,[42,38,26],smooth(.955,.985,edge)*(.76+.12*Math.cos(58*u)));
     }};
 }
 // Sweep the lip seam along the actual indented muzzle. The short broad
@@ -241,21 +251,27 @@ const lipSeam={
       }
       latitude=(low+high)/2;lipRows.set(u,latitude);
     }
-    const width=(.0048+.0015*Math.sin(u*31)+.003*Math.exp(-(((Math.abs(angle)-1.48)/.07)**2)))*
+    const width=(.0033+.0010*Math.sin(u*31)+.0024*Math.exp(-(((Math.abs(angle)-1.48)/.07)**2)))*
       smooth(0,.022,Math.min(u,1-u));
     const p=headPoint(longitude,latitude+(2*t-1)*width);
     const lift=1+2.4/Math.hypot(...p);
     return p.map(v=>v*lift);
   },
   color(u,t,p,pixel){
-    const ink=39+8*Math.sin(23*u)+7*Math.cos(57*u+2*t);
-    const [px]=projectMuzzle(...p);
-    const observed=pixel(px,paintedLip(px)+(t-.5)*3);
+    const ink=34+8*Math.sin(23*u)+7*Math.cos(57*u+2*t);
+    const [px,py]=projectMuzzle(...p);
+    const observed=pixel(px,py);
     const native=mouthFacing(...p)*(1-smooth(1.2,1.6,Math.abs((2*u-1)*1.57)));
-    return blend([ink+9,ink+6,ink-7],observed,native*.90);
+    return blend([ink+7,ink+4,ink-6],observed,native);
   },
 };
 export const facialParts=[head,lipSeam,...[-1,1].flatMap(s=>[eye(s),pupil(s),eyelid(s),eyelid(s,true)])];
+export function headFeatureInk(u,p){
+  const [x,y,z]=p,a=(u-.5)*2*Math.PI;
+  const nearNostril=z>80?1-smooth(1.5,2.4,nostril(x,y)):0;
+  const nearLip=1-smooth(4,10,Math.abs(lipDistance(a,x,y,z)));
+  return Math.max(nearNostril,nearLip);
+}
 // Enlarge the sculpt about the chin. Keep the texture addresses in the original painting.
 export function faceToPainting(x,y,z){
   const [px,py,pz]=screen(x,y,z);

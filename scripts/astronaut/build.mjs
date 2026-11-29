@@ -11,7 +11,7 @@ import { pigmentSampler } from "./pigment.mjs";
 import { createRig, trouser, trouserGather } from "./rig.mjs";
 import { sleeve, cuppedHand, cheekFingers } from "./arms.mjs";
 import { parts, visor } from "./sculpt.mjs";
-import { facialParts, faceToPainting } from "./face.mjs";
+import { facialParts, faceToPainting, headFeatureInk } from "./face.mjs";
 import { paintingScale as size, elevation } from "../../src/graphics/painting-frame.mjs";
 import {suitPaint,serviceEnamel} from "./turnaround.mjs";
 import { referenceCoverage } from "./reference.mjs";
@@ -145,7 +145,7 @@ const tileW = 512,
   tileH = 448,
   columns = 4,
   atlasW = tileW * columns,
-  regularParts = [...parts,neckSeal,...arms,...legParts,...facialParts.slice(1)],
+  regularParts = [...parts,...arms,...legParts,...facialParts.slice(1)],
   headTop = tileH * Math.ceil(regularParts.length / columns),
   headHeight = tileH * 2,
   atlasH = headTop + headHeight;
@@ -156,11 +156,17 @@ const paints = {
   rubber:pigmentSampler("graphite"), skin:pigmentSampler("skin"),
 };
 function pixel(x, y) {
-  const index =
-    (clamp(Math.round(y - originY), 0, depthHeight - 1) * depthWidth +
-      clamp(Math.round(x - originX), 0, depthWidth - 1)) *
-    3;
-  return [source.data[index], source.data[index + 1], source.data[index + 2]];
+  const fx = clamp(x - originX, 0, depthWidth - 1);
+  const fy = clamp(y - originY, 0, depthHeight - 1);
+  const x0 = Math.floor(fx), y0 = Math.floor(fy);
+  const x1 = Math.min(x0 + 1, depthWidth - 1), y1 = Math.min(y0 + 1, depthHeight - 1);
+  const wx = fx - x0, wy = fy - y0;
+  const i00 = (y0 * depthWidth + x0) * 3, i10 = (y0 * depthWidth + x1) * 3;
+  const i01 = (y1 * depthWidth + x0) * 3, i11 = (y1 * depthWidth + x1) * 3;
+  const d = source.data;
+  return [0, 1, 2].map((c) =>
+    mix(mix(d[i00 + c], d[i10 + c], wx), mix(d[i01 + c], d[i11 + c], wx), wy),
+  );
 }
 function undercoat(part, u, t, nx, nz, x, y, z) {
   const brush = paints[part.pigment](x+.55*z,y-.30*z);
@@ -252,9 +258,9 @@ function geometry(part, uvAt) {
 }
 const painted = new T.MeshStandardMaterial({roughness:1,metalness:0});
 painted.name = "Original pigments";
-const faceInk = new T.MeshBasicMaterial({color:0x302b1c});
+const faceInk = new T.MeshBasicMaterial({color:0x191511});
 faceInk.name = "Olive ink";
-const suitInk=new T.MeshBasicMaterial({color:0x29201d});
+const suitInk=new T.MeshBasicMaterial({color:0x1b1613});
 suitInk.name="Suit silhouette ink";
 function inkContour(mesh,part){
   // Reverse the winding of a thin hull so only its outer ink contour shows.
@@ -267,17 +273,17 @@ function inkContour(mesh,part){
     const drag=Math.sin(41*x+83*y-23*z)*Math.cos(67*z-28*x);
     const nx=normal.getX(i),ny=normal.getY(i),nz=normal.getZ(i);
     let inkLoad=1;
-    if(Math.abs(nz)<.55){
+    if(Math.abs(nz)<.58){
       const px=436+x/size,py=1036-y/size;
       let dark=0;
-      for(const distance of [-4,-1,2,5]){
+      for(const distance of [-5,-2,1,4,7]){
         const [r,g,b]=pixel(px+distance*nx,py-distance*ny);
-        dark=Math.max(dark,1-smooth(66,144,.30*r+.56*g+.14*b));
+        dark=Math.max(dark,1-smooth(58,140,.30*r+.56*g+.14*b));
       }
-      inkLoad=mix(1,.29+1.25*dark,1-smooth(.17,.55,Math.abs(nz)));
+      inkLoad=mix(1,.24+1.34*dark,1-smooth(.16,.58,Math.abs(nz)));
     }
-    const nib=part.finger ? .40 : facialParts.includes(part) ? .52 : part.point ? 1 : .76;
-    const width=size*inkLoad*nib*(3.55+1.90*drag+1.25*Math.sin(117*x+53*y));
+    const nib=part.finger ? .32 : part===facialParts[0] ? .62 : facialParts.includes(part) ? .48 : part.point ? .72 : .64;
+    const width=size*inkLoad*nib*(2.85+1.45*drag+.95*Math.sin(117*x+53*y));
     position.setXYZ(i,x+width*normal.getX(i),y+width*normal.getY(i),z+width*normal.getZ(i));
   }
   const triangles=hull.index.array;
@@ -293,7 +299,9 @@ const riggedParts=new Map();
 // Give the head a full-width band so single bristles survive texture filtering.
 for (const [index, part] of [...regularParts,facialParts[0]].entries()) {
   const head = part === facialParts[0],
+    lip = part === facialParts[1],
     width = head ? atlasW : tileW, height = head ? headHeight : tileH,
+    bandH = lip ? 36 : height,
     left = head ? 0 : (index % columns) * tileW,
     top = head ? headTop : Math.floor(index / columns) * tileH,
     pad = 3;
@@ -304,7 +312,7 @@ for (const [index, part] of [...regularParts,facialParts[0]].entries()) {
         const {x,y,size,at}=part.inkPatch,[px,py]=at(u,t);
         u=(px-x)/size;t=(py-y)/size;
       }
-      return [(left+pad+u*(width-2*pad))/atlasW,(top+pad+t*(height-2*pad))/atlasH];
+      return [(left+pad+u*(width-2*pad))/atlasW,(top+pad+t*(bandH-2*pad))/atlasH];
     }),
     painted,
   );
@@ -322,12 +330,15 @@ for (const [index, part] of [...regularParts,facialParts[0]].entries()) {
     mesh.updateMorphTargets();
     mesh.userData.blinkSide=part.side;
   }
+  if(part.surfaceDetail)mesh.userData.surfaceDetail=true;
+  if(facialParts.includes(part))mesh.userData.facial=true;
   riggedParts.set(mesh,part);
   mesh.name=part.name;
   art.add(mesh);
   bakePigments.push((coverage)=>{
+    const isEye=part.name.endsWith("eye");
     for (let j = 0; j < height; j++) {
-      const t = clamp((j + 0.5 - pad) / (height - 2 * pad), 0, 1);
+      const t = clamp((j + 0.5 - pad) / (bandH - 2 * pad), 0, 1);
       const row = part.point ? null : station(part, t);
       for (let i = 0; i < width; i++) {
         const u = clamp((i + 0.5 - pad) / (width - 2 * pad), 0, 1),
@@ -335,7 +346,7 @@ for (const [index, part] of [...regularParts,facialParts[0]].entries()) {
         const dest = ((top + j) * atlasW + left + i) * 3;
         if(part.inkPatch){
           const {x,y,size}=part.inkPatch;
-          atlas.set(pixel(x+u*size,y+t*size),dest);
+          atlas.set(pixel(x+u*size,y+t*size).map(v=>Math.round(clamp(v,0,255))),dest);
           continue;
         }
         const p=part.point?part.point(u,t):clothPoint(part,row,u,t);
@@ -349,17 +360,27 @@ for (const [index, part] of [...regularParts,facialParts[0]].entries()) {
           if(weight&&!visorBand[(Math.round(q[1])-originY)*depthWidth+Math.round(q[0])-originX]){
             const observed=pixel(q[0],q[1]);
             if(head || part.pigment==="skin" || facialParts.includes(part)){
-              // Gates follow the sculpted features. A pupil or a lip cannot
-              // leave a second dark mark on a cheek when the head turns.
+              // Guard against blue glass reflection, stray silhouette ink, and
+              // off-surface contamination while preserving authentic impasto brushwork,
+              // highlights, nostrils, mouth ink, eye whites/rims, and cream throat.
               const [r,g,b]=observed,[cr,cg,cb]=color;
-              if(Math.max(...color)<130)weight*=1-smooth(65,132,Math.max(...observed));
-              else if(cg-cb>34 && cr-cg<10)weight*=smooth(15,49,g-b)*(1-smooth(5,25,r-g));
-              else weight*=smooth(124,193,Math.min(r,g))*(1-smooth(10,40,g-r));
+              const blueGuard=1-smooth(4,16,b-r);
+              weight*=blueGuard;
+              if(!isEye && !lip){
+                const inkOk=head?headFeatureInk(u,p):0;
+                const lum=.30*r+.56*g+.14*b;
+                const silhouetteInkGuard=mix(smooth(58,108,lum),1,inkOk);
+                weight*=silhouetteInkGuard;
+                if(cg-cb>25 && cr-cg<12 && Math.max(cr,cg,cb)>=100){
+                  const paperGuard=1-smooth(175,210,b)*(1-smooth(15,32,g-b));
+                  weight*=paperGuard;
+                }
+              }
             }
             for(let c=0;c<3;c++)color[c]=mix(color[c],observed[c],weight);
           }
         }
-        atlas.set(color,dest);
+        atlas.set(color.map(v=>Math.round(clamp(v,0,255))),dest);
       }
     }
   });
@@ -547,8 +568,8 @@ exportScene.add(art);
 // in the original. Include the short flat arcs at the poles of the dome.
 const visorBand=new Uint8Array(depthWidth*depthHeight);
 function maskRim(cx,cy){
-  for(let dy=-13;dy<=13;dy++)for(let dx=-13;dx<=13;dx++){
-    if(dx*dx+dy*dy<=169)visorBand[(Math.round(cy)-originY+dy)*depthWidth+Math.round(cx)-originX+dx]=1;
+  for(let dy=-7;dy<=7;dy++)for(let dx=-7;dx<=7;dx++){
+    if(dx*dx+dy*dy<=49)visorBand[(Math.round(cy)-originY+dy)*depthWidth+Math.round(cx)-originX+dx]=1;
   }
 }
 for(let j=0;j<=600;j++){
@@ -560,13 +581,13 @@ for(let j=0;j<glassH;j++){
   const row=station(visor,(j+.5)/glassH);
   for(let i=0;i<glassW;i++){
     const u=(i+.5)/glassW,[x,y]=sample(row,u);
-    if(visorBand[(Math.round(y)-originY)*depthWidth+Math.round(x)-originX] || y<480 || y>784 || x>474-.73*(y-510))continue;
+    if(visorBand[(Math.round(y)-originY)*depthWidth+Math.round(x)-originX] || y<470 || y>784 || x>505-.73*(y-510))continue;
     const color=pixel(x,y),left=pixel(x-4,y+2),right=pixel(x+4,y-2);
-    const blue=smooth(6,27,color[2]-color[0])*smooth(32,75,color[2]);
-    const chalk=smooth(10,32,Math.max(left[2]-left[0],right[2]-right[0]))*smooth(170,218,Math.min(...color));
+    const blue=smooth(5,22,color[2]-color[0])*smooth(28,70,color[2]);
+    const chalk=smooth(10,30,Math.max(left[2]-left[0],right[2]-right[0]))*smooth(165,215,Math.min(...color));
     const back=smooth(-.06,.30,-Math.cos((u-.5)*2*Math.PI));
     const upperBack=1-smooth(515,626,y);
-    const alpha=Math.max(blue,.67*chalk)*mix(.98,.15+.68*upperBack,back);
+    const alpha=Math.max(blue,.78*chalk)*mix(1,.18+.72*upperBack,back);
     const k=4*(j*glassW+i);
     reflection.set(color,k);reflection[k+3]=Math.round(255*alpha);
   }
@@ -627,9 +648,11 @@ const paintMap=await embed(painted, atlas, atlasW, atlasH, 3);
 // The painting already contains the lunar lighting. Retain a small diffuse
 // response for the volume and use the same pigment for the painted light.
 const paintedSurface=doc.materials.find(m=>m.name===painted.name);
-paintedSurface.pbrMetallicRoughness.baseColorFactor=[.24,.24,.24,1];
+paintedSurface.pbrMetallicRoughness.baseColorFactor=[.15,.155,.17,1];
 paintedSurface.emissiveTexture={index:paintMap};
-paintedSurface.emissiveFactor=[.76,.76,.76];
+paintedSurface.emissiveFactor=[.86,.86,.86];
+paintedSurface.extensions={KHR_materials_specular:{specularFactor:0}};
+doc.extensionsUsed=[...new Set([...(doc.extensionsUsed??[]),"KHR_materials_specular"])];
 await embed(glass, reflection, glassW, glassH, 4);
 // The fittings share one tile of neutral scuffed enamel under their individual colors.
 const enamelSize=128, enamel=Buffer.alloc(enamelSize*enamelSize*3);

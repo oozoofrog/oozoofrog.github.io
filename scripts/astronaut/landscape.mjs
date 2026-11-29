@@ -107,27 +107,21 @@ function paintSample(u,v){
     (1-fy)*((1-fx)*atlas.data[i+k]+fx*atlas.data[i+right+k])+
     fy*((1-fx)*atlas.data[j+k]+fx*atlas.data[j+right+k]));
 }
-const earthStrokes=[
-  [672,126,93,67,.28], [816,192,144,83,.46], [918,311,140,71,.30],
-  [799,349,112,67,.71], [942,451,135,53,.33], [1063,492,98,45,.16],
-];
 await bake("earth",3072,1536,(u,v)=>{
   const phi=u*2*Math.PI,theta=v*Math.PI;
   const nx=-Math.cos(phi)*Math.sin(theta),ny=Math.cos(theta),nz=Math.sin(phi)*Math.sin(theta);
-  const x=1147+611*nx,y=-6-611*ny;
-  // Carry individual interior brush passages onto the globe. The edge of the
-  // illustration never defines a transition on the planet.
-  let weight=0;
-  if(nz>.24){
-    for(const [cx,cy,rx,ry,slope] of earthStrokes){
-      const dx=x-cx,dy=y-cy-slope*dx;
-      const edge=1-(dx/rx)**2-(dy/ry)**2;
-      weight=Math.max(weight,clamp(edge*2.2,0,1));
-    }
-    weight*=clamp((nz-.24)/.21,0,1);
-  }
+  const x=1147+611*nx,y=-6-611*ny,r=Math.hypot(x-627,y-627);
+  // Preserve the entire painted Earth inside the original illustration disk,
+  // feathering organically into the full-globe painting beyond the disk edge.
+  const bristle=6*Math.sin(x*.065+y*.095)+3*Math.cos(x*.17-y*.14);
+  const radial=Math.hypot(nx,ny);
+  const sampleScale=radial>.982?.982/radial:1;
+  const sx=1147+611*nx*sampleScale,sy=-6-611*ny*sampleScale;
+  const diskWeight=clamp((616-r+bristle)/36,0,1);
+  const limbWeight=clamp((nz-.05)/.14,0,1);
+  const weight=diskWeight*limbWeight;
   const observed=weight*weight*(3-2*weight);
-  if(observed===1)return pixel(x,y);
+  if(observed===1)return pixel(sx,sy);
   const rx=cr*nx-sr*ny,ry=sr*nx+cr*ny;
   const lat=Math.acos(clamp(ct*ry-st*nz,-1,1))/Math.PI;
   const lon=(longitude+Math.atan2(st*ry+ct*nz,-rx)/(2*Math.PI)+1)%1;
@@ -135,8 +129,54 @@ await bake("earth",3072,1536,(u,v)=>{
   const overlap=.024,offset=lon*(1-overlap);
   let fill=paintSample(offset,lat);
   if(offset<overlap)fill=blend(paintSample(1-overlap+offset,lat),fill,offset/overlap);
-  return observed===0?fill:blend(fill,pixel(x,y),observed);
+  return observed===0?fill:blend(fill,pixel(sx,sy),observed);
 });
+
+// Bake the original painted lunar ground (x: 0..1254, y: 754..1254) with an
+// organic alpha feather at the illustration disk edge so the foreground matches
+// the painting pixel-for-pixel while extending seamlessly across the viewport.
+const groundTop=754, groundH=1254-groundTop;
+const shadowDonor=pixel(225,1010);
+// Tighter interior mask of only the pixels truly covered by the frog's suit/boots
+// so exposed sunlit soil beside the right knee and boots stays untouched.
+const frogInterior=[[215,790],[260,765],[480,765],[580,765],[615,840],[625,920],
+  [640,985],[665,1045],[665,1085],[645,1112],[615,1118],[570,1105],[535,1115],
+  [505,1112],[470,1095],[430,1065],[385,1045],[335,1025],[295,1005],
+  [265,980],[235,960],[215,935],[210,895]];
+function insideFrog(x,y) {
+  let hit=false;
+  for(let i=0,j=frogInterior.length-1;i<frogInterior.length;j=i++){
+    const [a,b]=frogInterior[i], [c,d]=frogInterior[j];
+    if ((b>y)!==(d>y) && x<(c-a)*(y-b)/(d-b)+a) hit=!hit;
+  }
+  return hit;
+}
+await bake("regolith-original",1254,groundH,(u,v)=>{
+  const x=u*1254, y=groundTop+v*groundH;
+  const h=horizonY(x);
+  const sy=Math.max(y,h+4);
+  const r=Math.hypot(x-627,sy-627);
+  const bristle=7*Math.sin(x*.05+sy*.08)+4*Math.cos(x*.14-sy*.11);
+  const disk=clamp((622-r+bristle)/26,0,1);
+  const alpha=disk*disk*(3-2*disk);
+  let color;
+  if(insideFrog(x,sy)){
+    // Under the frog's boots and hips, blend shadow on the left and sunlit soil on the right.
+    const sunlit=pixel(clamp(x+95,695,1120),clamp(sy,h+14,1190));
+    const rightWeight=clamp((x-480)/120,0,1);
+    color=blend(shadowDonor,sunlit,rightWeight);
+  }else{
+    // Keep sampling inside the circular artwork disk so white corners never bleed in.
+    const cr=Math.hypot(x-627,sy-627);
+    if(cr>615){
+      const k=615/cr;
+      color=pixel(627+(x-627)*k,627+(sy-627)*k);
+    }else{
+      color=pixel(x,sy);
+    }
+  }
+  return [...color,Math.round(255*alpha)];
+},4);
 
 // Pick patches from soil inside the painting. Use pale regolith across the
 // broad plains, with darker stones limited to a few irregular rocky bands.

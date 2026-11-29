@@ -37,15 +37,28 @@ export function referenceCoverage(root, {width,height,originX,originY,size}) {
     }
 
   });
-  // A textile texel may borrow native brushwork only when the cloth itself
-  // was visible at that point. Keep ink near occluding edges off the atlas.
+  const pupilIds=new Set();
+  for(const [mesh,id] of ids)if(mesh.name.endsWith("pupil"))pupilIds.add(id);
+  // A textile texel may borrow native brushwork only when the surface itself
+  // was visible at that point. Keep silhouette ink and foreground occluders
+  // off the atlas, while letting co-planar facial seams meet cleanly.
   return (mesh,[x,y,z])=>{
     const ix=Math.round(x)-originX,iy=Math.round(y)-originY;
-    if(ix<3||iy<3||ix>=width-3||iy>=height-3)return 0;
+    if(ix<1||iy<1||ix>=width-1||iy>=height-1)return 0;
     const k=iy*width+ix,id=ids.get(mesh);
-    if(owner[k]!==id || owner[k-3]!==id || owner[k+3]!==id ||
-       owner[k-3*width]!==id || owner[k+3*width]!==id)return 0;
-    return MathUtils.smoothstep(incidence[k],.08,.42)*
+    if(owner[k]!==id)return 0;
+    if(!mesh.userData.surfaceDetail){
+      const isEye=mesh.name.endsWith("eye");
+      for(const nb of [k-1,k+1,k-width,k+width]){
+        const other=owner[nb];
+        if(other===id)continue;
+        if(other<0)return 0;
+        if(isEye && pupilIds.has(other))return 0;
+        if(depth[nb]-z>3.0)return 0;
+        if(!mesh.userData.facial)return 0;
+      }
+    }
+    return MathUtils.smoothstep(incidence[k],.03,.18)*
       (1-MathUtils.smoothstep(Math.abs(depth[k]-z),2.5,6));
   };
 }

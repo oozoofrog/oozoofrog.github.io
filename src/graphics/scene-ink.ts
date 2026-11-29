@@ -12,7 +12,7 @@ export function createSceneInk(scene:T.Scene, renderer:T.WebGLRenderer) {
     figure ||= node.userData.astronaut===true;
     if(node instanceof T.Mesh){
       const mesh=node;
-      const id=figure?65535:mesh.userData.lunarGround?65534:mesh.userData.paperSky?0:nextId;
+      const id=figure?65535:(mesh.userData.paperSky||mesh.userData.noInk)?0:mesh.userData.lunarGround?65534:nextId;
       nextId+=mesh instanceof T.InstancedMesh?mesh.instanceMatrix.count:1;
       function maskFor(original:T.Material) {
         const surface=original as T.MeshBasicMaterial;
@@ -73,11 +73,11 @@ export function createSceneInk(scene:T.Scene, renderer:T.WebGLRenderer) {
           line+=stroke(a,d*radius);
           bristle+=stroke(a,d*(radius+1.30));
         }
-        float dry=smoothstep(.32,.82,grain*.55+pressure*.45);
-        float alpha=clamp(line*.27,0.,.88)*(.70+.30*grain)
-          +clamp(bristle*.10,0.,.27)*dry;
-        if(alpha<.018)discard;
-        gl_FragColor=vec4(.039,.027,.018,min(alpha,.94));
+        float dry=smoothstep(.26,.80,grain*.55+pressure*.45);
+        float alpha=clamp(line*.30,0.,.90)*(.66+.34*grain)
+          +clamp(bristle*.13,0.,.32)*dry;
+        if(alpha<.022)discard;
+        gl_FragColor=vec4(.031,.023,.017,min(alpha,.94));
         #include <colorspace_fragment>
       }`,
   });
