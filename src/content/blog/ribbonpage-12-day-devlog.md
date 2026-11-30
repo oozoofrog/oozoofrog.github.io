@@ -6,6 +6,8 @@ categories: [iOS, macOS, Swift]
 tags: [Ribbonpage, Markdown, TextKit, Translation]
 ---
 
+*Read in English: [Twelve Days Building Ribbonpage: From Web Extraction to On-Device Translation](/blog/ribbonpage-12-day-devlog-en/)*
+
 내가 본 웹 글을 전부 아이폰에서 읽고 싶었다. 맥에서 보던 글을 Safari 공유 메뉴로 보내면 아이폰에 본문과 그림이 그대로 남았으면 했다. 기획도 디자인도 개발도 혼자 맡았다. 그렇게 만든 Ribbonpage는 글 한 편을 Markdown 파일과 이미지 폴더로 저장하고, iCloud 동기화로 아이폰과 맥에서 같은 글을 연다. 열흘 남짓 굴리며 겪은 삽질과 마지막에 핵심 엔진을 공개 패키지로 떼어 낸 과정을 날짜순으로 남긴다.
 
 ## 이름을 두 번 바꾸고 심사까지
@@ -74,7 +76,11 @@ Markdown 파싱과 표 셀 읽기는 `OozooMarkdown`으로 모았고, 이미지�
 
 ## 앱 안에 묶여 있던 엔진 네 개를 패키지로 떼어 냈다
 
-11/30 마지막 작업으로 앱 안에 들어 있던 마크다운·HTML·웹 리더·네이티브 리더 엔진을 공개 라이브러리용 SwiftPM 패키지 4종(`OozooMarkdown`, `OozooHTML`, `OozooWebReader`, `OozooNativeReader`)으로 떼어 냈다.
+11/30 마지막 작업으로 앱 안에 들어 있던 마크다운·HTML·웹 리더·네이티브 리더 엔진 4종(`OozooMarkdown`, `OozooHTML`, `OozooWebReader`, `OozooNativeReader`)을 공개 SwiftPM 저장소 세 곳으로 떼어 냈다.
+
+- **[OozooMarkdown](https://github.com/oozoofrog/OozooMarkdown)**: 5개 제품(`OozooMarkdown`, `OozooMarkdownImage`, `OozooLaTeX`, `OozooCodeSyntax`, `OozooMermaid`), iOS 16 / macOS 13, 테스트 115개
+- **[OozooHTML](https://github.com/oozoofrog/OozooHTML)**: 외부 의존성 없는 순수 Swift HTML5 파서 + Readability + Turndown/GFM 변환기, iOS 16 / macOS 13, 테스트 40개
+- **[OozooReader](https://github.com/oozoofrog/OozooReader)**: `OozooWebReader` + `OozooNativeReader` 묶음, iOS 26 / macOS 26 매니페스트, 테스트 10개
 
 순수 엔진 쪽은 생각보다 수월했다. `OozooMarkdown`(5개 제품)과 `OozooHTML`은 애초에 UIKit·AppKit 의존을 끊어 둔 덕에 최소 배포 버전을 iOS 16 / macOS 13까지 바로 내릴 수 있었다. 다만 `OozooHTML`에는 앱 전용 수식 표식(`data-ribbonpage-notation`)이 남아 있었다. 기본값은 `data-oozoo-math-notation`으로 바꾸고, Ribbonpage에서는 기존 표식을 옵션으로 넘겨 호환을 맞췄다.
 
@@ -82,7 +88,7 @@ Markdown 파싱과 표 셀 읽기는 `OozooMarkdown`으로 모았고, 이미지�
 
 `OozooNativeReader`는 TextKit 2 조판과 오버레이, 표·수식·다이어그램 비트맵 생성만 남겼다. 보관함과 테마, 번역 세션, 음성 재생, 클립보드는 모두 호스트로 분리했다. 다만 기존 SwiftUI 글꼴 API 기준이 걸려 있어 최소 배포 버전은 iOS 26 / macOS 26을 유지했다.
 
-로컬 브랜치에서 4개 패키지 단독 테스트(`OozooMarkdown` 115개, `OozooHTML` 40개, `OozooWebReader` 4개, `OozooNativeReader` 6개)와 `RibbonpageCore` Release 테스트 392개, iOS Simulator·macOS 앱 빌드, SwiftLint 360개 파일 위반 0건까지 통과했다. 다만 별도 원격 저장소 공개와 최저 OS 런타임 실행, 실기기 UI 검증은 아직 전이다.
+로컬 브랜치에서 4개 패키지 단독 테스트(`OozooMarkdown` 115개, `OozooHTML` 40개, `OozooWebReader` 4개, `OozooNativeReader` 6개)와 `RibbonpageCore` Release 테스트 392개, iOS Simulator·macOS 앱 빌드, SwiftLint 360개 파일 위반 0건까지 통과했다. 현재 세 저장소는 GitHub에 공개해 두었고, 최저 OS(iOS 16 / macOS 13) 런타임 실행과 패키지 분리 후 실기기 UI 검증은 아직 전이다.
 
 ## 버전 기록
 

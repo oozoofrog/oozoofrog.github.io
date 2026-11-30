@@ -41,8 +41,9 @@ const categoryMap: Record<string, string> = {
   'app-runtime': 'swift',
   'learn-computer-science-with-swift': 'swift',
 
-  // iOS (11)
+  // iOS (12)
   'ribbonpage-12-day-devlog': 'ios',
+  'ribbonpage-12-day-devlog-en': 'ios',
   'ios': 'ios',
   'iosvulnerabilities': 'ios',
   'coredata': 'ios',
