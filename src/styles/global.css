@@ -1,4 +1,6 @@
 :root {
+  --reading-font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --mono-font: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --lime: #c8e899;
   --gutter: clamp(20px, 5.7vw, 80px);
   --sky-blue: #b8ceb2;
@@ -35,7 +37,7 @@ a:hover {
   text-underline-offset: 3px;
 }
 code, pre, kbd, samp {
-  font-family: inherit;
+  font-family: var(--mono-font);
 }
 button, select, textarea,
 input {
