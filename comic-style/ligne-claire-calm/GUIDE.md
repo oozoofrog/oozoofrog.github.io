@@ -149,6 +149,12 @@ The thresholds were set on 2026-12-08 against `reference.jpg` and five rejected 
 
 Re-encoded copies of the reference also pass, so compressing a panel for the web does not break the lint: JPEG quality 75 (flat 0.6198), WebP quality 80 (0.6957), 960x720 (0.5941), 1600 px wide (0.6632).
 
+Live `vision` check with `gemini-3.8-flash` on 2026-12-08, run by the coordinating agent (`gemini-2.5-flash` returned HTTP 404 for the key used, so it is no longer the default):
+
+- `reference.jpg`: character 4/5, flatFill 4/5, calmMood 4/5; `VISION-SPELL` flagged "Dilution refrigerstor" (intended "Dilution refrigerator").
+- `style-b.jpg` (manga): character 2/5, flatFill 2/5, calmMood 2/5, so it fails all three.
+- `style-d-watercolor.jpg` (calm watercolor): character 4/5, calmMood 4/5, flatFill 2/5, so it fails on flatFill only, which matches the pixel lint's `IMG-FLAT` result.
+
 Limits:
 
 - Only one Style E image exists, so the pass band is fitted to one positive. A new, valid Style E panel can fail a threshold. When that happens, review it with `vision` and a person, then widen the threshold in `style-spec.json` and record the new measurement here. Do not widen a threshold to pass a panel that a person rejects.

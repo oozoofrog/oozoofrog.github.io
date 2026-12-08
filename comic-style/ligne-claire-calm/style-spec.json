@@ -85,7 +85,7 @@
     "calibration": "Measured on reference.jpg (only Style E positive) and five rejected candidates (Styles A, B, C, D, F) on 2026-12-08. See GUIDE.md for the table and the limits of one-positive calibration."
   },
   "vision": {
-    "defaultModel": "gemini-2.5-flash",
+    "defaultModel": "gemini-3.8-flash",
     "minScore": 4
   }
 }
