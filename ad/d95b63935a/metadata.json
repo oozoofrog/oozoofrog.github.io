@@ -1,0 +1,25 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "add95b63935a",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/ep1-intro-ifd",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/layouts/BlogPost.astro"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ad/d95b63935a/0/metadata.json",
+      "transcript": "/ad/d95b63935a/0/full.jsonl",
+      "content_hash": "/ad/d95b63935a/0/content_hash.txt",
+      "prompt": "/ad/d95b63935a/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 40,
+    "cache_creation_tokens": 71525,
+    "cache_read_tokens": 1496544,
+    "output_tokens": 11679,
+    "api_call_count": 19
+  }
+}

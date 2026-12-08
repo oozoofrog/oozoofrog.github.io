@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "add95b63935a",
+  "session_id": "36558895-1d71-4122-a8a0-9ba501b6ef83",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-08T12:26:19.355192Z",
+  "branch": "oozoofrog/ep1-intro-ifd",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/layouts/BlogPost.astro"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "4fce723d1026",
+  "token_usage": {
+    "input_tokens": 40,
+    "cache_creation_tokens": 71525,
+    "cache_read_tokens": 1496544,
+    "output_tokens": 11679,
+    "api_call_count": 19
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-08T12:26:19.277959Z",
+    "agent_lines": 6,
+    "agent_removed": 0,
+    "human_added": 34,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 40,
+    "total_lines_changed": 88,
+    "agent_percentage": 6.8181818181818175,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
