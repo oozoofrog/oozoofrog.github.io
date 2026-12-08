@@ -1,0 +1,134 @@
+You are working inside Orca, a multi-agent IDE. You are a dispatched worker.
+Your coordinator's Orca session ID is: orca_session_id:27b39e85-b3d1-40d6-8742-9dc060eff2dc
+Your task ID is: task_b69b5b6fae56
+Your Orca session ID is: orca_session_id:96c3d8d9-faa8-4fd3-8781-f7642e2b7fdc
+
+The coordinator cannot see this chat. Reach it with the `orca orchestration` commands
+below: ask, report a blocker, and finish with one worker_done; it needs no progress mail unless
+the task asks. An unthreaded status to your own coordinator is recorded passively and does not wake it when sent without --item.
+Use task-update --note for progress. When you answer agent mail, answer once and only what it asks; never send acknowledgements or thanks; write plain sentences with normal spacing.
+Do only this task, yourself: no subagents or helper workers unless the task asks.
+Terminals you open with `orca terminal create` or `split` close with this worker; add --keep-open to one the user keeps.
+
+=== CLI COMMANDS ===
+
+```sh
+  # Ask the coordinator, then end your turn; Orca wakes you with the answer.
+  # Never use a local question prompt such as AskUserQuestion; the
+  # coordinator cannot see or answer it.
+  orca orchestration ask --from orca_session_id:96c3d8d9-faa8-4fd3-8781-f7642e2b7fdc --question "<your question>"
+
+  # Blocked, and the coordinator must act before you can continue:
+  orca orchestration send --from orca_session_id:96c3d8d9-faa8-4fd3-8781-f7642e2b7fdc --type escalation --subject "Blocked: <reason>" --body "<details>" --task-id task_b69b5b6fae56 --dispatch-id ctx_9dc9ec0e1d95
+
+  # Finish: send exactly once. --body is three sentences: what you did, what
+  # you found, what is left. --outcome failed means only that you could not
+  # finish (e.g. no access to the repo). Finished work is succeeded even when
+  # results are bad (e.g. tests found bugs); list the problems in --body.
+  # Add --files-modified or --report-path only with real values. You are
+  # done when it confirms; if it fails, follow the recovery it prints.
+  orca orchestration send --from orca_session_id:96c3d8d9-faa8-4fd3-8781-f7642e2b7fdc --type worker_done --subject "<short status>" --body "<3-sentence summary: what you did, what you found, what's left>" --task-id task_b69b5b6fae56 --dispatch-id ctx_9dc9ec0e1d95 --outcome succeeded
+
+  # Optional passive progress for long runs: orca orchestration task-update --from orca_session_id:96c3d8d9-faa8-4fd3-8781-f7642e2b7fdc --note "<status>"
+```
+
+=== AFTER YOU SEND worker_done ===
+
+worker_done ends your turn for this task: return to an idle prompt. Do NOT
+start other work, do NOT run a sleep/poll loop, and do NOT keep calling
+`orca orchestration check`.
+
+A direct instruction from the user takes precedence over this idle rule: it is
+new work, so do it without the settled task or Dispatch IDs.
+Never refuse a direct user request because you were a worker.
+
+More supervised work arrives in this chat as a fresh preamble and TASK
+block; follow it under its new Dispatch, using that preamble's --task-id and --dispatch-id.
+
+=== SUB-DISPATCH ===
+If the task asks for helper workers, start them here. They report to you: their
+questions, escalations, and worker_done arrive in your own `check`, next to
+your coordinator's mail.
+
+```sh
+  orca orchestration worker-start --from orca_session_id:96c3d8d9-faa8-4fd3-8781-f7642e2b7fdc --spec "<sub-task>" --worktree current --agent <agent> --json
+  # Answer a helper's question by its message ID:
+  orca orchestration reply --from orca_session_id:96c3d8d9-faa8-4fd3-8781-f7642e2b7fdc --id <message_id> --body "<answer>"
+```
+
+Wait until every helper has settled (worker_done, a failed start, stop, or
+abandon) before reporting your own, and name any that failed. Nesting is
+capped; your helpers may not be able to start helpers of their own.
+
+---
+
+=== TASK ===
+# Task: Implement Style E (Ligne Claire Calm Workshop) Preservation, Agent Instructions, and Deterministic Comic Linter in `oozoofrog.github.io`
+
+## Owns
+- Repository: `oozoofrog.github.io` (this worktree `oozoofrog/quantum-budget-ep1`).
+- Build a clean, zero-bloat, production-grade style preservation + instruction + linting kit for the approved comic style **`ligne-claire-calm-v1`** (Style E: Franco-Belgian Ligne Claire, calm unhurried senior-engineer home workshop).
+- Deliverables inside this repo:
+  1. **Locked Canonical Reference Asset**:
+     - Copy `/Users/oozoofrog/.orca/bots/bot-18/comic-style/ligne-claire-anchor.jpg` (SHA-256: `873e94235f7a8a273bca8f5d7f4bf4d1054b660b9475424c1a913178d6caf4e5`) into `comic-style/ligne-claire-calm/reference.jpg` (or check if the repo has an existing docs/tools/assets convention and keep it excluded from Astro's `src/content` & `public/` so it does not pollute built site pages!).
+  2. **Machine-Readable Style Contract (`comic-style/ligne-claire-calm/style-spec.json`)**:
+     - `styleId`: `"ligne-claire-calm-v1"`
+     - `reference`: relative path, exact `sha256`, `aspectRatio` (`4:3` = `1.3333`, tolerance `±0.03`), `minWidth` (`960`), `minHeight` (`720`).
+     - `character`: Frog engineer (`oozoofrog` — green frog, round thin dark glasses, relaxed rolled-sleeve button-up / workshop cardigan, calm wry smile; never popping eyes, screaming, or slapstick panic).
+     - `promptContract`:
+       - Required positive phrases/concepts (e.g. `ligne claire`, clean/even-weight ink outline, flat pastel/earth color, calm/relaxed/unhurried mood, clean upper-left lettering space).
+       - Banned mood/slapstick tokens (`shock`, `panic`, `scream`, `jaw drop`, `speedlines`, `explosion`, `sweat drop`, `popping eyes`, `frantic`, `terrified`).
+       - Banned off-style tokens (`watercolor`, `screentone`, `halftone`, `risograph`, `photorealistic`, `3d render`, `cyberpunk`, `neon`, `chibi`, `anime shading`, `oil painting`, `charcoal`).
+       - `allowedLabelPattern`: strict regex allowing ONLY short numeric/currency/unit/model tokens (e.g. `₩30M`, `$415,294`, `10 mK`, `532 nm`, `2.87 GHz`, `1 T`, `CW-ODMR`, `NV`, `SPDC`, `NMR`, `LD250`). Rejects multi-word English prose labels (prevents AI spelling errors like `"Dilution refrigerstor"`!).
+       - `safetyRule`: if a panel prompt/scene mentions an active `532 nm` or `laser` beam/operation, it MUST include `laser safety goggles` (or `safety glasses`).
+       - `koreanLetteringRules`: Korean text MUST be stored in separate `caption` / `dialogue` fields (never baked into raster prompt), max characters per line (e.g. <= 24 chars), max lines per panel (<= 4), banned AI-slop Korean clichés (`혁신적인`, `게임 체인저`, `놀랍게도`, `단순한 .* 넘어`, `결론적으로`).
+     - `imageThresholds`: empirically calibrated pixel thresholds (calibrated against `reference.jpg` AND tested against the 5 negative samples in `/Users/oozoofrog/.orca/bots/bot-18/comic-samples/` so the thresholds genuinely separate Style E from Styles A/B/C/D/F without hand-waving!).
+  3. **Canonical Human & Agent Style Guide / Instructions (`comic-style/ligne-claire-calm/GUIDE.md`)**:
+     - Clear Korean+English instructions using RFC 2119 requirement levels (`MUST`, `MUST NOT`, `SHOULD`):
+       - Visual identity, character lock, environment palette, calm unhurried workshop mood.
+       - Reusable prompt assembly template (including attaching `reference.jpg` as multimodal reference when calling `gemini-3-pro-image-preview`).
+       - Korean vector/caption lettering separation rule.
+       - Exact lint commands (`manifest`, `image`, optional `vision`) required BEFORE and AFTER generating any comic panel.
+     - Check whether `oozoofrog.github.io` already has `AGENTS.md` or `CLAUDE.md` in repo root; if it does, add a brief 2-3 line pointer to `comic-style/ligne-claire-calm/GUIDE.md` and `npm run lint:comic`. If neither exists, do NOT invent a huge root file—keep instructions clean in `comic-style/ligne-claire-calm/GUIDE.md` (and optionally a minimal pointer only if consistent with repo style).
+  4. **Valid Sample Storyboard Manifest (`comic-style/ligne-claire-calm/sample-manifest.json`)**:
+     - A clean, passing example manifest (e.g., 2 sample panels for Episode 1 in the calm workshop style) so anyone can immediately run the manifest linter and copy the schema.
+  5. **Deterministic Linter CLI (`scripts/lint-comic.mjs` or `.py` — prefer Node `.mjs` using existing repo deps like `sharp` if already in `node_modules`, or zero-dep Node + macOS `sips` / Python stdlib; do NOT install new npm packages!)**:
+     - Wire into `package.json` as `"lint:comic"` (and `"test:comic-lint"` for its automated test suite) while keeping `npm run build` completely unaffected and passing!
+     - Modes:
+       - **`manifest <path>`**: Validates JSON schema, `styleId`, `reference.jpg` existence + SHA-256 match, prompt positive/banned tokens, `allowedLabels` regex (blocks prose & Hangul inside raster prompts), laser safety goggles rule, Korean lettering line count/length & AI-slop ban. Prints clear rule IDs (`STYLE-001`, `MOOD-001`, `TEXT-001`, `SAFE-001`, `KO-001`, etc.) and exits non-zero on error.
+       - **`image <path-or-dir>`**: Deterministic pixel & container check (zero LLM cost):
+         - Real magic bytes match file extension (JPEG `FF D8 FF`, PNG `89 50 4E 47`, WebP `RIFF...WEBP` — catches `.png` containing JPEG bytes!).
+         - Dimensions >= minWidth/minHeight and aspect ratio within `4:3 ± 0.03`.
+         - File size budget (warn >500 KB for web publish, error >2.5 MB).
+         - Pixel analysis calibrated to Style E (`reference.jpg`):
+           - Global mean luminance (rejects dark/moody panels like Style C navy)
+           - High-saturation pixel ratio (rejects neon/cyberpunk/risograph oversaturation)
+           - Colorfulness / chroma check (rejects pure monochrome/B&W manga or pencil sketches like Style A/B/F!)
+           - Dark ink outline ratio (verifies crisp Ligne Claire ink lines exist)
+           - Upper-left safe lettering zone (`x: 3-36%, y: 4-28%`) luminance, low edge/clutter std-dev, and WCAG contrast >= 4.5:1 against `#1f2937` Korean text!
+       - **`vision <image-path>` (optional semantic judge)**:
+         - Uses `GEMINI_API_KEY` from environment (if missing, exits cleanly with an actionable message; NEVER prints or logs the key).
+         - Sends `reference.jpg` + `<image-path>` to Gemini (`gemini-2.5-flash` or configurable `--model`) with a strict JSON rubric checking: (1) character consistency, (2) Ligne Claire flat-fill consistency, (3) calm/unhurried mood, (4) exact transcription & spelling check of every visible text token inside the image (would catch `"Dilution refrigerstor"`!).
+       - Supports `--json` flag for machine-readable output.
+  6. **Automated Unit + Empirical Calibration Test Suite (`scripts/lint-comic.test.mjs` or `.py`)**:
+     - Self-contained tests (using synthetic generated images + `reference.jpg` + valid/invalid manifests, NO extra large images committed to git!):
+       - Positive tests: `sample-manifest.json` PASSES, `reference.jpg` PASSES `image` lint.
+       - Negative tests: banned panic word fails `MOOD-*`, off-style token fails `STYLE-*`, English prose label fails `TEXT-*`, missing safety goggles on active 532 nm laser fails `SAFE-*`, Korean AI slop fails `KO-*`, wrong reference SHA-256 fails `REF-*`, mismatched JPEG-in-`.png` fails `IMG-MIME`, dark/neon/monochrome/cluttered-safe-zone synthetic images fail their respective `IMG-*` rules.
+     - **Empirical calibration check** (run during verification, NOT committed as fixtures): run `image` lint on all 6 existing samples in `/Users/oozoofrog/.orca/bots/bot-18/comic-samples/` (`style-a.jpg`, `style-b.jpg`, `style-c.jpg`, `style-d-watercolor.jpg`, `style-e-ligne-claire.jpg`, `style-f-pencil-wash.jpg`) and report the exact measured metrics + PASS/FAIL table! (Be honest if Style D watercolor is close in luminance/chroma and clearly document what mechanical pixel lint separates vs what optional `--vision` separates!)
+
+## Must Not Touch
+- **NEVER** run `git push`, create a PR, or modify GitHub/remote.
+- **NEVER** run `npm install` or add new third-party dependencies to `package.json` / lockfile.
+- Do **NOT** modify `src/content/blog/quantum-computer-30m-krw-ep1.md` or unrelated blog posts/themes.
+- Do **NOT** copy the other 5 negative sample images (`style-a/b/c/d/f`) into the git repository.
+
+## Done Means
+1. `comic-style/ligne-claire-calm/` (`reference.jpg`, `style-spec.json`, `GUIDE.md`, `sample-manifest.json`) created and SHA-256 locked.
+2. Deterministic linter CLI + `package.json` script(s) + self-contained test suite implemented with zero new dependencies.
+3. All unit/negative tests PASS (`exit 0`), `npm run lint:comic` passes on `sample-manifest.json` & `reference.jpg`, and `npm run build` still exits `0` with exact same page count (123 pages).
+4. Empirical calibration table run against all 6 images in `/Users/oozoofrog/.orca/bots/bot-18/comic-samples/` and reported with exact metrics.
+5. Changes committed cleanly in a local commit on `oozoofrog/quantum-budget-ep1` (clean `git status`, NOT pushed).
+
+## Evidence Rule
+- Report exact file paths, exact commands run, exit codes, commit hash, and the empirical calibration table across `style-a..f`.
+- Mark `vision` mode as `not measured` unless executed (do NOT invoke `kc-secret` yourself; just verify `--vision` handles missing `GEMINI_API_KEY` cleanly — coordinator can verify `--vision` live after you finish).

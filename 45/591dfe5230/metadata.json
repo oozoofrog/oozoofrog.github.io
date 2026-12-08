@@ -1,0 +1,28 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "45591dfe5230",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/quantum-budget-ep1",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "comic-style/ligne-claire-calm/GUIDE.md",
+    "comic-style/ligne-claire-calm/style-spec.json",
+    "scripts/lint-comic.mjs",
+    "scripts/lint-comic.test.mjs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/45/591dfe5230/0/metadata.json",
+      "transcript": "/45/591dfe5230/0/full.jsonl",
+      "content_hash": "/45/591dfe5230/0/content_hash.txt",
+      "prompt": "/45/591dfe5230/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 46,
+    "cache_creation_tokens": 70418,
+    "cache_read_tokens": 3640492,
+    "output_tokens": 47095,
+    "api_call_count": 22
+  }
+}
