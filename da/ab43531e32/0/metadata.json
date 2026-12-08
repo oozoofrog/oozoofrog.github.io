@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "daab43531e32",
+  "session_id": "f1625b96-5da3-4150-bf71-8aa0e558b78c",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-08T11:10:54.465536Z",
+  "branch": "oozoofrog/ep1-title-unslop",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "comic-style/ligne-claire-calm/ep1-manifest.json",
+    "src/content/blog/quantum-computer-30m-krw-ep1.md"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "2a104c9eb909",
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 46438,
+    "cache_read_tokens": 284230,
+    "output_tokens": 4863,
+    "api_call_count": 5
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-08T11:10:54.447074Z",
+    "agent_lines": 22,
+    "agent_removed": 22,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 22,
+    "total_lines_changed": 44,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
