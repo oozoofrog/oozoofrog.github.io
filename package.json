@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "lint:comic": "node scripts/lint-comic.mjs",
+    "test:comic-lint": "node --test scripts/lint-comic.test.mjs"
   },
   "repository": {
     "type": "git",

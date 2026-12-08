@@ -1,0 +1,32 @@
+{
+  "styleId": "ligne-claire-calm-v1",
+  "reference": {
+    "path": "reference.jpg",
+    "sha256": "873e94235f7a8a273bca8f5d7f4bf4d1054b660b9475424c1a913178d6caf4e5"
+  },
+  "episode": "quantum-computer-30m-krw-ep1",
+  "panels": [
+    {
+      "id": "ep1-p1-budget",
+      "output": "ep1-p1-budget.jpg",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. A green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile leans on a wooden desk with a cup of tea in a quiet home workshop: pegboard tools, bookshelves, a sunny window and a potted plant. On the desk lie an open notebook marked \"₩30M\" and a printed sheet with a small line drawing of a dilution refrigerator and the price \"$415,294\" only. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "labels": ["₩30M", "$415,294"],
+      "caption": "예산은 3,000만 원.",
+      "dialogue": [
+        { "speaker": "oozoofrog", "text": "냉동기 한 대가\n예산의 20배쯤이네." }
+      ],
+      "alt": "개구리 엔지니어가 작업실 책상에 기대 차를 마신다. 책상 위 공책에는 3,000만 원 예산이, 출력물에는 희석 냉동기 가격 415,294달러가 적혀 있다."
+    },
+    {
+      "id": "ep1-p2-nv",
+      "output": "ep1-p2-nv.jpg",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm relaxed mood. A green frog engineer with round thin dark glasses and a workshop cardigan, wearing laser safety goggles, calmly aligns a small green diode laser beam onto a tiny diamond plate on an optical breadboard in the same home workshop. Small tags on the equipment read \"532 nm\" and \"2.87 GHz\". Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "labels": ["532 nm", "2.87 GHz"],
+      "caption": "상온에서 되는 큐비트부터.",
+      "dialogue": [
+        { "speaker": "oozoofrog", "text": "초록빛으로 스핀을 읽어 보자." }
+      ],
+      "alt": "보안경을 쓴 개구리 엔지니어가 532 nm 레이저를 다이아몬드 판에 맞춘다. 옆 장비에는 2.87 GHz 표시가 붙어 있다."
+    }
+  ]
+}
