@@ -1,0 +1,25 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "0bb5e9f0408d",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/quantum-budget-ep1",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/content/blog/quantum-computer-30m-krw-ep1.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0b/b5e9f0408d/0/metadata.json",
+      "transcript": "/0b/b5e9f0408d/0/full.jsonl",
+      "content_hash": "/0b/b5e9f0408d/0/content_hash.txt",
+      "prompt": "/0b/b5e9f0408d/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 3699,
+    "cache_read_tokens": 783447,
+    "output_tokens": 1322,
+    "api_call_count": 3
+  }
+}

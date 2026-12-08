@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "0bb5e9f0408d",
+  "session_id": "490cb540-86bd-4600-97ec-9f27b429c532",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-08T07:19:36.683236Z",
+  "branch": "oozoofrog/quantum-budget-ep1",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/content/blog/quantum-computer-30m-krw-ep1.md"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "f8b668d15701",
+  "checkpoint_transcript_start": 1106,
+  "transcript_lines_at_start": 1106,
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 3699,
+    "cache_read_tokens": 783447,
+    "output_tokens": 1322,
+    "api_call_count": 3
+  },
+  "session_metrics": {
+    "turn_count": 4
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-08T07:19:36.504564Z",
+    "agent_lines": 1,
+    "agent_removed": 1,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 1,
+    "total_lines_changed": 2,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
