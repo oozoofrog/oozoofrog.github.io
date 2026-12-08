@@ -381,6 +381,12 @@ const jsonLd = {
     color: #56675e;
   }
 
+  @container (max-width: 559px) {
+    :global(.post-content .comic-panel__lettering) {
+      display: none;
+    }
+  }
+
   @container (min-width: 560px) {
     :global(.post-content .comic-panel figcaption) {
       position: absolute;
