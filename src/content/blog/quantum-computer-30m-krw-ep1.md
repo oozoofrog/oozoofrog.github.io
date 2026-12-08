@@ -11,6 +11,14 @@ public: false
 
 ## 3,000만 원과 실물 하드웨어, 그리고 통과 기준 세 단계
 
+<figure class="comic-panel">
+  <div class="comic-panel__art">
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p1-premise.jpg" alt="햇살 드는 작업실 의자에 앉은 개구리 엔지니어가 만년필로 ₩30M 예산이 적힌 공책을 차분히 정리하고 있다." width="1200" height="896" loading="lazy" decoding="async" />
+    <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">예산 3,000만 원, 실물 큐비트.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">시뮬레이터는 빼고,</text><text x="58" y="176" font-size="24" fill="#1f2937">책상 위에서 시작해 보자.</text></svg>
+  </div>
+  <figcaption>예산 3,000만 원, 실물 큐비트. 개구리: “시뮬레이터는 빼고, 책상 위에서 시작해 보자.”</figcaption>
+</figure>
+
 먼저 숫자와 범위를 고정한다.
 
 - **예산**: 30,000,000원. 환율은 1달러 1,360~1,500원으로 가정해 **약 20,000~22,000달러**로 잡는다. 이 글의 달러 가격은 모두 이 범위로 원화 예산과 비교한다. 실제 구매 시점의 환율, 관부가세, 배송비는 반영하지 않았다.
@@ -25,6 +33,14 @@ public: false
 
 ## 초전도와 이온트랩은 설비에서 먼저 탈락한다
 
+<figure class="comic-panel">
+  <div class="comic-panel__art">
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p2-cryo-out.jpg" alt="개구리 엔지니어가 $415,294와 10 mK가 적힌 희석 냉동기 도면 출력물을 문진 아래 조용히 치워 두고 차를 마신다." width="1200" height="896" loading="lazy" decoding="async" />
+    <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">초전도 냉동기 한 대가 20배.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">초전도와 이온트랩은 접고</text><text x="58" y="176" font-size="24" fill="#1f2937">상온으로 내려오자.</text></svg>
+  </div>
+  <figcaption>초전도 냉동기 한 대가 20배. 개구리: “초전도와 이온트랩은 접고 상온으로 내려오자.”</figcaption>
+</figure>
+
 ### 초전도: 냉동기 한 대가 예산의 약 19~21배다
 
 초전도 큐비트(트랜스몬)는 보통 수 GHz 대역에서 동작한다. 5 GHz 큐비트의 에너지 간격 hf를 볼츠만 상수로 나눠 온도로 바꾸면 약 0.24 K다. 상온 300 K는 이보다 약 1,250배 높다. 열적 들뜸이 큐비트 상태를 덮지 않게 하려면 0.24 K보다 훨씬 낮은 수십 mK 이하로 내려야 하고, 그래서 희석 냉동기가 필요하다.
@@ -38,6 +54,14 @@ public: false
 비교 기준으로 쓸 숫자는 하나 있다. 상온에서 단일 NV 센터를 다루는 교육용 실험 장치를 소개한 논문(arXiv 2407.15759)은 전체 구축비를 **68,000~100,000달러**로 적었다. 진공도 냉각도 필요 없는 장치가 이미 예산의 약 3.1~5배다. 이온트랩은 같은 수준의 광자 검출에 UHV와 안정화 레이저 여러 대를 더해야 하므로 이보다 싸게 짓기 어렵다고 본다. 이 판단은 공개 견적이 아닌 추론이다.
 
 ## 상온 후보 세 가지의 BOM은 이렇게 갈린다
+
+<figure class="comic-panel">
+  <div class="comic-panel__art">
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p3-room-temp-bom.jpg" alt="개구리 엔지니어가 작업실 책상 위에 NV, SPDC, NMR 세 상온 후보 사양 카드를 나란히 놓고 차분히 비교하고 있다." width="1200" height="896" loading="lazy" decoding="async" />
+    <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">상온에 남은 후보는 셋.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">감이 아니라 공개 가격표로</text><text x="58" y="176" font-size="24" fill="#1f2937">나란히 놓고 비교한다.</text></svg>
+  </div>
+  <figcaption>상온에 남은 후보는 셋. 개구리: “감이 아니라 공개 가격표로 나란히 놓고 비교한다.”</figcaption>
+</figure>
 
 아래 표의 근거 열은 세 가지로 나눈다.
 
@@ -104,6 +128,14 @@ NMR은 "2큐비트 장치를 3,000만 원 안에서 산다"는 기준선으로 �
 | 직접 만들 거리 | 광학, 마이크로파, 타이밍, 계측 | 광학 정렬, 동시 계수 | 구매 시 적음, 직접 제작 시 자석 |
 
 ## NV 센터를 고른 이유와 연재 순서
+
+<figure class="comic-panel">
+  <div class="comic-panel__art">
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p4-nv-choice.jpg" alt="카디건을 입은 개구리 엔지니어가 투명 케이스 속 작은 다이아몬드 판을 들어 보이며 2.87 GHz 보드와 NV 노트를 살펴본다." width="1200" height="896" loading="lazy" decoding="async" />
+    <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">단계별로 밟아 갈 NV 센터.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">다음 편엔 장바구니 빈칸부터</text><text x="58" y="176" font-size="24" fill="#1f2937">하나씩 채워 보자.</text></svg>
+  </div>
+  <figcaption>단계별로 밟아 갈 NV 센터. 개구리: “다음 편엔 장바구니 빈칸부터 하나씩 채워 보자.”</figcaption>
+</figure>
 
 NV 센터를 주 구조로 고른 이유는 세 가지다.
 

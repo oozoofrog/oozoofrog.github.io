@@ -340,6 +340,58 @@ const jsonLd = {
     border: 1px solid color-mix(in srgb, var(--surface-border) 60%, transparent);
   }
 
+  /* Comic panel: raster art plus an SVG lettering layer in the same 1200x896 space
+     (comic-style/ligne-claire-calm/GUIDE.md). The figcaption carries the same words
+     for screen readers, and is shown when the panel is too narrow to read the SVG. */
+  :global(.post-content .comic-panel) {
+    position: relative;
+    margin: 1.75rem 0;
+    container-type: inline-size;
+  }
+
+  :global(.post-content .comic-panel__art) {
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--surface-border) 60%, transparent);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f4ead2;
+  }
+
+  :global(.post-content .comic-panel img) {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  :global(.post-content .comic-panel__lettering) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    font-family: var(--reading-font);
+  }
+
+  :global(.post-content .comic-panel figcaption) {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #56675e;
+  }
+
+  @container (min-width: 560px) {
+    :global(.post-content .comic-panel figcaption) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
   :global(.post-content table) {
     width: 100%;
     border-collapse: collapse;

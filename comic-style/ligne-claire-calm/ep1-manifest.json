@@ -1,0 +1,78 @@
+{
+  "styleId": "ligne-claire-calm-v1",
+  "reference": {
+    "path": "reference.jpg",
+    "sha256": "873e94235f7a8a273bca8f5d7f4bf4d1054b660b9475424c1a913178d6caf4e5"
+  },
+  "episode": "quantum-computer-30m-krw-ep1",
+  "panels": [
+    {
+      "id": "ep1-p1-premise",
+      "output": "ep1-p1-premise.jpg",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. A single green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile sits seated in the green desk chair at the wooden desk writing calmly with a fountain pen in a wide open notebook headed \"₩30M\", beside a steaming ceramic coffee mug and a neat brass ruler in the quiet sunlit home workshop with bookshelves and a sunny window. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "labels": [
+        "₩30M"
+      ],
+      "caption": "예산 3,000만 원, 실물 큐비트.",
+      "dialogue": [
+        {
+          "speaker": "oozoofrog",
+          "text": "시뮬레이터는 빼고,\n책상 위에서 시작해 보자."
+        }
+      ],
+      "alt": "햇살 드는 작업실 의자에 앉은 개구리 엔지니어가 만년필로 ₩30M 예산이 적힌 공책을 차분히 정리하고 있다."
+    },
+    {
+      "id": "ep1-p2-cryo-out",
+      "output": "ep1-p2-cryo-out.jpg",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm relaxed mood. A green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile leans comfortably against the wooden desk holding a teacup in the same quiet sunlit home workshop with bookshelves, pegboard tools and a sunny window. On the desk under a small glass paperweight lies a clean technical line-drawing printout of a cylindrical dilution refrigerator with only two crisp printed tags reading \"$415,294\" and \"10 mK\", set gently aside. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "labels": [
+        "$415,294",
+        "10 mK"
+      ],
+      "caption": "초전도 냉동기 한 대가 20배.",
+      "dialogue": [
+        {
+          "speaker": "oozoofrog",
+          "text": "초전도와 이온트랩은 접고\n상온으로 내려오자."
+        }
+      ],
+      "alt": "개구리 엔지니어가 $415,294와 10 mK가 적힌 희석 냉동기 도면 출력물을 문진 아래 조용히 치워 두고 차를 마신다."
+    },
+    {
+      "id": "ep1-p3-room-temp-bom",
+      "output": "ep1-p3-room-temp-bom.jpg",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. One single green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile sits behind the wooden desk resting chin lightly on one hand while looking down thoughtfully at three tidy hardware comparison cards laid side by side on the desk: a diamond crystal card tagged \"NV\", a dual detector card tagged \"SPDC\", and a compact magnet box card tagged \"NMR\", beside a quiet coffee mug in the sunlit home workshop. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "labels": [
+        "NV",
+        "SPDC",
+        "NMR"
+      ],
+      "caption": "상온에 남은 후보는 셋.",
+      "dialogue": [
+        {
+          "speaker": "oozoofrog",
+          "text": "감이 아니라 공개 가격표로\n나란히 놓고 비교한다."
+        }
+      ],
+      "alt": "개구리 엔지니어가 작업실 책상 위에 NV, SPDC, NMR 세 상온 후보 사양 카드를 나란히 놓고 차분히 비교하고 있다."
+    },
+    {
+      "id": "ep1-p4-nv-choice",
+      "output": "ep1-p4-nv-choice.jpg",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm relaxed mood. One single green frog engineer with round thin dark glasses, wearing a cozy tan workshop cardigan over a cream shirt with a calm wry smile, sits at the sunlit wooden desk gently holding up a small transparent sample case containing a tiny diamond plate, while on the desk sit a compact tabletop RF board tagged \"2.87 GHz\", a small unpowered optical lens mount, and a neat notebook tagged \"NV\" in warm afternoon workshop light. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "labels": [
+        "2.87 GHz",
+        "NV"
+      ],
+      "caption": "단계별로 밟아 갈 NV 센터.",
+      "dialogue": [
+        {
+          "speaker": "oozoofrog",
+          "text": "다음 편엔 장바구니 빈칸부터\n하나씩 채워 보자."
+        }
+      ],
+      "alt": "카디건을 입은 개구리 엔지니어가 투명 케이스 속 작은 다이아몬드 판을 들어 보이며 2.87 GHz 보드와 NV 노트를 살펴본다."
+    }
+  ]
+}
