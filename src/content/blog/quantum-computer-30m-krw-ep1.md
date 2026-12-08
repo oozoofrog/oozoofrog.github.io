@@ -1,5 +1,5 @@
 ---
-title: "3,000만 원 양자 컴퓨터 1편: 초전도·이온트랩을 빼고 다이아몬드 NV를 고른 이유"
+title: "3000만원 내에서 양자 컴퓨터 만들기 - 예산 내의 선택지"
 summary: "예산 3,000만 원으로 진짜 큐비트를 만질 수 있는지 따져 봤다. 초전도와 이온트랩은 냉각·진공 설비에서 먼저 탈락하고, 상온 후보 셋(다이아몬드 NV, SPDC 광자쌍, 탁상형 NMR)의 BOM을 공개 가격으로 비교한 뒤 NV 센터를 연재의 주 구조로 정했다."
 date: 2026-12-08 12:00:00 +0900
 categories: [Quantum, Hardware]
@@ -7,7 +7,7 @@ tags: [quantum-computing, nv-center, odmr, spdc, nmr, bom]
 public: true
 ---
 
-예산 3,000만 원으로 시뮬레이터가 아닌 실제 큐비트를 초기화하고, 돌리고, 읽어 낼 수 있을까. 공개 가격을 모아 보면 초전도와 이온트랩은 큐비트 칩이나 이온보다 냉각·진공 설비에서 먼저 예산을 넘는다. 상온에서 양자 현상을 만질 수 있는 후보는 다이아몬드 NV 센터, SPDC 광자쌍, 탁상형 NMR 세 가지가 남는다. 이 글은 세 후보의 BOM을 같은 기준으로 비교하고, 이 연재가 NV 센터를 주 구조로 고른 이유를 정리한다.
+예산 3,000만 원으로 시뮬레이터가 아닌 실제 큐비트를 초기화하고, 돌리고, 읽어 낼 수 있을까. 공개 가격을 모아 보면 초전도와 이온트랩은 큐비트 칩이나 이온보다 냉각·진공 설비에서 먼저 예산을 넘는다. 상온에서 양자 현상을 만질 수 있는 후보는 다이아몬드 NV 센터, SPDC 광자쌍, 탁상형 NMR 세 가지가 남는다. 세 후보의 공개 가격을 같은 기준으로 따져 본 끝에 다이아몬드 NV 센터를 주 구조로 정했다.
 
 ## 3,000만 원과 실물 하드웨어, 그리고 통과 기준 세 단계
 
@@ -16,20 +16,20 @@ public: true
     <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p1-premise.jpg" alt="햇살 드는 작업실 의자에 앉은 개구리 엔지니어가 만년필로 ₩30M 예산이 적힌 공책을 차분히 정리하고 있다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">예산 3,000만 원, 실물 큐비트.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">시뮬레이터는 빼고,</text><text x="58" y="176" font-size="24" fill="#1f2937">책상 위에서 시작해 보자.</text></svg>
   </div>
-  <figcaption>예산 3,000만 원, 실물 큐비트. 개구리: “시뮬레이터는 빼고, 책상 위에서 시작해 보자.”</figcaption>
+  <figcaption>예산 3,000만 원, 실물 큐비트. 개구리: "시뮬레이터는 빼고, 책상 위에서 시작해 보자."</figcaption>
 </figure>
 
 먼저 숫자와 범위를 고정한다.
 
-- **예산**: 30,000,000원. 환율은 1달러 1,360~1,500원으로 가정해 **약 20,000~22,000달러**로 잡는다. 이 글의 달러 가격은 모두 이 범위로 원화 예산과 비교한다. 실제 구매 시점의 환율, 관부가세, 배송비는 반영하지 않았다.
-- **실물**: 고전 컴퓨터 위의 양자 회로 시뮬레이터는 제외한다. 큐비트 역할을 하는 물리계가 책상 위에 있어야 한다.
-- **범위 밖**: 오류 정정이 되는 범용 양자 프로세서, 쇼어 알고리즘으로 의미 있는 수를 인수분해하는 일은 이 예산에서 목표로 삼지 않는다. 처음부터 빼 두지 않으면 연재 끝에서 기준을 바꾸게 된다.
+- **예산은 30,000,000원이다.** 환율은 1달러 1,360~1,500원으로 가정해 **약 20,000~22,000달러**로 잡는다. 이 글의 달러 가격은 모두 이 범위로 원화 예산과 비교한다. 실제 구매 시점의 환율, 관부가세, 배송비는 반영하지 않았다.
+- **실물 하드웨어만 쓴다.** 고전 컴퓨터 위의 양자 회로 시뮬레이터는 제외한다. 큐비트 역할을 하는 물리계가 책상 위에 있어야 한다.
+- **범위 밖 목표도 정해 둔다.** 오류 정정이 되는 범용 양자 프로세서, 쇼어 알고리즘으로 의미 있는 수를 인수분해하는 일은 이 예산에서 목표로 삼지 않는다. 처음부터 빼 두지 않으면 연재 끝에서 기준을 바꾸게 된다.
 
 통과 기준은 세 단계로 둔다.
 
-1. **CW-ODMR**: 레이저와 마이크로파를 연속으로 켠 채 주파수를 훑어, 2.87 GHz 부근에서 형광이 줄어드는 딥을 본다. 스핀 상태를 광학적으로 읽을 수 있다는 첫 증거다.
-2. **펄스 Rabi 진동**: 마이크로파 펄스 길이를 바꾸며 형광이 주기적으로 오르내리는 것을 본다. 이 단계에서 비로소 "큐비트를 정해진 각도만큼 돌린다"는 말을 쓸 수 있다.
-3. **단일 NV·2큐비트 벽**: 다이아몬드 안의 NV 하나만 골라 보고, 전자 스핀과 주변 핵스핀을 묶어 2큐비트를 시도한다. 이 단계는 예산 안에서 끝까지 갈 수 있다고 약속하지 않는다. 어디서 막히는지 기록하는 것이 목표다.
+1. **CW-ODMR.** 레이저와 마이크로파를 연속으로 켠 채 주파수를 훑어, 2.87 GHz 부근에서 형광이 줄어드는 딥을 본다. 스핀 상태를 광학적으로 읽을 수 있다는 첫 증거다.
+2. **펄스 Rabi 진동.** 마이크로파 펄스 길이를 바꾸며 형광이 주기적으로 오르내리는 것을 본다. 이 단계에서 비로소 "큐비트를 정해진 각도만큼 돌린다"는 말을 쓸 수 있다.
+3. **단일 NV·2큐비트 벽.** 다이아몬드 안의 NV 하나만 골라 보고, 전자 스핀과 주변 핵스핀을 묶어 2큐비트를 시도한다. 이 단계는 예산 안에서 끝까지 갈 수 있다고 약속하지 않는다. 어디서 막히는지 기록하는 것이 목표다.
 
 ## 초전도와 이온트랩은 설비에서 먼저 탈락한다
 
@@ -38,7 +38,7 @@ public: true
     <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p2-cryo-out.jpg" alt="개구리 엔지니어가 $415,294와 10 mK가 적힌 희석 냉동기 도면 출력물을 문진 아래 조용히 치워 두고 차를 마신다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">초전도 냉동기 한 대가 20배.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">초전도와 이온트랩은 접고</text><text x="58" y="176" font-size="24" fill="#1f2937">상온으로 내려오자.</text></svg>
   </div>
-  <figcaption>초전도 냉동기 한 대가 20배. 개구리: “초전도와 이온트랩은 접고 상온으로 내려오자.”</figcaption>
+  <figcaption>초전도 냉동기 한 대가 20배. 개구리: "초전도와 이온트랩은 접고 상온으로 내려오자."</figcaption>
 </figure>
 
 ### 초전도: 냉동기 한 대가 예산의 약 19~21배다
@@ -58,16 +58,16 @@ public: true
 <figure class="comic-panel">
   <div class="comic-panel__art">
     <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p3-room-temp-bom.jpg" alt="개구리 엔지니어가 작업실 책상 위에 NV, SPDC, NMR 세 상온 후보 사양 카드를 나란히 놓고 차분히 비교하고 있다." width="1200" height="896" loading="lazy" decoding="async" />
-    <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">상온에 남은 후보는 셋.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">감이 아니라 공개 가격표로</text><text x="58" y="176" font-size="24" fill="#1f2937">나란히 놓고 비교한다.</text></svg>
+    <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">상온에 남은 후보는 셋.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">감이 아니라 공개 가격표로</text><text x="58" y="176" font-size="24" fill="#1f2937">나란히 놓고 비교해 보자.</text></svg>
   </div>
-  <figcaption>상온에 남은 후보는 셋. 개구리: “감이 아니라 공개 가격표로 나란히 놓고 비교한다.”</figcaption>
+  <figcaption>상온에 남은 후보는 셋. 개구리: "감이 아니라 공개 가격표로 나란히 놓고 비교해 보자."</figcaption>
 </figure>
 
 아래 표의 근거 열은 세 가지로 나눈다.
 
-- **공개가**: 유통사·판매처 목록이나 데이터시트에 적힌 가격. 조회 시점이 다를 수 있다.
-- **제3자 추정**: 대학 페이지나 논문이 적어 둔 구축비.
-- **기획 추정**: 이 연재를 기획하며 잡은 시장 가격대. 근거 문서가 없으므로 2편 이후 견적으로 바꾼다.
+- **공개가.** 유통사·판매처 목록이나 데이터시트에 적힌 가격. 조회 시점이 다를 수 있다.
+- **제3자 추정.** 대학 페이지나 논문이 적어 둔 구축비.
+- **기획 추정.** 이 연재를 기획하며 잡은 시장 가격대. 근거 문서가 없으므로 2편 이후 견적으로 바꾼다.
 
 ### 다이아몬드 NV 센터: 예산을 단계별로 쓸 수 있다
 
@@ -81,9 +81,9 @@ NV 센터는 다이아몬드 격자에서 탄소 자리 하나에 질소가 들�
 
 중간 단계에서 공개가를 확인한 품목은 다음과 같다.
 
-- **Red Pitaya STEMlab 125-14 스타터 키트**: Digi-Key 목록가 470.11달러.
-- **Windfreak SynthHD Mini**(10 MHz~15 GHz 신호원): 2021년 예비 데이터시트 표기가 1,249달러. 현재 가격은 확인하지 못했다.
-- **Element Six DNV-B1**(NV 앙상블용 CVD 다이아몬드, NV 농도 약 300 ppb): 공개 가격을 찾지 못했다. 제조사 웹스토어나 견적으로 확인해야 한다.
+- Red Pitaya STEMlab 125-14 스타터 키트는 Digi-Key 목록가가 470.11달러다.
+- Windfreak SynthHD Mini(10 MHz~15 GHz 신호원)는 2021년 예비 데이터시트 표기가 1,249달러다. 현재 가격은 확인하지 못했다.
+- Element Six DNV-B1(NV 앙상블용 CVD 다이아몬드, NV 농도 약 300 ppb)은 공개 가격을 찾지 못했다. 제조사 웹스토어나 견적으로 확인해야 한다.
 
 532 nm 레이저와 마이크로파 증폭기, 광학 부품은 아직 견적이 없다. 2편에서 이 빈칸부터 채운다.
 
@@ -112,8 +112,8 @@ NMR 양자 컴퓨터는 분자 안 핵스핀을 큐비트로 쓰고 라디오파
 
 직접 만들려면 두 가지 벽이 있다.
 
-- **자석 균일도**: 수소 핵의 라모어 주파수는 1 T에서 약 42.58 MHz이므로 1 ppm 불균일은 약 42.6 Hz 퍼짐이 된다. 큐비트 사이 J 결합은 보통 수 Hz~수백 Hz 범위라서, 이를 갈라 보려면 시료 부피 안에서 ppm보다 훨씬 좋은 균일도가 필요하다. 영구자석 Halbach 배열은 자기장 세기는 쉽게 얻지만, 이 균일도는 심(shim) 코일과 정밀 조립으로 따로 맞춰야 한다.
-- **확장 한계**: 상온 NMR은 분자 집단 전체의 평균 신호를 본다. 1 T, 300 K에서 수소 핵의 열평형 분극을 계산하면 약 3.4×10⁻⁶이다. 순수 상태 대신 유사 순수 상태(pseudo-pure state)를 만들어 쓰는데, 큐비트 수가 늘수록 쓸 수 있는 신호가 지수적으로 줄어든다는 분석이 1997년 Warren의 논문 이후 반복해서 나왔다. Braunstein 등(1999)은 당시 NMR 실험의 상태가 얽힘 없이도 설명될 수 있음을 보였다.
+- **자석 균일도.** 수소 핵의 라모어 주파수는 1 T에서 약 42.58 MHz이므로 1 ppm 불균일은 약 42.6 Hz 퍼짐이 된다. 큐비트 사이 J 결합은 보통 수 Hz~수백 Hz 범위라서, 이를 갈라 보려면 시료 부피 안에서 ppm보다 훨씬 좋은 균일도가 필요하다. 영구자석 Halbach 배열은 자기장 세기는 쉽게 얻지만, 이 균일도는 심(shim) 코일과 정밀 조립으로 따로 맞춰야 한다.
+- **확장 한계.** 상온 NMR은 분자 집단 전체의 평균 신호를 본다. 1 T, 300 K에서 수소 핵의 열평형 분극을 계산하면 약 3.4×10⁻⁶이다. 순수 상태 대신 유사 순수 상태(pseudo-pure state)를 만들어 쓰는데, 큐비트 수가 늘수록 쓸 수 있는 신호가 지수적으로 줄어든다는 분석이 1997년 Warren의 논문 이후 반복해서 나왔다. Braunstein 등(1999)은 당시 NMR 실험의 상태가 얽힘 없이도 설명될 수 있음을 보였다.
 
 NMR은 "2큐비트 장치를 3,000만 원 안에서 산다"는 기준선으로 남긴다. 장치를 산 뒤에는 자석도 펄스 회로도 직접 건드릴 여지가 적어 빌드 로그 소재로는 약하다.
 
@@ -134,7 +134,7 @@ NMR은 "2큐비트 장치를 3,000만 원 안에서 산다"는 기준선으로 �
     <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p4-nv-choice.jpg" alt="카디건을 입은 개구리 엔지니어가 투명 케이스 속 작은 다이아몬드 판을 들어 보이며 2.87 GHz 보드와 NV 노트를 살펴본다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="36" width="396" height="52" rx="4" fill="#fffdf6" stroke="#1f2937" stroke-width="2"/><text x="54" y="70" font-size="23" font-weight="700" fill="#1f2937">단계별로 밟아 갈 NV 센터.</text><rect x="36" y="104" width="396" height="92" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 193 L420 238 L394 193" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="142" font-size="24" fill="#1f2937">다음 편엔 장바구니 빈칸부터</text><text x="58" y="176" font-size="24" fill="#1f2937">하나씩 채워 보자.</text></svg>
   </div>
-  <figcaption>단계별로 밟아 갈 NV 센터. 개구리: “다음 편엔 장바구니 빈칸부터 하나씩 채워 보자.”</figcaption>
+  <figcaption>단계별로 밟아 갈 NV 센터. 개구리: "다음 편엔 장바구니 빈칸부터 하나씩 채워 보자."</figcaption>
 </figure>
 
 NV 센터를 주 구조로 고른 이유는 세 가지다.
