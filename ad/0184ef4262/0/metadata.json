@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "ad0184ef4262",
+  "session_id": "490cb540-86bd-4600-97ec-9f27b429c532",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-08T06:47:20.614586Z",
+  "branch": "oozoofrog/quantum-budget-ep1",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/layouts/BlogPost.astro"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "6438f30aae46",
+  "checkpoint_transcript_start": 718,
+  "transcript_lines_at_start": 718,
+  "token_usage": {
+    "input_tokens": 62,
+    "cache_creation_tokens": 50900,
+    "cache_read_tokens": 6843578,
+    "output_tokens": 17978,
+    "api_call_count": 29
+  },
+  "session_metrics": {
+    "turn_count": 3
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-08T06:47:20.130617Z",
+    "agent_lines": 52,
+    "agent_removed": 0,
+    "human_added": 110,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 162,
+    "total_lines_changed": 162,
+    "agent_percentage": 32.098765432098766,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}

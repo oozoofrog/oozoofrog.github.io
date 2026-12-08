@@ -1,0 +1,25 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "ad0184ef4262",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/quantum-budget-ep1",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/layouts/BlogPost.astro"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ad/0184ef4262/0/metadata.json",
+      "transcript": "/ad/0184ef4262/0/full.jsonl",
+      "content_hash": "/ad/0184ef4262/0/content_hash.txt",
+      "prompt": "/ad/0184ef4262/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 62,
+    "cache_creation_tokens": 50900,
+    "cache_read_tokens": 6843578,
+    "output_tokens": 17978,
+    "api_call_count": 29
+  }
+}
