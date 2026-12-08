@@ -5,3 +5,7 @@ Lead the home page with the most recent public post. Readers should see its titl
 Use generated illustrations to support the writing. Keep them outside the reading path. Readers must be able to find and read each post with images turned off. Keep charts, screenshots, and other evidence with the text they explain.
 
 Keep the author introduction on the About page. Use the home page and the archive to help readers choose a post.
+
+# Comic illustrations
+
+Draw comic panels in the locked `ligne-claire-calm-v1` style. Follow `comic-style/ligne-claire-calm/GUIDE.md`, and run `npm run lint:comic` on the manifest before generating and on each image after.

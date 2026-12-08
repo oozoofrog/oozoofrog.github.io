@@ -1,0 +1,91 @@
+{
+  "styleId": "ligne-claire-calm-v1",
+  "name": "Ligne Claire Calm Workshop (Style E)",
+  "reference": {
+    "path": "reference.jpg",
+    "sha256": "873e94235f7a8a273bca8f5d7f4bf4d1054b660b9475424c1a913178d6caf4e5",
+    "width": 1200,
+    "height": 896,
+    "aspectRatio": 1.3333,
+    "aspectTolerance": 0.03,
+    "minWidth": 960,
+    "minHeight": 720
+  },
+  "character": {
+    "name": "oozoofrog",
+    "description": "Green frog engineer with round thin dark-rimmed glasses, relaxed rolled-sleeve button-up shirt or workshop cardigan, calm wry smile.",
+    "mustNot": ["popping eyes", "screaming", "slapstick panic", "sweat drops"],
+    "requiredConcepts": [
+      { "id": "green-frog", "anyOf": ["green frog"] },
+      { "id": "round-glasses", "anyOf": ["round thin dark glasses", "round thin glasses", "round glasses"] }
+    ]
+  },
+  "environment": {
+    "setting": "Calm home workshop: wooden desk, pegboard tools, bookshelves, window light, potted plant.",
+    "palette": {
+      "wallCream": "#f4ead2",
+      "woodOchre": "#c98f4e",
+      "shirtCream": "#efe4d4",
+      "frogOlive": "#9aa45a",
+      "slateBlue": "#7f97a8",
+      "ink": "#1f1f1f"
+    }
+  },
+  "promptContract": {
+    "requiredConcepts": [
+      { "id": "ligne-claire", "anyOf": ["ligne claire"] },
+      { "id": "clean-outline", "anyOf": ["clean even-weight ink outline", "even-weight ink outline", "clean ink outline", "even-weight ink line"] },
+      { "id": "flat-color", "anyOf": ["flat pastel", "flat earth", "flat color", "flat colour"] },
+      { "id": "calm-mood", "anyOf": ["calm", "relaxed", "unhurried"] },
+      { "id": "lettering-space", "anyOf": ["clean upper-left", "empty upper-left", "upper-left lettering space"] }
+    ],
+    "bannedMood": ["shock", "panic", "scream", "jaw drop", "speedlines", "speed lines", "explosion", "sweat drop", "popping eyes", "eyes popping", "frantic", "terrified"],
+    "bannedOffStyle": ["watercolor", "watercolour", "screentone", "halftone", "risograph", "photorealistic", "3d render", "cyberpunk", "neon", "chibi", "anime shading", "oil painting", "charcoal", "cross-hatching", "pencil sketch"],
+    "allowedLabelPattern": "^(?:[₩$€¥]?\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?[KMB]?(?: ?(?:mK|K|nm|µm|mm|GHz|MHz|kHz|Hz|mT|T|mW|W|dB|ppm|ppb|%))?|[A-Z][A-Z0-9]{1,7}(?:-[A-Z0-9]{1,8})?)$",
+    "maxLabelLength": 16,
+    "maxLabelsPerPanel": 3,
+    "safetyRule": {
+      "triggers": ["532 nm", "532nm", "laser"],
+      "requiresAnyOf": ["laser safety goggles", "safety glasses", "safety goggles"]
+    },
+    "koreanLetteringRules": {
+      "fields": ["caption", "dialogue"],
+      "maxCharsPerLine": 24,
+      "maxLinesPerPanel": 4,
+      "bannedPhrases": ["혁신적", "게임 ?체인저", "놀랍게도", "단순한 .*넘어", "결론적으로", "획기적", "압도적"]
+    }
+  },
+  "fileSize": {
+    "warnBytes": 512000,
+    "errorBytes": 2621440
+  },
+  "imageThresholds": {
+    "analysisWidth": 1200,
+    "inkLumaMax": 70,
+    "grayPixelMaxChroma": 12,
+    "flatGradientMax": 4,
+    "highSaturation": { "minSaturation": 0.6, "minValue": 100 },
+    "meanLuma": { "min": 160, "max": 235 },
+    "highSaturationRatio": { "max": 0.02 },
+    "colorfulness": { "min": 25 },
+    "grayRatio": { "max": 0.45 },
+    "inkRatio": { "min": 0.045, "max": 0.16 },
+    "flatRatio": { "min": 0.52 },
+    "safeZone": {
+      "x": [0.03, 0.36],
+      "y": [0.04, 0.28],
+      "textColor": "#1f2937",
+      "edgeGradientMin": 40,
+      "minMeanLuma": 200,
+      "maxLumaStd": 35,
+      "maxEdgeRatio": 0.06,
+      "minContrast": 4.5,
+      "minLegibleRatio": 0.9
+    },
+    "calibration": "Measured on reference.jpg (only Style E positive) and five rejected candidates (Styles A, B, C, D, F) on 2026-12-08. See GUIDE.md for the table and the limits of one-positive calibration."
+  },
+  "vision": {
+    "defaultModel": "gemini-2.5-flash",
+    "minScore": 4
+  }
+}
