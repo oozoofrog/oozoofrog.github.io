@@ -4,7 +4,7 @@ summary: "예산 3,000만 원으로 진짜 큐비트를 만질 수 있는지 따
 date: 2026-12-08 12:00:00 +0900
 categories: [Quantum, Hardware]
 tags: [quantum-computing, nv-center, odmr, spdc, nmr, bom]
-public: false
+public: true
 ---
 
 예산 3,000만 원으로 시뮬레이터가 아닌 실제 큐비트를 초기화하고, 돌리고, 읽어 낼 수 있을까. 공개 가격을 모아 보면 초전도와 이온트랩은 큐비트 칩이나 이온보다 냉각·진공 설비에서 먼저 예산을 넘는다. 상온에서 양자 현상을 만질 수 있는 후보는 다이아몬드 NV 센터, SPDC 광자쌍, 탁상형 NMR 세 가지가 남는다. 이 글은 세 후보의 BOM을 같은 기준으로 비교하고, 이 연재가 NV 센터를 주 구조로 고른 이유를 정리한다.
