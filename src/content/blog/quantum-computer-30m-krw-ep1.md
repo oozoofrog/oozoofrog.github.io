@@ -49,7 +49,7 @@ public: true
 
 초전도 큐비트(트랜스몬)는 보통 수 GHz 대역에서 동작한다. 5 GHz 큐비트의 에너지 간격 hf를 볼츠만 상수로 나눠 온도로 바꾸면 약 0.24 K다. 상온 300 K는 이보다 약 1,250배 높다. 열적 들뜸이 큐비트 상태를 덮지 않게 하려면 0.24 K보다 훨씬 낮은 수십 mK 이하로 내려야 하고, 그래서 희석 냉동기가 필요하다.
 
-가격을 공개한 자료는 드물다. 미국 센트럴플로리다대학교(UCF)의 단독 조달 문서에는 Bluefors LD250 희석 냉동기 시스템이 **415,294.57달러**로 적혀 있다. 기관 한 곳의 견적이고 표준 가격표는 아니다. 그래도 이 숫자 하나가 3,000만 원 예산의 약 19~21배다. 여기에 냉동기 안까지 내려가는 마이크로파 배선과 감쇠기, 저온 증폭기, 큐비트 칩 제작비는 아직 넣지도 않았다.
+가격을 공개한 자료는 드물다. 미국 센트럴플로리다대학교(UCF)의 단독 조달 문서에는 [Bluefors LD250](https://bluefors.com/products/dilution-refrigerator-measurement-systems/ld-dilution-refrigerator-measurement-system/) 희석 냉동기 시스템이 **415,294.57달러**로 적혀 있다. 기관 한 곳의 견적이고 표준 가격표는 아니다. 그래도 이 숫자 하나가 3,000만 원 예산의 약 19~21배다. 여기에 냉동기 안까지 내려가는 마이크로파 배선과 감쇠기, 저온 증폭기, 큐비트 칩 제작비는 아직 넣지도 않았다.
 
 돈이 있어도 개인은 장바구니에 담을 곳이 없다. 희석 냉동기, 극저온 동축 배선, 파운드리에서 찍는 큐비트 칩에는 소비자용 웹스토어 결제 버튼이 없다. 기관이나 법인 명의로 견적(RFQ)을 요청하고, 납기 계약을 맺고, 냉동기를 받을 실험실 전력·냉각수 설비를 먼저 갖춰야 한다.
 
@@ -85,20 +85,20 @@ NV 쪽 부품은 대부분 개인 카드로 결제할 수 있는 웹스토어에
 
 | 역할 | 품번·구매처 | 공개가(달러) | 메모 |
 | --- | --- | --- | --- |
-| 다이아몬드 시료 | Adámas Nanotechnologies 단일 미세 다이아몬드 센서(약 800 µm, 폴리머 봉지) 또는 광학 등급 단결정 CVD 판(예: 3×3×0.25 mm) | 200 / 600~1,000 이상 | 웹스토어 소량 직주문. 센서에는 개별 ODMR 스펙트럼이 붙는다. 특수 규격 판은 견적 |
-| 532 nm 여기 레이저 | Thorlabs CPS532(콜리메이트 DPSS 모듈, 4.5 mW) | 약 202.10 | 5 mW 미만 |
-| 빛 가르기 | Thorlabs DMLP567(1인치 567 nm 장파장 통과 다이크로익 거울) | 약 214.81 | 녹색은 반사, 붉은 형광은 통과 |
-| 펌프광 차단 | Thorlabs FELH0600 또는 FELH0650(25 mm 장파장 통과 필터) | 약 165~170 | EU 목록가 153.86유로 |
-| 눈 보호 | Thorlabs LG3(532 nm 레이저 보안경) | 약 185~233 | EU 목록가 173.25유로, 미국 유통사 약 233달러 |
-| 형광 검출 | Thorlabs PDA100A2(증폭형 실리콘 포토다이오드) | 약 439.90 | EU 목록가 399.87유로 |
-| 2.87 GHz 신호원 | Analog Devices EVAL-ADF4351EB1Z 평가 보드(Digi-Key) | 293.65 | 칩만 사서 PCB를 직접 그리면 ADF4351BCPZ 1개 약 18.80달러 |
-| RF 증폭기 | Mini-Circuits ZRL-3500+(700 MHz~3.5 GHz) | 139.95~185.88 | Digi-Key 또는 Mini-Circuits 직판 |
-| 계측·펄스 | Red Pitaya STEMlab 125-14 스타터 키트(Digi-Key) | 470.11 | FPGA로 펄스 타이밍까지 처리 |
+| 다이아몬드 시료 | Adámas Nanotechnologies [단일 미세 다이아몬드 센서](https://www.adamasnano.com/single-particle-sensors)(약 800 µm, 폴리머 봉지) 또는 [광학 등급 단결정 CVD 판](https://www.adamasnano.com/diamond-plates)(예: 3×3×0.25 mm) | 200 / 600~1,000 이상 | 웹스토어 소량 직주문. 센서에는 개별 ODMR 스펙트럼이 붙는다. 특수 규격 판은 견적 |
+| 532 nm 여기 레이저 | [Thorlabs CPS532](https://www.thorlabs.com/item/CPS532)(콜리메이트 DPSS 모듈, 4.5 mW) | 약 202.10 | 5 mW 미만 |
+| 빛 가르기 | [Thorlabs DMLP567](https://www.thorlabs.com/item/DMLP567)(1인치 567 nm 장파장 통과 다이크로익 거울) | 약 214.81 | 녹색은 반사, 붉은 형광은 통과 |
+| 펌프광 차단 | [Thorlabs FELH0600](https://www.thorlabs.com/item/FELH0600) 또는 [FELH0650](https://www.thorlabs.com/item/FELH0650)(25 mm 장파장 통과 필터) | 약 165~170 | EU 목록가 153.86유로 |
+| 눈 보호 | [Thorlabs LG3](https://www.thorlabs.com/item/LG3)(532 nm 레이저 보안경) | 약 185~233 | EU 목록가 173.25유로, 미국 유통사 약 233달러 |
+| 형광 검출 | [Thorlabs PDA100A2](https://www.thorlabs.com/item/PDA100A2)(증폭형 실리콘 포토다이오드) | 약 439.90 | EU 목록가 399.87유로 |
+| 2.87 GHz 신호원 | [Analog Devices EVAL-ADF4351EB1Z](https://www.digikey.kr/ko/products/detail/analog-devices-inc/EVAL-ADF4351EB1Z/3542782) 평가 보드(Digi-Key) | 293.65 | 칩만 사서 PCB를 직접 그리면 [ADF4351BCPZ](https://www.digikey.com/en/products/detail/analog-devices-inc/ADF4351BCPZ/3340515) 1개 약 18.80달러 |
+| RF 증폭기 | [Mini-Circuits ZRL-3500+](https://www.minicircuits.com/WebStore/dashboard.html?model=ZRL-3500%2B)(700 MHz~3.5 GHz) | 139.95~185.88 | Digi-Key 또는 Mini-Circuits 직판 |
+| 계측·펄스 | [Red Pitaya STEMlab 125-14 스타터 키트](https://www.digikey.com/en/products/detail/red-pitaya-d-d/IZD0007/6579245)(Digi-Key) | 470.11 | FPGA로 펄스 타이밍까지 처리 |
 | **합계** | | **약 2,311~3,209** | 대물렌즈, 마운트, 케이블, 안테나 PCB, 배송비, 관부가세 제외 |
 
 환율 상단인 1,500원으로 계산해도 약 350만~480만 원이다. 3,000만 원 중 2,500만 원 넘게 남으므로 레이저 출력, AOM, 더 좋은 다이아몬드, 통관 비용을 올릴 여유가 크다.
 
-품목마다 위아래 선택지가 있다. 다이아몬드는 Adámas의 저질소 형광 미세 다이아몬드 분말(100~200 µm, 10 mg)이 333달러이고, Element Six DNV-B1(NV 농도 약 300 ppb CVD 판)은 공개가가 없어 제조사나 유통사에 견적을 받아야 한다. 신호원을 넓은 대역으로 올리면 Windfreak SynthHD Mini(10 MHz~15 GHz)가 2021년 예비 데이터시트 기준 1,249달러인데, 현재 가격은 확인하지 못했다. 증폭기는 소형 ZX60 계열이 30~75달러 이상, 고출력 ZHL-42W+가 400~600달러 이상이다.
+품목마다 위아래 선택지가 있다. 다이아몬드는 Adámas의 [저질소 형광 미세 다이아몬드 분말](https://www.adamasnano.com/low-nitrogen-microdiamond)(100~200 µm, 10 mg)이 333달러이고, [Element Six DNV-B1](https://www.e6.com/about/news/dnv-b1-launch)(NV 농도 약 300 ppb CVD 판)은 공개가가 없어 제조사나 유통사에 견적을 받아야 한다. 신호원을 넓은 대역으로 올리면 [Windfreak SynthHD Mini](https://windfreaktech.com/product/synthhd-mini/)(10 MHz~15 GHz)가 2021년 예비 데이터시트 기준 1,249달러인데, 현재 가격은 확인하지 못했다. 증폭기는 소형 [ZX60 계열](https://www.minicircuits.com/WebStore/dashboard.html?model=ZX60-33LN%2B)이 30~75달러 이상, 고출력 [ZHL-42W+](https://www.minicircuits.com/WebStore/dashboard.html?model=ZHL-42W%2B)가 400~600달러 이상이다.
 
 마이크로파를 다이아몬드에 넣는 안테나는 사지 않고 만든다. 구리선을 작은 고리로 감아 시료 옆에 두는 방법이 가장 싸다. 조금 더 정돈하려면 KiCad로 50 Ω 코플래너 도파관(CPW) PCB를 그려 JLCPCB나 국내 PCB 업체에 맡기고, SMA 커넥터를 다이아몬드 바로 옆에 납땜한다.
 
@@ -118,21 +118,21 @@ SPDC(자발적 매개 하향 변환)는 405 nm 펌프 광자 하나가 BBO 같�
 | 405 nm 펌프 레이저 | 500~1,500달러 | 기획 추정 (견적 미확보) |
 | BBO 결정 | 600~1,200달러 | 기획 추정 (견적 미확보) |
 | 파장판, 편광 빔 분할기 등 광학계 | 1,500~3,000달러 | 기획 추정 (견적 미확보) |
-| Excelitas SPCM-AQRH 계열 2대 | 6,220~22,167.50달러 | 공개가 (Digi-Key 목록). 1대 3,110~11,083.75달러 |
+| [Excelitas SPCM-AQRH 계열](https://www.digikey.com/en/products/filter/optical-sensors/photonics-counters-detectors-spcm-single-photon-counting-module/1011) 2대 | 6,220~22,167.50달러 | 공개가 (Digi-Key 목록). 1대 3,110~11,083.75달러 |
 | 동시 계수용 FPGA·TDC | 1,500~4,000달러 | 기획 추정 (견적 미확보) |
 | **부품 합계** | **약 10,320~31,868달러** | 위 행의 합 |
 
-검출기만 따로 보면 Digi-Key의 섬유 결합형 SPCM-AQRH-43-FC 두 대가 11,632.50달러로 예산의 약 53~58%다. 암계수가 낮은 SPCM-AQRH-16 두 대(22,167.50달러)를 고르면 검출기만으로 예산을 넘는다.
+검출기만 따로 보면 Digi-Key의 섬유 결합형 [SPCM-AQRH-43-FC](https://www.digikey.com/en/products/detail/excelitas-technologies/SPCM-AQRH-43-FC/10129398) 두 대가 11,632.50달러로 예산의 약 53~58%다. 암계수가 낮은 [SPCM-AQRH-16](https://www.digikey.kr/ko/products/detail/excelitas-technologies/SPCM-AQRH-16/6235283) 두 대(22,167.50달러)를 고르면 검출기만으로 예산을 넘는다.
 
 검출기는 Digi-Key에서 개인도 주문할 수 있다. 다만 한국으로 들여올 때 전파법 적합성평가 대상으로 분류되면 개인 사용 면제는 모델별 1대에 한정되므로, 같은 모듈 두 대를 한꺼번에 직구하면 면제를 받을 수 없다. 장비가 도착한 뒤에도 BBO 결정과 광학계를 광학 브레드보드 위에서 1도 미만의 각도 정밀도로 맞춰야 동시 계수가 나온다.
 
-완성형 교육 키트는 더 비싸다. Thorlabs EDU-QOP1(양자 광학 교육 키트)은 2024년 AALPA 페이지에 33,757.26달러, 한 유통사 목록에 41,205달러로 올라 있어 예산의 약 1.5~2.1배다. 광학 브레드보드는 별도다. qutools quED는 2024년 노스다코타대학교 페이지가 기본 구성 약 70,000달러, 추가 모듈 포함 약 100,000달러로 적었다. 같은 페이지는 부품을 사서 직접 꾸미면 25,000~30,000달러 정도라고 추정했다.
+완성형 교육 키트는 더 비싸다. [Thorlabs EDU-QOP1](https://www.thorlabs.com/item/EDU-QOP1)(양자 광학 교육 키트)은 2024년 AALPA 페이지에 33,757.26달러, 한 유통사 목록에 41,205달러로 올라 있어 예산의 약 1.5~2.1배다. 광학 브레드보드는 별도다. [qutools quED](https://qutools.com/qued/)는 2024년 노스다코타대학교 페이지가 기본 구성 약 70,000달러, 추가 모듈 포함 약 100,000달러로 적었다. 같은 페이지는 부품을 사서 직접 꾸미면 25,000~30,000달러 정도라고 추정했다.
 
 SPDC로는 얽힘을 직접 볼 수 있다. 하지만 광자는 날아가 버리므로 큐비트를 붙잡아 두고 여러 번 조작하는 연재 흐름에는 맞지 않는다. 광자 사이 2큐비트 게이트도 측정에 의존하는 확률적 방식이 된다.
 
 ### 탁상형 NMR: 살 수는 있지만 만들 거리가 적다
 
-NMR 양자 컴퓨터는 분자 안 핵스핀을 큐비트로 쓰고 라디오파 펄스로 조작한다. 상용 제품이 있다는 점이 다른 두 후보와 다르다. SpinQ Gemini Mini는 2큐비트 NMR 장치로, 2022년 12월 출시 당시 일본 판매처 가격이 1,188,000엔이었다. 당시 환율로 PC Gamer는 약 8,700달러, Notebookcheck는 약 8,100달러로 환산했다. 예산의 약 37~44%이고, 현재 가격은 확인하지 못했다. 국내에는 덕유항공(DYAIR)이 공식 판매처로 있어 해외 직구 없이 문의할 수 있다.
+NMR 양자 컴퓨터는 분자 안 핵스핀을 큐비트로 쓰고 라디오파 펄스로 조작한다. 상용 제품이 있다는 점이 다른 두 후보와 다르다. SpinQ Gemini Mini는 2큐비트 NMR 장치로, 2022년 12월 출시 당시 일본 판매처 가격이 1,188,000엔이었다. 당시 환율로 PC Gamer는 약 8,700달러, Notebookcheck는 약 8,100달러로 환산했다. 예산의 약 37~44%이고, 현재 가격은 확인하지 못했다. 국내에는 [덕유항공(DYAIR)](https://www.dyairkorea.com/product/detail.html?product_no=735)이 공식 판매처로 있어 해외 직구 없이 문의할 수 있다.
 
 - **직접 제작 시 자석 균일도.** 수소 핵의 라모어 주파수는 1 T에서 약 42.58 MHz이므로 1 ppm 불균일은 약 42.6 Hz 퍼짐이 된다. 큐비트 사이 J 결합은 보통 수 Hz~수백 Hz 범위라서, 이를 갈라 보려면 시료 부피 안에서 ppm보다 훨씬 좋은 균일도가 필요하다. 영구자석 Halbach 배열은 자기장 세기는 쉽게 얻지만, 이 균일도는 심(shim) 코일과 정밀 조립으로 따로 맞춰야 한다.
 - **직접 제작 시 시료.** 2큐비트 액체 NMR 실험에 흔히 쓰는 시료는 클로로포름(CHCl₃)이다. 클로로포름은 「화학물질관리법」상 유독물질이라, 시약 판매처는 사업자나 연구기관 등록과 본인 확인을 요구한다. 개인 명의로는 하드웨어보다 시료에서 먼저 막힌다. SpinQ 같은 완제품은 밀봉된 시료를 장치와 함께 공급하므로 사용자가 시약을 따로 사지 않는다.
@@ -195,29 +195,38 @@ RF 신호원, 증폭기, Red Pitaya 같은 전자 계측기는 전파법 적합�
 ## 참고 자료
 
 - [UCF 단독 조달 문서(Bluefors LD250)](https://procurement.ucf.edu/wp-content/uploads/sites/3/2024/10/2500-SS.pdf)
+- [Bluefors LD250 제품 페이지](https://bluefors.com/products/dilution-refrigerator-measurement-systems/ld-dilution-refrigerator-measurement-system/)
 - [An instructional lab apparatus for quantum experiments with single nitrogen-vacancy centers in diamond (arXiv 2407.15759)](https://arxiv.org/pdf/2407.15759)
 - [J. Stegemann 외, "Modular low-cost 3D printed setup for experiments with NV centers in diamond"(250유로 미만), Eur. J. Phys. 44, 035402 (2023)](https://doi.org/10.1088/1361-6404/acbe7c)
 - [학교용 NV 실험 장치(하드웨어 100유로 미만), MDPI](https://mdpi.com/2673-8724/5/3/18)
 - [Red Pitaya STEMlab 125-14 스타터 키트, Digi-Key](https://www.digikey.com/en/products/detail/red-pitaya-d-d/IZD0007/6579245)
+- [Windfreak SynthHD Mini 판매 페이지](https://windfreaktech.com/product/synthhd-mini/)
 - [Windfreak SynthHD Mini 데이터시트](https://components101.com/sites/default/files/2021-05/Windfreak-SynthHD-Mini-Datasheet.pdf)
 - [Element Six DNV-B1 출시 공지](https://www.e6.com/about/news/dnv-b1-launch)
 - [Excelitas SPCM-AQRH 계열, Digi-Key](https://www.digikey.com/en/products/filter/optical-sensors/photonics-counters-detectors-spcm-single-photon-counting-module/1011)
+- [Excelitas SPCM-AQRH-43-FC, Digi-Key](https://www.digikey.com/en/products/detail/excelitas-technologies/SPCM-AQRH-43-FC/10129398)
+- [Excelitas SPCM-AQRH-16, Digi-Key](https://www.digikey.kr/ko/products/detail/excelitas-technologies/SPCM-AQRH-16/6235283)
+- [Thorlabs EDU-QOP1](https://www.thorlabs.com/item/EDU-QOP1)
+- [qutools quED](https://qutools.com/qued/)
 - [AALPA 2024 Thorlabs Quantum Optics 페이지](https://aalpa.wildapricot.org/Imm2024Thorlabs_QuantumOptics)
 - [노스다코타대학교 quED 페이지(AALPA 2024)](https://aalpa.wildapricot.org/Imm2024UND_QuantumEntanglement)
 - [SpinQ 휴대용 양자 컴퓨터 출시 기사, PC Gamer](https://www.pcgamer.com/you-can-buy-a-portable-quantum-computer-for-under-dollar9k)
 - [SpinQ Gemini Mini 가격 환산, Notebookcheck](https://www.notebookcheck.net/SpinQ-presents-world-s-first-portable-quantum-computers.675200.0.html)
-- [Adámas Nanotechnologies 웹스토어(미세 다이아몬드 센서, 형광 다이아몬드 분말, CVD 판)](https://www.adamasnano.com/)
-- [Thorlabs CPS532](https://www.thorlabs.com/thorproduct.cfm?partnumber=CPS532)
-- [Thorlabs DMLP567](https://www.thorlabs.com/thorproduct.cfm?partnumber=DMLP567)
-- [Thorlabs FELH0600](https://www.thorlabs.com/thorproduct.cfm?partnumber=FELH0600)
-- [Thorlabs FELH0650](https://www.thorlabs.com/thorproduct.cfm?partnumber=FELH0650)
-- [Thorlabs LG3](https://www.thorlabs.com/thorproduct.cfm?partnumber=LG3)
-- [Thorlabs PDA100A2](https://www.thorlabs.com/thorproduct.cfm?partnumber=PDA100A2)
-- [Analog Devices EVAL-ADF4351EB1Z, Digi-Key](https://www.digikey.com/en/products/result?keywords=EVAL-ADF4351EB1Z)
-- [Analog Devices ADF4351BCPZ, Digi-Key](https://www.digikey.com/en/products/result?keywords=ADF4351BCPZ)
+- [Adámas 단일 미세 다이아몬드 센서](https://www.adamasnano.com/single-particle-sensors)
+- [Adámas 저질소 형광 미세 다이아몬드 분말](https://www.adamasnano.com/low-nitrogen-microdiamond)
+- [Adámas 단결정 CVD 다이아몬드 판](https://www.adamasnano.com/diamond-plates)
+- [Thorlabs CPS532](https://www.thorlabs.com/item/CPS532)
+- [Thorlabs DMLP567](https://www.thorlabs.com/item/DMLP567)
+- [Thorlabs FELH0600](https://www.thorlabs.com/item/FELH0600)
+- [Thorlabs FELH0650](https://www.thorlabs.com/item/FELH0650)
+- [Thorlabs LG3](https://www.thorlabs.com/item/LG3)
+- [Thorlabs PDA100A2](https://www.thorlabs.com/item/PDA100A2)
+- [Analog Devices EVAL-ADF4351EB1Z, Digi-Key](https://www.digikey.kr/ko/products/detail/analog-devices-inc/EVAL-ADF4351EB1Z/3542782)
+- [Analog Devices ADF4351BCPZ, Digi-Key](https://www.digikey.com/en/products/detail/analog-devices-inc/ADF4351BCPZ/3340515)
+- [Mini-Circuits ZX60-33LN+](https://www.minicircuits.com/WebStore/dashboard.html?model=ZX60-33LN%2B)
 - [Mini-Circuits ZRL-3500+](https://www.minicircuits.com/WebStore/dashboard.html?model=ZRL-3500%2B)
 - [Mini-Circuits ZHL-42W+](https://www.minicircuits.com/WebStore/dashboard.html?model=ZHL-42W%2B)
-- [덕유항공 SpinQ 국내 판매](https://dyairkorea.com/)
+- [덕유항공 SpinQ 국내 판매](https://www.dyairkorea.com/product/detail.html?product_no=735)
 - [전파법, 국가법령정보센터](https://www.law.go.kr/법령/전파법)
 - [전파법 시행령, 국가법령정보센터](https://www.law.go.kr/법령/전파법시행령)
 - [국립전파연구원](https://www.rra.go.kr/)
