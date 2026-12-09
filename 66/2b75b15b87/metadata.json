@@ -1,0 +1,25 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "662b75b15b87",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/ep1-6illustrations",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/layouts/BlogPost.astro"
+  ],
+  "sessions": [
+    {
+      "metadata": "/66/2b75b15b87/0/metadata.json",
+      "transcript": "/66/2b75b15b87/0/full.jsonl",
+      "content_hash": "/66/2b75b15b87/0/content_hash.txt",
+      "prompt": "/66/2b75b15b87/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 54,
+    "cache_creation_tokens": 108733,
+    "cache_read_tokens": 2626262,
+    "output_tokens": 40959,
+    "api_call_count": 27
+  }
+}
