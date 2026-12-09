@@ -27,7 +27,7 @@ public: true
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
-    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p1-premise.jpg" alt="햇살 드는 작업실 의자에 앉은 개구리 엔지니어가 만년필로 3,000만 원 예산이 적힌 공책을 차분히 정리하고 있다." width="1200" height="896" loading="lazy" decoding="async" />
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p1-premise.jpg" alt="햇살 드는 작업실에서 개구리 엔지니어가 만년필을 들고 빈 공책 앞에 앉아 있다. 책상에는 3,000만 원 예산을 적은 세움 카드와 김이 오르는 커피잔, 황동 자가 놓여 있다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">시뮬레이터는 빼고,</text><text x="58" y="126" font-size="24" fill="#1f2937">책상 위에서 시작해 보자.</text></svg>
   </div>
   <figcaption>개구리: "시뮬레이터는 빼고, 책상 위에서 시작해 보자."</figcaption>
@@ -47,7 +47,7 @@ public: true
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
-    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p2-cryo-out.jpg" alt="개구리 엔지니어가 $415,294와 10 mK가 적힌 희석 냉동기 도면 출력물을 문진 아래 조용히 치워 두고 차를 마신다." width="1200" height="896" loading="lazy" decoding="async" />
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p2-cryo-out.jpg" alt="개구리 엔지니어가 의자에 등을 기대고 머그잔을 든 채 웃고 있다. 책상에는 유리 문진을 올린 희석 냉동기 도면과 $415,294, 10 mK가 적힌 세움 카드가 놓여 있다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">초전도와 이온트랩은 접고</text><text x="58" y="126" font-size="24" fill="#1f2937">상온으로 내려오자.</text></svg>
   </div>
   <figcaption>개구리: "초전도와 이온트랩은 접고 상온으로 내려오자."</figcaption>
@@ -380,7 +380,7 @@ NMR은 "2큐비트 장치를 3,000만 원 안에서 산다"는 기준선으로 �
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
-    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p5-korea-import.jpg" alt="개구리 엔지니어가 $200 택배 상자와 KC 통관 메모 옆에서 LG3 레이저 보안경을 먼저 꺼내 들고 살펴본다." width="1200" height="896" loading="lazy" decoding="async" />
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p5-korea-import.jpg" alt="개구리 엔지니어가 테이프로 봉한 $200 택배 상자를 열기 전에 호박색 LG3 레이저 보안경부터 들어 살펴본다. 책상에는 KC 통관 카드도 세워져 있다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">관세와 전파법 1대 면제,</text><text x="58" y="126" font-size="24" fill="#1f2937">보안경부터 먼저 챙기자.</text></svg>
   </div>
   <figcaption>개구리: "관세와 전파법 1대 면제, 보안경부터 먼저 챙기자."</figcaption>
@@ -404,7 +404,7 @@ RF 신호원, 증폭기, Red Pitaya 같은 전자 계측기는 전파법 적합�
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
-    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p4-nv-choice.jpg" alt="카디건을 입은 개구리 엔지니어가 투명 케이스 속 작은 다이아몬드 판을 들어 살펴본다. 책상에는 2.87 GHz 보드, 렌즈 마운트, NV 카드와 공책이 놓여 있다." width="1200" height="896" loading="lazy" decoding="async" />
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p4-nv-choice.jpg" alt="개구리 엔지니어가 투명 아크릴 케이스 속 작은 다이아몬드 판을 들어 살펴본다. 책상에는 펼친 공책과 NV 카드, 2.87 GHz 카드를 세운 RF 보드, 금속 렌즈 마운트가 놓여 있다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">다음 편엔 장바구니 빈칸부터</text><text x="58" y="126" font-size="24" fill="#1f2937">하나씩 채워 보자.</text></svg>
   </div>
   <figcaption>개구리: "다음 편엔 장바구니 빈칸부터 하나씩 채워 보자."</figcaption>

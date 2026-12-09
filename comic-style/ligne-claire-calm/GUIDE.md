@@ -38,6 +38,8 @@ None of these files are under `src/` or `public/`, so the Astro build does not p
 
 - The frog engineer `oozoofrog` MUST appear as a green frog with round thin dark glasses, a relaxed rolled-sleeve button-up shirt or a workshop cardigan, and a calm wry smile.
 - Every prompt MUST contain the phrases `green frog` and `round thin dark glasses` (or `round glasses`). The linter checks this as `CHAR-001`.
+- For the quantum computer series, `public/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p0-intro.jpg` MUST be the single visual continuity anchor for every later panel. Keep its frog face and proportions, thin dark wire round glasses, rolled-sleeve cream button-up shirt (no cardigan swap) and home workshop room.
+- Short tabletop tags SHOULD sit on upright folded table tent cards or front-facing cards, so the text stays upright and left to right within ±15°.
 - The character MUST NOT show popping eyes, screaming, sweat drops, jaw drops or slapstick panic. Bad news is shown by a raised eyebrow, a sip of tea or a pause.
 
 ## Environment and mood
