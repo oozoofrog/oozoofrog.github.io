@@ -1,0 +1,31 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "0816dbd02aec",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/ep1-orient-krw",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "comic-style/ligne-claire-calm/ep1-manifest.json",
+    "public/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p0-intro.jpg",
+    "public/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p1-premise.jpg",
+    "public/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p3-room-temp-bom.jpg",
+    "public/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p4-nv-choice.jpg",
+    "public/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p5-korea-import.jpg",
+    "src/content/blog/quantum-computer-30m-krw-ep1.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/08/16dbd02aec/0/metadata.json",
+      "transcript": "/08/16dbd02aec/0/full.jsonl",
+      "content_hash": "/08/16dbd02aec/0/content_hash.txt",
+      "prompt": "/08/16dbd02aec/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 22,
+    "cache_creation_tokens": 30532,
+    "cache_read_tokens": 1113443,
+    "output_tokens": 7723,
+    "api_call_count": 10
+  }
+}
