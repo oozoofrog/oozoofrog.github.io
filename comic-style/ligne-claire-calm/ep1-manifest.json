@@ -9,7 +9,7 @@
     {
       "id": "ep1-p0-intro",
       "output": "ep1-p0-intro.jpg",
-      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. A single green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile sits at the wooden desk quietly resting both hands on a closed stack of thick textbooks beside a closed laptop, an open fresh notebook and a coffee mug, while glancing toward the pegboard tool bench in the quiet sunlit home workshop with bookshelves, a potted plant and a sunny window. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. A single green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile sits center-right at the wooden desk facing the viewer, quietly resting both hands on a closed stack of thick textbooks beside a closed laptop, an open blank notebook and a coffee mug, in the quiet sunlit home workshop with a pegboard tool bench on the left, bookshelves, a potted plant and a sunny window. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
       "labels": [],
       "dialogue": [
         {
@@ -17,14 +17,14 @@
           "text": "책과 영상은 다 실패했다.\n직접 만들며 배워 보자."
         }
       ],
-      "alt": "개구리 엔지니어가 책상 위 두꺼운 책과 노트북을 조용히 덮고 공구대와 새 공책 쪽으로 시선을 돌린다."
+      "alt": "개구리 엔지니어가 책상 위 두꺼운 책 더미에 두 손을 얹고, 덮어 둔 노트북과 펼친 새 공책 옆에서 차분히 웃고 있다."
     },
     {
       "id": "ep1-p1-premise",
       "output": "ep1-p1-premise.jpg",
-      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. A single green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile sits seated in the green desk chair at the wooden desk writing calmly with a fountain pen in a wide open notebook headed \"₩30M\", beside a steaming ceramic coffee mug and a neat brass ruler in the quiet sunlit home workshop with bookshelves and a sunny window. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. A single green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile sits in the green desk chair at the wooden desk, facing the viewer and writing calmly with a fountain pen in a wide open notebook that faces the viewer with \"₩30,000,000\" written upright and horizontal, beside a steaming ceramic cup and a neat brass ruler, in the quiet sunlit home workshop with bookshelves and a sunny window. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
       "labels": [
-        "₩30M"
+        "₩30,000,000"
       ],
       "dialogue": [
         {
@@ -32,7 +32,7 @@
           "text": "시뮬레이터는 빼고,\n책상 위에서 시작해 보자."
         }
       ],
-      "alt": "햇살 드는 작업실 의자에 앉은 개구리 엔지니어가 만년필로 ₩30M 예산이 적힌 공책을 차분히 정리하고 있다."
+      "alt": "햇살 드는 작업실 의자에 앉은 개구리 엔지니어가 만년필로 3,000만 원 예산이 적힌 공책을 차분히 정리하고 있다."
     },
     {
       "id": "ep1-p2-cryo-out",
@@ -53,7 +53,7 @@
     {
       "id": "ep1-p3-room-temp-bom",
       "output": "ep1-p3-room-temp-bom.jpg",
-      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. One single green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile sits behind the wooden desk resting chin lightly on one hand while looking down thoughtfully at three tidy hardware comparison cards laid side by side on the desk: a diamond crystal card tagged \"NV\", a dual detector card tagged \"SPDC\", and a compact magnet box card tagged \"NMR\", beside a quiet coffee mug in the sunlit home workshop. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. One single green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile sits behind the wooden desk facing the viewer, resting chin lightly on one hand while looking down thoughtfully at three tidy hardware comparison cards laid side by side along the front edge of the desk, each card facing the viewer with its tag printed upright and horizontal: a diamond crystal card tagged \"NV\", a dual detector card tagged \"SPDC\", and a compact magnet box card tagged \"NMR\", beside a quiet coffee mug in the sunlit home workshop. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
       "labels": [
         "NV",
         "SPDC",
@@ -70,7 +70,7 @@
     {
       "id": "ep1-p4-nv-choice",
       "output": "ep1-p4-nv-choice.jpg",
-      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm relaxed mood. One single green frog engineer with round thin dark glasses, wearing a cozy tan workshop cardigan over a cream shirt with a calm wry smile, sits at the sunlit wooden desk gently holding up a small transparent sample case containing a tiny diamond plate, while on the desk sit a compact tabletop RF board tagged \"2.87 GHz\", a small unpowered optical lens mount, and a neat notebook tagged \"NV\" in warm afternoon workshop light. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. One single green frog engineer with round thin dark glasses, wearing a cozy tan workshop cardigan over a cream shirt with a calm wry smile, sits center-right at the sunlit wooden desk gently holding up a small transparent sample case containing a tiny diamond plate. On the desk, facing the viewer with upright horizontal tags, sit a compact tabletop RF board tagged \"2.87 GHz\", a small unpowered optical lens mount, a small card tagged \"NV\" and an open notebook, in warm afternoon workshop light. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
       "labels": [
         "2.87 GHz",
         "NV"
@@ -81,12 +81,12 @@
           "text": "다음 편엔 장바구니 빈칸부터\n하나씩 채워 보자."
         }
       ],
-      "alt": "카디건을 입은 개구리 엔지니어가 투명 케이스 속 작은 다이아몬드 판을 들어 보이며 2.87 GHz 보드와 NV 노트를 살펴본다."
+      "alt": "카디건을 입은 개구리 엔지니어가 투명 케이스 속 작은 다이아몬드 판을 들어 살펴본다. 책상에는 2.87 GHz 보드, 렌즈 마운트, NV 카드와 공책이 놓여 있다."
     },
     {
       "id": "ep1-p5-korea-import",
       "output": "ep1-p5-korea-import.jpg",
-      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm relaxed mood. One single green frog engineer with round thin dark glasses, wearing a cozy tan workshop cardigan over a cream shirt with a calm wry smile, sits at the sunlit wooden desk holding up a pair of orange laser safety goggles tagged \"LG3\" before anything else, beside a taped cardboard parcel box tagged \"$200\", a small customs note tagged \"KC\" and a coffee mug in the quiet home workshop with pegboard tools, bookshelves and a sunny window. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. One single green frog engineer with round thin dark glasses, wearing a cozy tan workshop cardigan over a cream shirt with a calm wry smile, sits at the sunlit wooden desk facing the viewer and holding up a pair of orange laser safety goggles before anything else. On the desk lie a small tag reading \"LG3\", a taped cardboard parcel box with a label reading \"$200\" on its front, a customs note with a tag reading \"KC\", and a coffee mug, every tag lying flat and upright for the viewer, in the quiet home workshop with pegboard tools, bookshelves and a sunny window. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
       "labels": [
         "LG3",
         "$200",
@@ -98,7 +98,7 @@
           "text": "관세와 전파법 1대 면제,\n보안경부터 먼저 챙기자."
         }
       ],
-      "alt": "개구리 엔지니어가 $200 택배 상자와 KC 통관 메모 옆에서 LG3 레이저 보안경을 먼저 꺼내 들고 있다."
+      "alt": "개구리 엔지니어가 $200 택배 상자와 KC 통관 메모 옆에서 LG3 레이저 보안경을 먼저 꺼내 들고 살펴본다."
     }
   ]
 }
