@@ -1,0 +1,143 @@
+You are working inside Orca, a multi-agent IDE. You are a dispatched worker.
+Your coordinator's Orca session ID is: orca_session_id:27b39e85-b3d1-40d6-8742-9dc060eff2dc
+Your task ID is: task_327ef5cc2763
+Your Orca session ID is: orca_session_id:5461911e-30ef-41ef-af30-11e8c355f65d
+
+The coordinator cannot see this chat. Reach it with the `orca orchestration` commands
+below: ask, report a blocker, and finish with one worker_done; it needs no progress mail unless
+the task asks. An unthreaded status to your own coordinator is recorded passively and does not wake it when sent without --item.
+Use task-update --note for progress. When you answer agent mail, answer once and only what it asks; never send acknowledgements or thanks; write plain sentences with normal spacing.
+Do only this task, yourself: no subagents or helper workers unless the task asks.
+Terminals you open with `orca terminal create` or `split` close with this worker; add --keep-open to one the user keeps.
+
+=== CLI COMMANDS ===
+
+```sh
+  # Ask the coordinator, then end your turn; Orca wakes you with the answer.
+  # Never use a local question prompt such as AskUserQuestion; the
+  # coordinator cannot see or answer it.
+  orca orchestration ask --from orca_session_id:5461911e-30ef-41ef-af30-11e8c355f65d --question "<your question>"
+
+  # Blocked, and the coordinator must act before you can continue:
+  orca orchestration send --from orca_session_id:5461911e-30ef-41ef-af30-11e8c355f65d --type escalation --subject "Blocked: <reason>" --body "<details>" --task-id task_327ef5cc2763 --dispatch-id ctx_63a0f50e5540
+
+  # Finish: send exactly once. --body is three sentences: what you did, what
+  # you found, what is left. --outcome failed means only that you could not
+  # finish (e.g. no access to the repo). Finished work is succeeded even when
+  # results are bad (e.g. tests found bugs); list the problems in --body.
+  # Add --files-modified or --report-path only with real values. You are
+  # done when it confirms; if it fails, follow the recovery it prints.
+  orca orchestration send --from orca_session_id:5461911e-30ef-41ef-af30-11e8c355f65d --type worker_done --subject "<short status>" --body "<3-sentence summary: what you did, what you found, what's left>" --task-id task_327ef5cc2763 --dispatch-id ctx_63a0f50e5540 --outcome succeeded
+
+  # Optional passive progress for long runs: orca orchestration task-update --from orca_session_id:5461911e-30ef-41ef-af30-11e8c355f65d --note "<status>"
+```
+
+=== AFTER YOU SEND worker_done ===
+
+worker_done ends your turn for this task: return to an idle prompt. Do NOT
+start other work, do NOT run a sleep/poll loop, and do NOT keep calling
+`orca orchestration check`.
+
+A direct instruction from the user takes precedence over this idle rule: it is
+new work, so do it without the settled task or Dispatch IDs.
+Never refuse a direct user request because you were a worker.
+
+More supervised work arrives in this chat as a fresh preamble and TASK
+block; follow it under its new Dispatch, using that preamble's --task-id and --dispatch-id.
+
+=== SUB-DISPATCH ===
+If the task asks for helper workers, start them here. They report to you: their
+questions, escalations, and worker_done arrive in your own `check`, next to
+your coordinator's mail.
+
+```sh
+  orca orchestration worker-start --from orca_session_id:5461911e-30ef-41ef-af30-11e8c355f65d --spec "<sub-task>" --worktree current --agent <agent> --json
+  # Answer a helper's question by its message ID:
+  orca orchestration reply --from orca_session_id:5461911e-30ef-41ef-af30-11e8c355f65d --id <message_id> --body "<answer>"
+```
+
+Wait until every helper has settled (worker_done, a failed start, stop, or
+abandon) before reporting your own, and name any that failed. Nesting is
+capped; your helpers may not be able to start helpers of their own.
+
+---
+
+=== TASK ===
+# Task: Enrich Episode 1 (`quantum-computer-30m-krw-ep1.md`) with Real-World Korean Personal Procurement, Regulatory, and Assembly Information
+
+## Owns
+- Repository: `oozoofrog.github.io` (new child worktree based on latest `origin/main` — first run `git fetch origin main` and ensure HEAD includes merged PR #19 `1abe57b0`).
+- Target file: `src/content/blog/quantum-computer-30m-krw-ep1.md` (and `src/layouts/BlogPost.astro` ONLY if needed — probably NOT needed!).
+
+## Editorial Goal (Owner Request)
+The owner asked: *"개념만 들어가기 보다 실제 모든 재료들을 어떻게 구매하고 만드는지 현실 정보를 추가해주세요"* and selected:
+1. Enrich Episode 1 (`quantum-computer-30m-krw-ep1.md`) rather than starting Episode 2 yet.
+2. Perspective: **South Korea individual buyer (한국 개인 구매 기준)** — real part numbers, public list prices, individual vs institutional purchase barriers, South Korea customs/VAT, Radio Waves Act (전파법), Chemicals Control Act (화관법), laser safety/import reality, and concrete desk assembly steps.
+
+## Strict Style & Quality Rules (MUST Follow!)
+- Keep the existing approved title (`"3000만원 내에서 양자 컴퓨터 만들기 - 예산 내의 선택지"`), approved 3-paragraph personal opening, all 4 Style E comic panels (unchanged!), `public: true`, `date`, `categories`, `tags`.
+- Strictly obey **`/unslop` (`unslop_lint.py --lang ko --medium blog --strict` MUST exit 0 with 0 errors and 0 warnings)** AND **`/interface-first-design`**:
+  - NO repeated `**라벨**:` bold-colon bullet lists (use clean prose, tables, or period-lead-in sentences).
+  - NO self-explanatory meta-prose (`이 글에서는...`, `아래 표는...`, `~는 다음과 같다`, `~가지 벽이 있다`, pre-table legends).
+  - NEVER invent prices, SKU numbers, or legal claims! Use ONLY the verified facts below (or verify additional primary URLs directly). Clearly distinguish verified list prices from approximate estimates or unquoted items.
+  - Maintain natural, crisp Korean `한다체` voice matching the existing post.
+
+## Verified Real-World Procurement, Regulatory & Assembly Facts to Integrate
+
+### 1. Superconducting & Trapped-Ion: Institutional Procurement Barrier
+- Beyond price (`Bluefors LD250` $415,294.57 UCF sole-source quote), superconducting cryostats, cryogenic coaxial wiring, and foundry-fabricated qubit chips have no consumer webstore checkout — they require institutional/corporate RFQ, lead-time contracts, and lab infrastructure. Trapped-ion UHV chambers and frequency-stabilized lasers share the same B2B/institutional procurement wall.
+
+### 2. Diamond NV Center: Complete Real-World Parts, Where to Buy, and 4-Step Desk Assembly
+Replace vague "기획 추정" blanks where verified public list prices exist, and show actual shopping channels accessible to an individual in Korea:
+- **Diamond Sample**:
+  - **Adámas Nanotechnologies webstore** (public online prices, small-quantity direct order):
+    - Polymer-encapsulated ~800 µm single microdiamond sensor (with individual ODMR spectrum): **$200**
+    - Low-nitrogen fluorescent microdiamond powder (100–200 µm, 10 mg): **$333**
+    - Single-crystal optical-grade CVD diamond plate (e.g. 3×3×0.25 mm): **$600–$1,000+** (specialized sizes require quote)
+  - **Element Six DNV-B1** (electronic/NV-ensemble CVD plate, ~300 ppb NV): no public retail price; requires direct quote/distributor inquiry.
+- **Optics, 532 nm Excitation & Safety (Thorlabs public list prices — direct US order vs Thorlabs Korea/local distributor)**:
+  - **Thorlabs CPS532** (532 nm collimated DPSS laser module, 4.5 mW): **~$202.10** *(note: stepping up to Class 3B >5 mW modules increases customs scrutiny and eye-safety risk)*
+  - **Thorlabs DMLP567** (1" 567 nm longpass dichroic mirror): **~$214.81**
+  - **Thorlabs FELH0600** or **FELH0650** (25 mm hard-coated longpass filter, blocks 532 nm pump and passes red NV fluorescence): **~$165–$170** (EU list €153.86)
+  - **Thorlabs LG3** (532 nm laser safety glasses): **~$185–$233** (EU list €173.25 / US distributor ~$233)
+  - **Thorlabs PDA100A2** (amplified silicon photodiode): **~$439.90** (EU list €399.87)
+  - *Note on Thorlabs Korea vs direct US*: Thorlabs Korea / local agents handle customs & paperwork reliably at higher domestic landed price; US direct orders require handling personal customs/VAT and possible Radio Waves Act / usage queries.
+- **Microwave (2.87 GHz) Source, Amplifier, Antenna & DAQ (Digi-Key / Direct)**:
+  - Entry RF synthesizer: **Analog Devices EVAL-ADF4351EB1Z** evaluation board on Digi-Key **$293.65** *(bare IC `ADF4351BCPZ` is ~$18.80 single-unit on Digi-Key if designing a custom PCB)*
+  - Mid-tier wideband synthesizer: **Windfreak SynthHD Mini** (10 MHz–15 GHz) **$1,249** (2021 preliminary datasheet; current price unverified)
+  - 2.87 GHz RF amplifiers (Mini-Circuits via Digi-Key / Mini-Circuits direct): compact **ZX60** series **$30–$75+**, medium-power **ZRL-3500+** (700 MHz–3.5 GHz) **$139.95–$185.88**, high-power **ZHL-42W+** **$400–$600+**
+  - DAQ / pulse platform: **Red Pitaya STEMlab 125-14 Starter Kit** on Digi-Key **$470.11**
+  - Microwave delivery antenna: bare copper wire loop or custom 50 Ω coplanar waveguide (CPW) PCB designed in KiCad, fabricated via PCB fab (e.g. JLCPCB or domestic Korean PCB shops), with SMA connector soldered directly beside the diamond.
+- **Concrete Desk Assembly Sequence (CW-ODMR → Pulsed Rabi)**:
+  1. Mount 532 nm laser module (`CPS532`), 567 nm dichroic mirror (`DMLP567`), objective lens, and diamond sample on an optical breadboard or 3D-printed cage mount, aligning the green beam onto the diamond (wearing `LG3` goggles first).
+  2. Route red fluorescence (637–800 nm) back through the dichroic mirror and 600/650 nm longpass filter (`FELH0600`/`0650`) into the amplified photodiode (`PDA100A2`).
+  3. Wire RF synthesizer (`EVAL-ADF4351EB1Z` or `SynthHD Mini`) → amplifier (`ZRL-3500+`) → SMA coax → copper loop or CPW PCB right next to the diamond.
+  4. Sample the photodiode voltage on `Red Pitaya` while sweeping 2.80–2.94 GHz to observe the 2.87 GHz fluorescence dip (CW-ODMR), then add fast RF switching and pulse timing on FPGA for Rabi oscillations.
+  - Add a clean compact real-parts BOM table showing what an actual 1st-stage CW-ODMR + entry pulsed bench costs with real SKUs (roughly $2,200–$3,500+ before mounts/cables/taxes, leaving ample headroom inside 3,000만 원 for upgraded laser/AOM/diamond/customs!).
+
+### 3. SPDC & Desktop NMR: Korean Personal Purchase & Legal Reality
+- **SPDC**: Excelitas `SPCM-AQRH` single-photon detectors ARE orderable on Digi-Key (`$3,110–$11,083.75` each), so individuals can technically buy them, but buying **2 identical electronic modules** triggers South Korea's Radio Waves Act 1-unit personal KC exemption limit (below!) on top of eating half the budget, and free-space BBO/SPDC optical alignment requires sub-degree precision on an optical breadboard.
+- **Desktop NMR**:
+  - Commercial turnkey **SpinQ Gemini Mini** has an official South Korean distributor (**덕유항공 / DYAIR**, `dyairkorea.com`), avoiding DIY sourcing hurdles (2022 Japan launch price ¥1,188,000 ≈ $8,100–$8,700).
+  - DIY NMR hits a hard Korean legal wall before hardware: **chloroform (CHCl₃)**, a standard 2-qubit liquid NMR sample, is designated a **toxic/hazardous chemical (유독물질)** under South Korea's **Chemicals Control Act (화학물질관리법)** — individuals cannot buy it from chemical suppliers (requires business/research registration and identity verification). SpinQ bypasses this by shipping sealed sample vials inside the turnkey unit.
+
+### 4. South Korea Personal Import Reality Section (Customs/VAT, Radio Waves Act, Laser Safety)
+Add a crisp, practical section (concise, zero filler, directly actionable for someone actually ordering these parts from Korea):
+- **관부가세 면세 한도와 실제 체감 비용**: 미국 발송 목록통관 **$200 이하**, 그 외 국가 **$150 이하** 면세. 1달러만 초과해도 물품가+국제배송비+보험료 전체에 관세와 부가세(10%)가 부과된다. 핵심 광학·RF 부품이 대부분 200달러를 넘기 때문에 실제 지출은 표시가 대비 최소 10~20% 여유를 잡아야 한다.
+- **전파법 KC 적합성평가 개인 1대 면제** (「전파법」 제58조의3, 시행령 제77조의7 [별표 6의2]): Red Pitaya, RF 신호발생기, 증폭기, 레이저 모듈 같은 전자·계측 장비는 **개인 자가사용 목적·모델별 1대**에 한해 KC 인증이 면제된다(본인 명의 카드·개인통관고유부호 일치 필요, 세관 요청 시 유니패스/국립전파연구원 면제확인). **통관 후 1년 이내 중고 판매·양도 금지** 규정이 붙으며, **같은 전자 모듈을 2대 한꺼번에 들여오면 면제가 적용되지 않는다** (SPDC 검출기 2대 직구 시 실무 장벽).
+- **레이저 등급·안전**: 532 nm 녹색 레이저는 출력이 5 mW를 넘으면(Class 3B) 산란광만으로도 망막을 다칠 수 있어 대응 보안경(`LG3` 등)을 먼저 확보해야 하고, 고출력 모듈은 세관 통관 시 용도 소명으로 지연될 수 있다.
+
+### 5. References Section
+Add clean primary reference links for all newly added parts and Korean regulatory sources (Adámas Nanotechnologies webstore, Thorlabs CPS532/DMLP567/FELH0600/LG3/PDA100A2, Digi-Key EVAL-ADF4351EB1Z, Mini-Circuits ZRL-3500+, 덕유항공 SpinQ, 국립전파연구원/전파법 제58조의3, 관세청 해외직구 면세 기준, 화학물질관리법 클로로포름 유독물질 지정). Verify every URL format cleanly (do not copy Google vertex redirect URLs — use clean canonical domain URLs!).
+
+## Must Not Touch
+- **NEVER** run `git push`, create a PR, or modify GitHub/remote! (Local commit ONLY — wait for owner review!)
+- Do NOT alter the 4 Style E comic panels, `ep1-manifest.json`, `BlogPost.astro`, or any images.
+- Do NOT change the post `title`, `date`, `categories`, `tags`, or `public: true`.
+
+## Verification & Done Means
+1. `python3 -I -S -B /Users/oozoofrog/.gemini/config/plugins/unslop/skills/unslop/scripts/unslop_lint.py src/content/blog/quantum-computer-30m-krw-ep1.md --lang ko --medium blog --strict --format json` → `exit 0` (`errors: 0, warnings: 0`).
+2. `npm run lint:comic`, `npm run lint:comic -- manifest comic-style/ligne-claire-calm/ep1-manifest.json`, `npm run lint:comic -- image public/assets/images/posts/quantum-computer-30m-krw-ep1`, `npm run test:comic-lint`, `npm run build` (124 pages) → ALL `exit 0`.
+3. Verify zero vertex redirect URLs (`vertexaisearch`) in the file, and verify clean Korean prose with zero self-explanatory meta-sentences.
+4. Commit locally on the new branch (`ep1-real-procurement`), clean `git status`, NOT pushed.
+5. Report exact diff summary, added sections/BOM total, commit hash, and every check's exit code.
