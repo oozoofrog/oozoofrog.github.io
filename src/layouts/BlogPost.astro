@@ -398,6 +398,32 @@ const jsonLd = {
     }
   }
 
+  :global(.post-content .tech-diagram) {
+    margin: 1.75rem 0;
+  }
+
+  :global(.post-content .tech-diagram__scroll) {
+    border: 1px solid color-mix(in srgb, var(--surface-border) 60%, transparent);
+    border-radius: 10px;
+    overflow-x: auto;
+    background: #fbf7ee;
+  }
+
+  :global(.post-content .tech-diagram svg) {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+    font-family: var(--reading-font);
+  }
+
+  :global(.post-content .tech-diagram figcaption) {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #56675e;
+  }
+
   :global(.post-content table) {
     width: 100%;
     border-collapse: collapse;

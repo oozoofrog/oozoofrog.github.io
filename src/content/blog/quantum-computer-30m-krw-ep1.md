@@ -13,6 +13,14 @@ public: true
 
 조건은 현실적으로 잡았다. 내 수중에 실제로 3,000만 원이 있고, 그 예산 안에서 시뮬레이터가 아닌 진짜 양자컴퓨터를 책상 위에 올려 보려 한다면 어디까지 갈 수 있을까. 끝까지 만들지 못하더라도, 어디서 어떤 물리 법칙과 견적서에 막히는지 직접 부딪혀 보면 적어도 책 열 권보다 많은 것을 배우지 않을까. 좋다. 직접 조사하고, 부품을 고르고, 글을 써 보자.
 
+<figure class="comic-panel">
+  <div class="comic-panel__art">
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p0-intro.jpg" alt="개구리 엔지니어가 책상 위 두꺼운 책과 노트북을 조용히 덮고 공구대와 새 공책 쪽으로 시선을 돌린다." width="1200" height="896" loading="lazy" decoding="async" />
+    <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">책과 영상은 다 실패했다.</text><text x="58" y="126" font-size="24" fill="#1f2937">직접 만들며 배워 보자.</text></svg>
+  </div>
+  <figcaption>개구리: "책과 영상은 다 실패했다. 직접 만들며 배워 보자."</figcaption>
+</figure>
+
 공개 가격을 모아 보면 초전도와 이온트랩은 큐비트 칩이나 이온보다 냉각·진공 설비에서 먼저 예산을 넘는다. 상온에서 양자 현상을 만질 수 있는 후보는 다이아몬드 NV 센터, SPDC 광자쌍, 탁상형 NMR 세 가지가 남는다. 세 후보의 공개 가격을 같은 기준으로 따져 본 끝에 다이아몬드 NV 센터를 주 구조로 정했다.
 
 ## 3,000만 원과 실물 하드웨어, 그리고 통과 기준 세 단계
@@ -51,6 +59,53 @@ public: true
 
 가격을 공개한 자료는 드물다. 미국 센트럴플로리다대학교(UCF)의 단독 조달 문서에는 [Bluefors LD250](https://bluefors.com/products/dilution-refrigerator-measurement-systems/ld-dilution-refrigerator-measurement-system/) 희석 냉동기 시스템이 **415,294.57달러**로 적혀 있다. 기관 한 곳의 견적이고 표준 가격표는 아니다. 그래도 이 숫자 하나가 3,000만 원 예산의 약 19~21배다. 여기에 냉동기 안까지 내려가는 마이크로파 배선과 감쇠기, 저온 증폭기, 큐비트 칩 제작비는 아직 넣지도 않았다.
 
+<figure class="tech-diagram">
+  <div class="tech-diagram__scroll" tabindex="0">
+    <svg viewBox="0 0 960 560" role="img" aria-label="왼쪽은 로그 눈금 온도 비교다. 상온 300 K는 5 GHz 큐비트 에너지 간격을 온도로 바꾼 0.24 K보다 약 1,250배 높고, 동작 목표는 약 10 mK다. 오른쪽은 Bluefors LD250 희석 냉동기의 다단 냉각판으로 300 K, 50 K, 4 K, 800 mK, 약 10 mK 혼합 챔버 순서로 차가워진다. 조달 문서 가격은 415,294.57달러다." fill="#1f1f1f" font-size="20">
+      <rect width="960" height="560" fill="#fbf7ee"/>
+      <text x="40" y="56" font-size="22" font-weight="700">온도 비교 (로그 눈금)</text>
+      <text x="500" y="56" font-size="22" font-weight="700">희석 냉동기 다단 냉각</text>
+      <line x1="470" y1="30" x2="470" y2="530" stroke="#7f97a8" stroke-width="2" stroke-dasharray="4 8"/>
+      <rect x="112" y="100" width="16" height="210" fill="#e6c88a" stroke="#1f1f1f" stroke-width="2"/>
+      <rect x="112" y="310" width="16" height="171" fill="#d5e1e8" stroke="#1f1f1f" stroke-width="2"/>
+      <g stroke="#1f1f1f" stroke-width="2"><line x1="100" y1="140.5" x2="112" y2="140.5"/><line x1="100" y1="225.5" x2="112" y2="225.5"/><line x1="100" y1="310.5" x2="112" y2="310.5"/><line x1="100" y1="395.5" x2="112" y2="395.5"/></g>
+      <g font-size="17" text-anchor="end"><text x="94" y="146">100 K</text><text x="94" y="231">10 K</text><text x="94" y="316">1 K</text><text x="94" y="401">0.1 K</text></g>
+      <circle cx="120" cy="100" r="8" fill="#c98f4e" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="144" y="107"><tspan font-weight="700">300 K</tspan> 상온</text>
+      <circle cx="120" cy="363" r="8" fill="#7f97a8" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="144" y="360" font-weight="700">0.24 K</text>
+      <text x="144" y="384" font-size="17">5 GHz 큐비트의 hf/kB</text>
+      <circle cx="120" cy="481" r="8" fill="#1f1f1f"/>
+      <text x="144" y="488"><tspan font-weight="700">~10 mK</tspan> 동작 목표</text>
+      <path d="M412 104 H424 V359 H412" fill="none" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="404" y="226" text-anchor="end" font-weight="700">약 1,250배</text>
+      <text x="404" y="250" text-anchor="end" font-size="17">300 K ÷ 0.24 K</text>
+      <g stroke="#1f1f1f" stroke-width="2">
+        <line x1="547" y1="124" x2="547" y2="190"/><line x1="733" y1="124" x2="733" y2="190"/>
+        <line x1="562" y1="204" x2="562" y2="270"/><line x1="718" y1="204" x2="718" y2="270"/>
+        <line x1="577" y1="284" x2="577" y2="350"/><line x1="703" y1="284" x2="703" y2="350"/>
+        <line x1="592" y1="364" x2="592" y2="430"/><line x1="688" y1="364" x2="688" y2="430"/>
+        <line x1="640" y1="444" x2="640" y2="452"/>
+      </g>
+      <g stroke="#1f1f1f" stroke-width="2">
+        <rect x="520" y="110" width="240" height="14" fill="#c98f4e"/>
+        <rect x="535" y="190" width="210" height="14" fill="#e6c88a"/>
+        <rect x="550" y="270" width="180" height="14" fill="#d8dfc0"/>
+        <rect x="565" y="350" width="150" height="14" fill="#d5e1e8"/>
+        <rect x="580" y="430" width="120" height="14" fill="#7f97a8"/>
+        <rect x="620" y="452" width="40" height="24" rx="3" fill="#fffdf6"/>
+      </g>
+      <g stroke="#7f97a8" stroke-width="2"><line x1="766" y1="117" x2="784" y2="117"/><line x1="751" y1="197" x2="784" y2="197"/><line x1="736" y1="277" x2="784" y2="277"/><line x1="721" y1="357" x2="784" y2="357"/><line x1="706" y1="437" x2="784" y2="437"/></g>
+      <g font-weight="700"><text x="792" y="124">300 K</text><text x="792" y="204">50 K</text><text x="792" y="284">4 K</text><text x="792" y="364">800 mK</text><text x="792" y="444">~10 mK</text></g>
+      <g font-size="17"><text x="792" y="148">상온 상판</text><text x="792" y="228">1단 펄스관</text><text x="792" y="308">2단 펄스관</text><text x="792" y="388">스틸</text><text x="792" y="468">혼합 챔버</text></g>
+      <text x="608" y="470" font-size="17" text-anchor="end">큐비트 칩</text>
+      <rect x="520" y="498" width="380" height="42" rx="8" fill="#e6c88a" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="710" y="526" text-anchor="middle" font-weight="700">Bluefors LD250 · $415,294.57</text>
+    </svg>
+  </div>
+  <figcaption>상온 300 K, 0.24 K, 10 mK를 로그 눈금으로 놓고 Bluefors LD250의 냉각판 5단과 나란히 비교했다.</figcaption>
+</figure>
+
 돈이 있어도 개인은 장바구니에 담을 곳이 없다. 희석 냉동기, 극저온 동축 배선, 파운드리에서 찍는 큐비트 칩에는 소비자용 웹스토어 결제 버튼이 없다. 기관이나 법인 명의로 견적(RFQ)을 요청하고, 납기 계약을 맺고, 냉동기를 받을 실험실 전력·냉각수 설비를 먼저 갖춰야 한다.
 
 ### 이온트랩: 초고진공과 안정화 레이저 여러 대
@@ -72,6 +127,73 @@ public: true
 ### 다이아몬드 NV 센터: 예산을 단계별로 쓸 수 있다
 
 NV 센터는 다이아몬드 격자에서 탄소 자리 하나에 질소가 들어가고 바로 옆 자리가 비어 있는 결함이다. 바닥 상태는 스핀 1이고, 자기장이 없을 때 ms=0과 ms=±1 사이 간격이 약 2.87 GHz다. 2.87 GHz를 온도로 바꾸면 약 0.14 K이므로 상온에서 열적으로는 거의 섞여 있다. 그런데도 NV가 상온에서 동작하는 이유는 초기화를 냉각이 아닌 빛으로 하기 때문이다. 532 nm 녹색 빛을 쬐면 스핀이 ms=0 쪽으로 펌핑되고, ms=±1 상태는 ms=0보다 붉은 형광을 덜 낸다. 그래서 마이크로파로 스핀을 돌리고 형광 세기를 재면 스핀 상태를 읽을 수 있다.
+
+<figure class="tech-diagram">
+  <div class="tech-diagram__scroll" tabindex="0">
+    <svg viewBox="0 0 960 600" role="img" aria-label="왼쪽은 다이아몬드 탄소 격자에서 탄소 자리 하나에 질소 N이 들어가고 바로 옆 자리가 빈 V인 NV 센터다. 오른쪽은 상온 동작 3단계다. 첫째, 532 nm 녹색 빛으로 스핀을 ms=0에 모은다. 2.87 GHz는 약 0.14 K라 상온에서는 열로 섞이기 때문이다. 둘째, 2.87 GHz 마이크로파로 ms=0과 ms=±1 사이를 돌린다. 셋째, 637~800 nm 붉은 형광 세기를 잰다. ms=0은 밝고 ms=±1은 어두워 2.87 GHz에서 형광 딥이 생긴다." fill="#1f1f1f" font-size="20">
+      <defs>
+        <marker id="td-c-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#15803d"/></marker>
+        <marker id="td-c-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c2410c"/></marker>
+      </defs>
+      <rect width="960" height="600" fill="#fbf7ee"/>
+      <text x="40" y="56" font-size="22" font-weight="700">다이아몬드 격자 속 NV</text>
+      <text x="450" y="56" font-size="22" font-weight="700">상온에서 도는 3단계</text>
+      <line x1="420" y1="30" x2="420" y2="570" stroke="#7f97a8" stroke-width="2" stroke-dasharray="4 8"/>
+      <rect x="134" y="166" width="162" height="68" rx="34" fill="#e6c88a" stroke="#c98f4e" stroke-width="2"/>
+      <g stroke="#1f1f1f" stroke-width="2">
+        <line x1="80" y1="110" x2="350" y2="110"/><line x1="80" y1="290" x2="350" y2="290"/><line x1="80" y1="380" x2="350" y2="380"/>
+        <line x1="80" y1="200" x2="170" y2="200"/><line x1="280" y1="200" x2="350" y2="200"/>
+        <line x1="80" y1="110" x2="80" y2="380"/><line x1="170" y1="110" x2="170" y2="380"/><line x1="350" y1="110" x2="350" y2="380"/>
+        <line x1="260" y1="110" x2="260" y2="180"/><line x1="260" y1="220" x2="260" y2="380"/>
+      </g>
+      <g stroke="#1f1f1f" stroke-width="2" stroke-dasharray="5 5"><line x1="190" y1="200" x2="240" y2="200"/></g>
+      <g fill="#fffdf6" stroke="#1f1f1f" stroke-width="2">
+        <circle cx="80" cy="110" r="20"/><circle cx="170" cy="110" r="20"/><circle cx="260" cy="110" r="20"/><circle cx="350" cy="110" r="20"/>
+        <circle cx="80" cy="200" r="20"/><circle cx="350" cy="200" r="20"/>
+        <circle cx="80" cy="290" r="20"/><circle cx="170" cy="290" r="20"/><circle cx="260" cy="290" r="20"/><circle cx="350" cy="290" r="20"/>
+        <circle cx="80" cy="380" r="20"/><circle cx="170" cy="380" r="20"/><circle cx="260" cy="380" r="20"/><circle cx="350" cy="380" r="20"/>
+      </g>
+      <circle cx="170" cy="200" r="20" fill="#d5e1e8" stroke="#1f1f1f" stroke-width="2.5"/>
+      <circle cx="260" cy="200" r="20" fill="#fbf7ee" stroke="#1f1f1f" stroke-width="2" stroke-dasharray="5 4"/>
+      <g font-size="17" text-anchor="middle">
+        <text x="80" y="116">C</text><text x="170" y="116">C</text><text x="260" y="116">C</text><text x="350" y="116">C</text>
+        <text x="80" y="206">C</text><text x="350" y="206">C</text>
+        <text x="80" y="296">C</text><text x="170" y="296">C</text><text x="260" y="296">C</text><text x="350" y="296">C</text>
+        <text x="80" y="386">C</text><text x="170" y="386">C</text><text x="260" y="386">C</text><text x="350" y="386">C</text>
+      </g>
+      <g font-weight="700" text-anchor="middle"><text x="170" y="207">N</text><text x="260" y="207">V</text></g>
+      <circle cx="60" cy="440" r="13" fill="#d5e1e8" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="60" y="446" font-size="16" font-weight="700" text-anchor="middle">N</text>
+      <text x="86" y="446" font-size="18">탄소 자리에 들어간 질소</text>
+      <circle cx="60" cy="478" r="13" fill="#fbf7ee" stroke="#1f1f1f" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="60" y="484" font-size="16" font-weight="700" text-anchor="middle">V</text>
+      <text x="86" y="484" font-size="18">바로 옆 빈자리</text>
+      <text x="40" y="530" font-size="18">바닥 상태 스핀 1</text>
+      <text x="40" y="556" font-size="18">ms=0 ↔ ms=±1 간격 약 2.87 GHz</text>
+      <g fill="#fffdf6" stroke="#1f1f1f" stroke-width="2"><rect x="440" y="80" width="490" height="120" rx="10"/><rect x="440" y="215" width="490" height="120" rx="10"/><rect x="440" y="350" width="490" height="230" rx="10"/></g>
+      <g fill="#1f1f1f"><circle cx="472" cy="110" r="16"/><circle cx="472" cy="245" r="16"/><circle cx="472" cy="380" r="16"/></g>
+      <g fill="#fffdf6" font-size="18" font-weight="700" text-anchor="middle"><text x="472" y="116">1</text><text x="472" y="251">2</text><text x="472" y="386">3</text></g>
+      <line x1="462" y1="160" x2="528" y2="160" stroke="#15803d" stroke-width="5" marker-end="url(#td-c-green)"/>
+      <path d="M460 292 q9.5 -18 19 0 t19 0 t19 0 t19 0" fill="none" stroke="#b45309" stroke-width="4"/>
+      <line x1="530" y1="432" x2="466" y2="432" stroke="#c2410c" stroke-width="5" marker-end="url(#td-c-red)"/>
+      <text x="556" y="118" font-weight="700"><tspan fill="#15803d">532 nm</tspan> 광펌핑 → ms=0 초기화</text>
+      <text x="556" y="150" font-size="17">2.87 GHz는 약 0.14 K라 상온에선 열로 섞인다.</text>
+      <text x="556" y="178" font-size="17">냉각 대신 빛으로 ms=0에 모은다.</text>
+      <text x="556" y="253" font-weight="700"><tspan fill="#b45309">2.87 GHz</tspan> 마이크로파로 회전</text>
+      <text x="556" y="290" font-size="17">ms=0 ↔ ms=±1 사이를 정해진 각도만큼 돌린다.</text>
+      <text x="556" y="388" font-weight="700">붉은 형광 <tspan fill="#c2410c">637~800 nm</tspan>로 읽기</text>
+      <text x="556" y="418" font-size="17">ms=±1이 덜 빛나 2.87 GHz에 딥이 생긴다.</text>
+      <path d="M570 445 V545 H910" fill="none" stroke="#1f1f1f" stroke-width="2"/>
+      <path d="M575 465 H690 C715 465 725 522 740 522 C755 522 765 465 790 465 H905" fill="none" stroke="#c2410c" stroke-width="3"/>
+      <text x="560" y="472" font-size="17" text-anchor="end">형광</text>
+      <text x="584" y="456" font-size="17">ms=0 밝음</text>
+      <text x="774" y="524" font-size="17">ms=±1 어두움</text>
+      <text x="740" y="570" font-size="17" text-anchor="middle">2.87 GHz</text>
+      <text x="908" y="570" font-size="17" text-anchor="end">주파수</text>
+    </svg>
+  </div>
+  <figcaption>NV 센터 구조와 상온 동작 3단계. 532 nm로 초기화하고, 2.87 GHz로 돌리고, 637~800 nm 형광으로 읽는다.</figcaption>
+</figure>
 
 | 단계 | 구성 | 예상 비용 | 근거 |
 | --- | --- | --- | --- |
@@ -104,6 +226,68 @@ NV 쪽 부품은 대부분 개인 카드로 결제할 수 있는 웹스토어에
 
 ### 책상 위 조립 순서
 
+<figure class="tech-diagram">
+  <div class="tech-diagram__scroll" tabindex="0">
+    <svg viewBox="0 0 960 650" role="img" aria-label="NV 책상 위 배치도. 광학 경로는 CPS532 532 nm 4.5 mW 레이저에서 DMLP567 567 nm 거울에 반사되어 대물렌즈를 지나 Adámas 다이아몬드에 닿는다. 637~800 nm 붉은 형광은 DMLP567을 통과해 FELH0600 또는 FELH0650 필터를 지나 PDA100A2 포토다이오드로 간다. 마이크로파 경로는 EVAL-ADF4351EB1Z 2.87 GHz 신호원에서 ZRL-3500+ 증폭기와 SMA 동축 케이블을 거쳐 다이아몬드 옆 구리 고리나 50 Ω CPW 안테나로 간다. Red Pitaya STEMlab 125-14가 PDA100A2 전압을 샘플링하고 2.80~2.94 GHz 주파수 스윕을 제어한다. LG3 보안경을 먼저 착용한다." fill="#1f1f1f" font-size="20">
+      <defs>
+        <marker id="td-d-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#15803d"/></marker>
+        <marker id="td-d-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c2410c"/></marker>
+        <marker id="td-d-rf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b45309"/></marker>
+        <marker id="td-d-daq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7f97a8"/></marker>
+      </defs>
+      <rect width="960" height="650" fill="#fbf7ee"/>
+      <rect x="30" y="30" width="240" height="48" rx="24" fill="#e6c88a" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="150" y="61" text-anchor="middle" font-weight="700">LG3 보안경 먼저 착용</text>
+      <g font-size="17">
+        <line x1="660" y1="50" x2="700" y2="50" stroke="#15803d" stroke-width="5"/><text x="712" y="56">532 nm 펌프</text>
+        <line x1="660" y1="80" x2="700" y2="80" stroke="#c2410c" stroke-width="5"/><text x="712" y="86">637~800 nm 형광</text>
+        <line x1="660" y1="110" x2="700" y2="110" stroke="#b45309" stroke-width="5"/><text x="712" y="116">2.87 GHz 마이크로파</text>
+        <line x1="660" y1="140" x2="700" y2="140" stroke="#7f97a8" stroke-width="3" stroke-dasharray="6 5"/><text x="712" y="146">측정·제어 신호</text>
+      </g>
+      <path d="M230 280 H414 V408" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#td-d-green)"/>
+      <path d="M428 412 V160" fill="none" stroke="#c2410c" stroke-width="5" marker-end="url(#td-d-red)"/>
+      <path d="M470 560 H490 V462" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#td-d-rf)"/>
+      <line x1="270" y1="560" x2="314" y2="560" stroke="#b45309" stroke-width="4" marker-end="url(#td-d-rf)"/>
+      <g fill="none" stroke="#7f97a8" stroke-width="3" stroke-dasharray="6 5"><path d="M510 125 H640 V340 H672" marker-end="url(#td-d-daq)"/><path d="M800 380 V620 H150 V598" marker-end="url(#td-d-daq)"/></g>
+      <g stroke="#1f1f1f" stroke-width="2">
+        <rect x="330" y="95" width="180" height="60" rx="8" fill="#fffdf6"/>
+        <rect x="384" y="198" width="72" height="14" fill="#e6c88a"/>
+        <rect x="380" y="274" width="80" height="12" fill="#d5e1e8" transform="rotate(45 420 280)"/>
+        <path d="M378 345 H462 L450 390 H390 Z" fill="#d5e1e8"/>
+        <path d="M420 415 L448 440 L420 465 L392 440 Z" fill="#fffdf6"/>
+        <rect x="40" y="250" width="190" height="60" rx="8" fill="#fffdf6"/>
+        <rect x="30" y="530" width="240" height="60" rx="8" fill="#fffdf6"/>
+        <rect x="320" y="530" width="150" height="60" rx="8" fill="#fffdf6"/>
+        <rect x="680" y="300" width="240" height="80" rx="8" fill="#d8dfc0"/>
+      </g>
+      <circle cx="490" cy="440" r="18" fill="none" stroke="#c98f4e" stroke-width="5"/>
+      <text x="420" y="122" text-anchor="middle" font-weight="700">PDA100A2</text>
+      <text x="420" y="145" text-anchor="middle" font-size="17">포토다이오드</text>
+      <text x="474" y="203" font-size="18" font-weight="700">FELH0600/0650</text>
+      <text x="474" y="225" font-size="17">532 nm 차단 필터</text>
+      <text x="474" y="285" font-size="18" font-weight="700">DMLP567</text>
+      <text x="474" y="307" font-size="17">567 nm 거울</text>
+      <text x="474" y="374" font-size="18">대물렌즈</text>
+      <text x="376" y="436" text-anchor="end" font-size="18" font-weight="700">Adámas</text>
+      <text x="376" y="458" text-anchor="end" font-size="17">다이아몬드</text>
+      <text x="522" y="434" font-size="18" font-weight="700">구리 고리</text>
+      <text x="522" y="456" font-size="17">50 Ω CPW 안테나</text>
+      <text x="135" y="276" text-anchor="middle" font-weight="700">CPS532</text>
+      <text x="135" y="299" text-anchor="middle" font-size="17">532 nm · 4.5 mW</text>
+      <text x="150" y="556" text-anchor="middle" font-size="18" font-weight="700">EVAL-ADF4351EB1Z</text>
+      <text x="150" y="579" text-anchor="middle" font-size="17">2.87 GHz 신호원</text>
+      <text x="395" y="556" text-anchor="middle" font-size="18" font-weight="700">ZRL-3500+</text>
+      <text x="395" y="579" text-anchor="middle" font-size="17">RF 증폭기</text>
+      <text x="502" y="515" font-size="17">SMA 동축</text>
+      <text x="800" y="333" text-anchor="middle" font-weight="700">Red Pitaya</text>
+      <text x="800" y="358" text-anchor="middle" font-size="17">STEMlab 125-14</text>
+      <text x="652" y="240" font-size="17">전압 샘플링</text>
+      <text x="600" y="608" text-anchor="middle" font-size="17">주파수 스윕 2.80~2.94 GHz</text>
+    </svg>
+  </div>
+  <figcaption>책상 위 배치. 532 nm 광학 경로, 2.87 GHz 마이크로파 경로, Red Pitaya 측정·제어선.</figcaption>
+</figure>
+
 1. **광학 받침부터 세운다.** LG3 보안경을 먼저 쓴다. 광학 브레드보드나 3D 프린팅한 케이지 마운트에 CPS532, DMLP567, 대물렌즈, 다이아몬드를 올리고 녹색 빔이 다이아몬드에 맺히도록 정렬한다.
 2. **형광 경로를 잇는다.** 다이아몬드에서 나온 붉은 형광(637~800 nm)은 같은 다이크로익 거울을 통과해 돌아 나온다. 그 뒤에 FELH0600이나 FELH0650을 두어 남은 532 nm 펌프광을 막고, PDA100A2에 모은다.
 3. **마이크로파 경로를 잇는다.** 신호원(EVAL-ADF4351EB1Z 또는 SynthHD Mini)에서 ZRL-3500+를 거쳐 SMA 동축 케이블로 구리 고리나 CPW PCB까지 연결한다.
@@ -112,6 +296,47 @@ NV 쪽 부품은 대부분 개인 카드로 결제할 수 있는 웹스토어에
 ### SPDC 광자쌍: 검출기 두 대가 예산을 먼저 먹는다
 
 SPDC(자발적 매개 하향 변환)는 405 nm 펌프 광자 하나가 BBO 같은 비선형 결정 안에서 810 nm 광자 둘로 갈라지는 현상이다. 편광이 얽힌 광자쌍을 만들고 동시 계수를 세면 벨 부등식 위반까지 확인할 수 있다. 문제는 광자 하나하나를 세는 단일 광자 검출기(SPAD) 값이다.
+
+<figure class="tech-diagram">
+  <div class="tech-diagram__scroll" tabindex="0">
+    <svg viewBox="0 0 960 470" role="img" aria-label="SPDC 광학 경로. 405 nm 펌프 레이저가 BBO 결정에 들어가 810 nm 편광 얽힘 광자쌍으로 갈라진다. 두 광자는 각각 파장판, PBS, 필터를 지나 SPCM-AQRH 검출기 1번과 2번에 닿고, 동시 계수 FPGA·TDC가 두 검출 신호를 묶는다. 검출기 2대가 필수이고 가격은 6,220~22,167.50달러이며 개인 KC 1대 면제 밖이다." fill="#1f1f1f" font-size="20">
+      <defs>
+        <marker id="td-e-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6d28d9"/></marker>
+        <marker id="td-e-ir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b91c1c"/></marker>
+        <marker id="td-e-daq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7f97a8"/></marker>
+      </defs>
+      <rect width="960" height="470" fill="#fbf7ee"/>
+      <line x1="190" y1="210" x2="241" y2="210" stroke="#6d28d9" stroke-width="5" marker-end="url(#td-e-violet)"/>
+      <path d="M285 204 L350 110 H641" fill="none" stroke="#b91c1c" stroke-width="3.5" marker-end="url(#td-e-ir)"/>
+      <path d="M285 216 L350 330 H641" fill="none" stroke="#b91c1c" stroke-width="3.5" marker-end="url(#td-e-ir)"/>
+      <g fill="none" stroke="#7f97a8" stroke-width="3" stroke-dasharray="6 5"><path d="M800 110 H882 V176" marker-end="url(#td-e-daq)"/><path d="M800 330 H882 V244" marker-end="url(#td-e-daq)"/></g>
+      <g stroke="#1f1f1f" stroke-width="2">
+        <rect x="30" y="180" width="160" height="60" rx="8" fill="#fffdf6"/>
+        <rect x="245" y="190" width="40" height="40" fill="#e6c88a"/>
+        <rect x="414" y="90" width="12" height="40" fill="#d5e1e8"/><rect x="490" y="90" width="40" height="40" fill="#d5e1e8"/><line x1="490" y1="130" x2="530" y2="90"/><rect x="584" y="90" width="12" height="40" fill="#e6c88a"/>
+        <rect x="414" y="310" width="12" height="40" fill="#d5e1e8"/><rect x="490" y="310" width="40" height="40" fill="#d5e1e8"/><line x1="490" y1="350" x2="530" y2="310"/><rect x="584" y="310" width="12" height="40" fill="#e6c88a"/>
+        <rect x="645" y="80" width="155" height="60" rx="8" fill="#fffdf6"/>
+        <rect x="645" y="300" width="155" height="60" rx="8" fill="#fffdf6"/>
+        <rect x="822" y="180" width="120" height="60" rx="8" fill="#d8dfc0"/>
+      </g>
+      <text x="110" y="206" text-anchor="middle" font-weight="700" fill="#6d28d9">405 nm</text>
+      <text x="110" y="229" text-anchor="middle" font-size="17">펌프 레이저</text>
+      <text x="265" y="258" text-anchor="middle" font-size="17">BBO 결정</text>
+      <g font-size="17" text-anchor="middle"><text x="420" y="76">파장판</text><text x="510" y="76">PBS</text><text x="590" y="76">필터</text><text x="420" y="374">파장판</text><text x="510" y="374">PBS</text><text x="590" y="374">필터</text></g>
+      <text x="490" y="214" text-anchor="middle" font-weight="700"><tspan fill="#b91c1c">810 nm</tspan> 얽힌 광자쌍</text>
+      <text x="490" y="240" text-anchor="middle" font-size="17">편광이 얽힌 두 광자가 동시에 출발</text>
+      <text x="722" y="106" text-anchor="middle" font-size="18" font-weight="700">SPCM-AQRH #1</text>
+      <text x="722" y="129" text-anchor="middle" font-size="17">단일 광자 검출기</text>
+      <text x="722" y="326" text-anchor="middle" font-size="18" font-weight="700">SPCM-AQRH #2</text>
+      <text x="722" y="349" text-anchor="middle" font-size="17">단일 광자 검출기</text>
+      <text x="882" y="206" text-anchor="middle" font-size="18" font-weight="700">동시 계수</text>
+      <text x="882" y="229" text-anchor="middle" font-size="17">FPGA·TDC</text>
+      <rect x="30" y="400" width="900" height="50" rx="10" fill="#e6c88a" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="480" y="432" text-anchor="middle" font-weight="700">검출기 2대 필수 · $6,220~$22,167.50 · 개인 KC 1대 면제 밖</text>
+    </svg>
+  </div>
+  <figcaption>SPDC 광학 경로. 405 nm 펌프가 BBO 결정에서 810 nm 광자쌍으로 갈라져 검출기 두 대로 간다.</figcaption>
+</figure>
 
 | 품목 | 예상 비용 | 근거 |
 | --- | --- | --- |
@@ -152,6 +377,14 @@ NMR은 "2큐비트 장치를 3,000만 원 안에서 산다"는 기준선으로 �
 | 직접 만들 거리 | 광학, 마이크로파, 타이밍, 계측 | 광학 정렬, 동시 계수 | 구매 시 적음, 직접 제작 시 자석 |
 
 ## 한국에서 개인 명의로 들여올 때
+
+<figure class="comic-panel">
+  <div class="comic-panel__art">
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p5-korea-import.jpg" alt="개구리 엔지니어가 $200 택배 상자와 KC 통관 메모 옆에서 LG3 레이저 보안경을 먼저 꺼내 들고 있다." width="1200" height="896" loading="lazy" decoding="async" />
+    <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">관세와 전파법 1대 면제,</text><text x="58" y="126" font-size="24" fill="#1f2937">보안경부터 먼저 챙기자.</text></svg>
+  </div>
+  <figcaption>개구리: "관세와 전파법 1대 면제, 보안경부터 먼저 챙기자."</figcaption>
+</figure>
 
 ### 관부가세: 표시가에 10~20%를 더해 둔다
 
