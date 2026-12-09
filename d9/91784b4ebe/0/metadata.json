@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "d991784b4ebe",
+  "session_id": "114ce8c0-b978-4f5d-85b5-d94c7713721b",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-09T05:50:30.481011Z",
+  "branch": "oozoofrog/ep1-orient-krw",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "comic-style/ligne-claire-calm/GUIDE.md",
+    "comic-style/ligne-claire-calm/sample-manifest.json",
+    "comic-style/ligne-claire-calm/style-spec.json",
+    "scripts/lint-comic.mjs",
+    "scripts/lint-comic.test.mjs"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "bf05384d2de0",
+  "token_usage": {
+    "input_tokens": 16,
+    "cache_creation_tokens": 63581,
+    "cache_read_tokens": 557121,
+    "output_tokens": 9519,
+    "api_call_count": 8
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-09T05:50:30.459177Z",
+    "agent_lines": 158,
+    "agent_removed": 22,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 158,
+    "total_lines_changed": 180,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "d991784b4ebe",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/ep1-orient-krw",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "comic-style/ligne-claire-calm/GUIDE.md",
+    "comic-style/ligne-claire-calm/sample-manifest.json",
+    "comic-style/ligne-claire-calm/style-spec.json",
+    "scripts/lint-comic.mjs",
+    "scripts/lint-comic.test.mjs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d9/91784b4ebe/0/metadata.json",
+      "transcript": "/d9/91784b4ebe/0/full.jsonl",
+      "content_hash": "/d9/91784b4ebe/0/content_hash.txt",
+      "prompt": "/d9/91784b4ebe/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 16,
+    "cache_creation_tokens": 63581,
+    "cache_read_tokens": 557121,
+    "output_tokens": 9519,
+    "api_call_count": 8
+  }
+}
