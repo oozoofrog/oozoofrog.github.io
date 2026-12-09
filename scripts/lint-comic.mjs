@@ -79,6 +79,15 @@ export function lintManifest(manifestPath, spec = loadSpec()) {
   }
 
   const labelRe = new RegExp(pc.allowedLabelPattern, 'u');
+  const krw = pc.koreanCurrency;
+  const krwRes = (krw?.bannedPatterns ?? []).map((b) => ({ ...b, re: new RegExp(b.pattern, b.flags ?? 'u') }));
+  const lintKrw = (text, field, where) => {
+    if (typeof text !== 'string') return;
+    for (const b of krwRes) {
+      const m = text.match(b.re);
+      if (m) issues.push(issue(krw.rule ?? 'TEXT-KRW', `${field} ${JSON.stringify(m[0])}: ${b.message}`, where));
+    }
+  };
   const moodRes = pc.bannedMood.map((t) => [t, tokenRegex(t)]);
   const offRes = pc.bannedOffStyle.map((t) => [t, tokenRegex(t)]);
   const safety = pc.safetyRule;
@@ -96,6 +105,13 @@ export function lintManifest(manifestPath, spec = loadSpec()) {
     }
     const prompt = panel.prompt;
     const lower = prompt.toLowerCase();
+
+    // Korean Won notation: checked in every text field, raster and lettering alike.
+    lintKrw(prompt, 'prompt', where);
+    if (Array.isArray(panel.labels)) panel.labels.forEach((l, i) => lintKrw(l, `labels[${i}]`, where));
+    lintKrw(panel.caption, 'caption', where);
+    if (Array.isArray(panel.dialogue)) panel.dialogue.forEach((d, i) => lintKrw(d?.text, `dialogue[${i}].text`, where));
+    lintKrw(panel.alt, 'alt', where);
 
     for (const concept of pc.requiredConcepts) {
       if (!concept.anyOf.some((p) => lower.includes(p.toLowerCase()))) {
@@ -328,11 +344,38 @@ function listImages(target) {
 const VISION_RUBRIC = `You are a strict comic style reviewer. Image 1 is the locked style reference; use it for style and character only, never for text (its own labels may be misspelled). Image 2 is the candidate panel.
 Return JSON only with this shape:
 {"character":{"score":0-5,"notes":""},"flatFill":{"score":0-5,"notes":""},"calmMood":{"score":0-5,"notes":""},
- "visibleText":[{"text":"exact transcription","misspelled":true|false,"intended":"likely intended spelling"}],"verdict":"pass"|"fail"}
+ "visibleText":[{"text":"exact transcription","misspelled":true|false,"intended":"likely intended spelling","orientation":"upright"|"upside_down"|"sideways"}],
+ "characterFacing":{"direction":"left"|"front"|"right","matchesUpperLeftBubble":true|false,"notes":""},"verdict":"pass"|"fail"}
 character: same green frog engineer with round thin dark glasses, relaxed shirt or cardigan, calm wry smile; no popping eyes or panic.
 flatFill: Franco-Belgian ligne claire, even-weight clean ink outlines, flat pastel or earth fills, no hatching, watercolor, halftone or painterly texture.
 calmMood: calm, unhurried home workshop; no shock, sweat drops, speed lines or explosions.
-visibleText: transcribe every visible text token in image 2 character by character, including misspellings; never correct them.`;
+visibleText: transcribe every visible text token in image 2 character by character, including misspellings; never correct them.
+orientation: judge each token strictly from the viewer's perspective, not the character's. "upright" means the text runs horizontally left-to-right and reads normally to the viewer, rotated at most 15 degrees. "upside_down" means it is rotated about 180 degrees, for example written to face a character sitting across the desk. "sideways" means it runs vertically or is rotated about 90 degrees, for example on a hanging tag. If unsure between upright and another value, choose the other value.
+characterFacing: direction is where the frog's face points from the viewer's perspective ("left" means toward the left edge of the image). Korean speech lettering is placed later in the empty upper-left corner with a tail to the frog's mouth. matchesUpperLeftBubble is true only if the frog faces left, faces the viewer, or looks at a prop on the left side, so that a tail from the upper-left reaches the face or mouth rather than the back of the head.`;
+
+// Pure judgment of a parsed vision review; exported for tests.
+export function evaluateVisionReview(review, spec, { expect } = {}) {
+  const issues = [];
+  const min = spec.vision.minScore;
+  for (const key of ['character', 'flatFill', 'calmMood']) {
+    const score = review?.[key]?.score;
+    if (typeof score !== 'number' || score < min) {
+      issues.push(issue(`VISION-${key.toUpperCase()}`, `${key} score ${score} < ${min}: ${review?.[key]?.notes ?? ''}`));
+    }
+  }
+  for (const tok of review?.visibleText ?? []) {
+    if (tok.misspelled) issues.push(issue('VISION-SPELL', `visible text ${JSON.stringify(tok.text)} looks misspelled (intended ${JSON.stringify(tok.intended)})`));
+    else if (expect && !expect.includes(tok.text)) issues.push(issue('VISION-TEXT', `visible text ${JSON.stringify(tok.text)} is not in --expect`));
+    if (tok.orientation === 'upside_down' || tok.orientation === 'sideways') {
+      issues.push(issue('VISION-ORIENT', `visible text ${JSON.stringify(tok.text)} is ${tok.orientation}; prop text must read upright left-to-right for the viewer (±15°)`));
+    }
+  }
+  const facing = review?.characterFacing;
+  if (facing?.matchesUpperLeftBubble === false) {
+    issues.push(issue('VISION-GAZE', `character faces ${facing.direction ?? 'unknown'}; an upper-left bubble tail may not reach the face: ${facing.notes ?? ''}`, null, 'warning'));
+  }
+  return issues;
+}
 
 export async function lintVision(imagePath, spec, { model, expect } = {}) {
   const key = process.env.GEMINI_API_KEY;
@@ -365,19 +408,7 @@ export async function lintVision(imagePath, spec, { model, expect } = {}) {
   } catch {
     return { issues: [issue('VISION-PARSE', 'model response was not the requested JSON')] };
   }
-  const issues = [];
-  const min = spec.vision.minScore;
-  for (const key of ['character', 'flatFill', 'calmMood']) {
-    const score = review?.[key]?.score;
-    if (typeof score !== 'number' || score < min) {
-      issues.push(issue(`VISION-${key.toUpperCase()}`, `${key} score ${score} < ${min}: ${review?.[key]?.notes ?? ''}`));
-    }
-  }
-  for (const tok of review?.visibleText ?? []) {
-    if (tok.misspelled) issues.push(issue('VISION-SPELL', `visible text ${JSON.stringify(tok.text)} looks misspelled (intended ${JSON.stringify(tok.intended)})`));
-    else if (expect && !expect.includes(tok.text)) issues.push(issue('VISION-TEXT', `visible text ${JSON.stringify(tok.text)} is not in --expect`));
-  }
-  return { issues, review };
+  return { issues: evaluateVisionReview(review, spec, { expect }), review };
 }
 
 // ---------- CLI ----------

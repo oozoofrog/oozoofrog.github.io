@@ -15,7 +15,7 @@ public: true
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
-    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p0-intro.jpg" alt="개구리 엔지니어가 책상 위 두꺼운 책과 노트북을 조용히 덮고 공구대와 새 공책 쪽으로 시선을 돌린다." width="1200" height="896" loading="lazy" decoding="async" />
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p0-intro.jpg" alt="개구리 엔지니어가 책상 위 두꺼운 책 더미에 두 손을 얹고, 덮어 둔 노트북과 펼친 새 공책 옆에서 차분히 웃고 있다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">책과 영상은 다 실패했다.</text><text x="58" y="126" font-size="24" fill="#1f2937">직접 만들며 배워 보자.</text></svg>
   </div>
   <figcaption>개구리: "책과 영상은 다 실패했다. 직접 만들며 배워 보자."</figcaption>
@@ -27,13 +27,13 @@ public: true
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
-    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p1-premise.jpg" alt="햇살 드는 작업실 의자에 앉은 개구리 엔지니어가 만년필로 ₩30M 예산이 적힌 공책을 차분히 정리하고 있다." width="1200" height="896" loading="lazy" decoding="async" />
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p1-premise.jpg" alt="햇살 드는 작업실 의자에 앉은 개구리 엔지니어가 만년필로 3,000만 원 예산이 적힌 공책을 차분히 정리하고 있다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">시뮬레이터는 빼고,</text><text x="58" y="126" font-size="24" fill="#1f2937">책상 위에서 시작해 보자.</text></svg>
   </div>
   <figcaption>개구리: "시뮬레이터는 빼고, 책상 위에서 시작해 보자."</figcaption>
 </figure>
 
-- **예산은 30,000,000원이다.** 환율은 1달러 1,360~1,500원으로 가정해 **약 20,000~22,000달러**로 잡는다. 이 글의 달러 가격은 모두 이 범위로 원화 예산과 비교한다. 실제 구매 시점의 환율, 관부가세, 배송비는 반영하지 않았다.
+- **예산은 3,000만 원(30,000,000원)이다.** 환율은 1달러 1,360~1,500원으로 가정해 **약 20,000~22,000달러**로 잡는다. 이 글의 달러 가격은 모두 이 범위로 원화 예산과 비교한다. 실제 구매 시점의 환율, 관부가세, 배송비는 반영하지 않았다.
 - **실물 하드웨어만 쓴다.** 고전 컴퓨터 위의 양자 회로 시뮬레이터는 제외한다. 큐비트 역할을 하는 물리계가 책상 위에 있어야 한다.
 - **범위 밖 목표도 정해 둔다.** 오류 정정이 되는 범용 양자 프로세서, 쇼어 알고리즘으로 의미 있는 수를 인수분해하는 일은 이 예산에서 목표로 삼지 않는다.
 
@@ -380,7 +380,7 @@ NMR은 "2큐비트 장치를 3,000만 원 안에서 산다"는 기준선으로 �
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
-    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p5-korea-import.jpg" alt="개구리 엔지니어가 $200 택배 상자와 KC 통관 메모 옆에서 LG3 레이저 보안경을 먼저 꺼내 들고 있다." width="1200" height="896" loading="lazy" decoding="async" />
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p5-korea-import.jpg" alt="개구리 엔지니어가 $200 택배 상자와 KC 통관 메모 옆에서 LG3 레이저 보안경을 먼저 꺼내 들고 살펴본다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">관세와 전파법 1대 면제,</text><text x="58" y="126" font-size="24" fill="#1f2937">보안경부터 먼저 챙기자.</text></svg>
   </div>
   <figcaption>개구리: "관세와 전파법 1대 면제, 보안경부터 먼저 챙기자."</figcaption>
@@ -404,7 +404,7 @@ RF 신호원, 증폭기, Red Pitaya 같은 전자 계측기는 전파법 적합�
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
-    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p4-nv-choice.jpg" alt="카디건을 입은 개구리 엔지니어가 투명 케이스 속 작은 다이아몬드 판을 들어 보이며 2.87 GHz 보드와 NV 노트를 살펴본다." width="1200" height="896" loading="lazy" decoding="async" />
+    <img src="/assets/images/posts/quantum-computer-30m-krw-ep1/ep1-p4-nv-choice.jpg" alt="카디건을 입은 개구리 엔지니어가 투명 케이스 속 작은 다이아몬드 판을 들어 살펴본다. 책상에는 2.87 GHz 보드, 렌즈 마운트, NV 카드와 공책이 놓여 있다." width="1200" height="896" loading="lazy" decoding="async" />
     <svg class="comic-panel__lettering" viewBox="0 0 1200 896" aria-hidden="true" focusable="false"><rect x="36" y="52" width="396" height="96" rx="24" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><path d="M366 145 L420 190 L394 145" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><text x="58" y="92" font-size="24" fill="#1f2937">다음 편엔 장바구니 빈칸부터</text><text x="58" y="126" font-size="24" fill="#1f2937">하나씩 채워 보자.</text></svg>
   </div>
   <figcaption>개구리: "다음 편엔 장바구니 빈칸부터 하나씩 채워 보자."</figcaption>

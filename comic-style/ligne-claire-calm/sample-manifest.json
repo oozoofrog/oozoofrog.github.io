@@ -9,8 +9,8 @@
     {
       "id": "ep1-p1-budget",
       "output": "ep1-p1-budget.jpg",
-      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. A green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile leans on a wooden desk with a cup of tea in a quiet home workshop: pegboard tools, bookshelves, a sunny window and a potted plant. On the desk lie an open notebook marked \"₩30M\" and a printed sheet with a small line drawing of a dilution refrigerator and the price \"$415,294\" only. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
-      "labels": ["₩30M", "$415,294"],
+      "prompt": "Franco-Belgian ligne claire comic panel, clean even-weight ink outline, flat pastel and earth-tone colors, calm unhurried mood. A green frog engineer with round thin dark glasses, a rolled-sleeve cream button-up shirt and a calm wry smile leans on a wooden desk with a cup of tea in a quiet home workshop: pegboard tools, bookshelves, a sunny window and a potted plant. On the desk lie an open notebook marked \"₩30,000,000\" and a printed sheet with a small line drawing of a dilution refrigerator and the price \"$415,294\" only. Keep a clean upper-left lettering space of plain cream wall with no objects. 4:3 landscape.",
+      "labels": ["₩30,000,000", "$415,294"],
       "caption": "예산은 3,000만 원.",
       "dialogue": [
         { "speaker": "oozoofrog", "text": "냉동기 한 대가\n예산의 20배쯤이네." }
