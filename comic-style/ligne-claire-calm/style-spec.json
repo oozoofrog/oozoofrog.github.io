@@ -43,6 +43,14 @@
     "bannedOffStyle": ["watercolor", "watercolour", "screentone", "halftone", "risograph", "photorealistic", "3d render", "cyberpunk", "neon", "chibi", "anime shading", "oil painting", "charcoal", "cross-hatching", "pencil sketch"],
     "allowedLabelPattern": "^(?:[₩$€¥]?\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?[KMB]?(?: ?(?:mK|K|nm|µm|mm|GHz|MHz|kHz|Hz|mT|T|mW|W|dB|ppm|ppb|%))?|[A-Z][A-Z0-9]{1,7}(?:-[A-Z0-9]{1,8})?)$",
     "maxLabelLength": 16,
+    "koreanCurrency": {
+      "rule": "TEXT-KRW",
+      "note": "Korean Won uses 10^4 grouping (만/억/조), so Western K/M/B shorthand misreads. Raster tags use full digits (₩30,000,000); prose uses 3,000만 원. Never write both ₩ and 원.",
+      "bannedPatterns": [
+        { "id": "western-shorthand", "pattern": "₩\\s?\\d[\\d,]*(?:\\.\\d+)?\\s?[KMB](?![\\p{L}\\p{N}])", "flags": "iu", "message": "Western K/M/B shorthand on Korean Won; use full digits such as ₩30,000,000 (prose: 3,000만 원)" },
+        { "id": "won-duplicated", "pattern": "₩\\s?\\d[\\d,]*(?:\\.\\d+)?\\s?(?:[만억조]\\s?)?원", "flags": "u", "message": "₩ and 원 used together; write ₩30,000,000 or 3,000만 원, not both" }
+      ]
+    },
     "maxLabelsPerPanel": 3,
     "safetyRule": {
       "triggers": ["532 nm", "532nm", "laser"],

@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { lintImage, lintManifest, loadSpec } from './lint-comic.mjs';
+import { evaluateVisionReview, lintImage, lintManifest, loadSpec } from './lint-comic.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const STYLE_DIR = join(ROOT, 'comic-style/ligne-claire-calm');
@@ -62,12 +62,43 @@ test('English prose label fails TEXT-001', () => {
 
 test('allowed label tokens pass the pattern', () => {
   const re = new RegExp(spec.promptContract.allowedLabelPattern, 'u');
-  for (const ok of ['₩30M', '$415,294', '10 mK', '532 nm', '2.87 GHz', '1 T', 'CW-ODMR', 'NV', 'SPDC', 'NMR', 'LD250']) {
+  for (const ok of ['₩30,000,000', '$415,294', '$200', '10 mK', '532 nm', '2.87 GHz', '1 T', 'CW-ODMR', 'NV', 'SPDC', 'NMR', 'LD250']) {
     assert.ok(re.test(ok), ok);
   }
   for (const bad of ['Dilution refrigerstor', 'Rabi oscillation', '예산', 'price: $415,294', '']) {
     assert.ok(!re.test(bad), bad);
   }
+});
+
+test('Western shorthand on Korean Won fails TEXT-KRW', () => {
+  for (const bad of ['₩30M', '₩500K', '₩1.2B']) {
+    const r = rules(manifestWith((m) => {
+      m.panels[0].labels[0] = bad;
+      m.panels[0].prompt = m.panels[0].prompt.replace('"₩30,000,000"', `"${bad}"`);
+    }));
+    assert.ok(r.includes('TEXT-KRW'), `${bad}: ${r.join()}`);
+  }
+});
+
+test('Western shorthand on Korean Won in alt text fails TEXT-KRW', () => {
+  const r = rules(manifestWith((m) => { m.panels[0].alt = '공책에 ₩30M 예산이 적혀 있다.'; }));
+  assert.ok(r.includes('TEXT-KRW'), r.join());
+});
+
+test('₩ together with 원 fails TEXT-KRW', () => {
+  const r = rules(manifestWith((m) => { m.panels[0].caption = '예산은 ₩3,000만 원.'; }));
+  assert.ok(r.includes('TEXT-KRW'), r.join());
+});
+
+test('full-digit Won and dollar labels pass the manifest lint', () => {
+  for (const [krw, usd] of [['₩30,000,000', '$415,294'], ['₩30,000,000', '$200']]) {
+    const r = rules(manifestWith((m) => {
+      m.panels[0].labels = [krw, usd];
+      m.panels[0].prompt = m.panels[0].prompt.replace('"$415,294"', `"${usd}"`);
+    }));
+    assert.deepEqual(r, [], `${krw} ${usd}`);
+  }
+  assert.ok([...'₩30,000,000'].length <= spec.promptContract.maxLabelLength);
 });
 
 test('Hangul in prompt fails TEXT-002 and undeclared quoted text fails TEXT-003', () => {
@@ -220,4 +251,36 @@ test('vision without GEMINI_API_KEY exits 2 without sending a request', () => {
   const out = JSON.parse(r.stdout);
   assert.equal(out.results[0].skipped, true);
   assert.equal(out.results[0].issues[0].rule, 'VISION-KEY');
+});
+
+// ---------- vision review judgment (no API call) ----------
+const goodReview = () => ({
+  character: { score: 5, notes: '' },
+  flatFill: { score: 5, notes: '' },
+  calmMood: { score: 5, notes: '' },
+  visibleText: [{ text: '₩30,000,000', misspelled: false, intended: '₩30,000,000', orientation: 'upright' }],
+  characterFacing: { direction: 'left', matchesUpperLeftBubble: true, notes: '' },
+  verdict: 'pass',
+});
+const allRules = (issues) => issues.map((i) => `${i.level}:${i.rule}`);
+
+test('upright text and left-facing character pass vision review', () => {
+  assert.deepEqual(evaluateVisionReview(goodReview(), spec, { expect: ['₩30,000,000'] }), []);
+});
+
+test('upside_down and sideways text fail VISION-ORIENT', () => {
+  for (const orientation of ['upside_down', 'sideways']) {
+    const review = goodReview();
+    review.visibleText[0].orientation = orientation;
+    const r = allRules(evaluateVisionReview(review, spec));
+    assert.ok(r.includes('error:VISION-ORIENT'), `${orientation}: ${r.join()}`);
+  }
+});
+
+test('character facing away from the upper-left bubble warns VISION-GAZE', () => {
+  const review = goodReview();
+  review.characterFacing = { direction: 'right', matchesUpperLeftBubble: false, notes: 'faces the window' };
+  const issues = evaluateVisionReview(review, spec);
+  assert.deepEqual(allRules(issues), ['warning:VISION-GAZE']);
+  assert.deepEqual(rules(issues), []);
 });
