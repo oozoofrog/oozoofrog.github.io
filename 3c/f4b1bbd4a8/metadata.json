@@ -1,0 +1,30 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "3cf4b1bbd4a8",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/fix-voice-code-snippet",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "scripts/lint-voice.mjs",
+    "scripts/lint-voice.test.mjs",
+    "src/content/blog/2.kotlin-getting-started-basic-syntax.md",
+    "src/content/blog/errortype.md",
+    "src/content/blog/revisiting-2016-2022-qiita-questions.md",
+    "voice-style/voice-pairs.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/3c/f4b1bbd4a8/0/metadata.json",
+      "transcript": "/3c/f4b1bbd4a8/0/full.jsonl",
+      "content_hash": "/3c/f4b1bbd4a8/0/content_hash.txt",
+      "prompt": "/3c/f4b1bbd4a8/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 39650,
+    "cache_read_tokens": 320234,
+    "output_tokens": 3604,
+    "api_call_count": 6
+  }
+}
