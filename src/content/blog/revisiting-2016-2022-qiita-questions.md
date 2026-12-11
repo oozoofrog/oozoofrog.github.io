@@ -121,7 +121,7 @@ return P(ptr)
 
 지금은 이런 범용 캐스팅 래퍼를 둘 이유가 거의 없습니다. 바이트를 값으로 읽을 때는 `UnsafeRawPointer.load(as:)`를 쓰고, 정렬이 보장되지 않으면 Swift 5.7에 들어온 `loadUnaligned(as:)`를 씁니다. 이미 그 타입으로 묶여 있는 메모리라는 걸 알면 `assumingMemoryBound(to:)`가 있습니다. 셋 다 "지금 어떤 가정을 하는지"가 이름에 드러납니다.
 
-## iOS 10의 `__NSDictionaryI`는 클래스 클러스터 최적화였고, 깨진 쪽은 비공개 이름에 기댄 코드였습니다
+## iOS 10의 `__NSDictionaryI`는 클래스 클러스터 최적화였고, 깨진 쪽은 비공개 이름에 의존한 코드였습니다
 
 [iOS 10에서 NSJSONSerialization이 조금 달라졌습니다](/blog/ios10-nsjsonserialization-changes/)는 관찰만 적고 이유는 적지 않았습니다. `test` 값의 타입이 `__NSCFDictionary`에서 `__NSDictionaryI`나 `__NSSingleEntryDictionaryI`로 바뀌었다는 내용입니다.
 

@@ -55,6 +55,18 @@ Not affected: 사다 "buy" (`3,000만 원에 산다`), people living somewhere (
 - Do not use calques such as `심리스` or `확장 메모리 상한`. Use plain Korean (`끊김 없이`, the actual limit name).
 - Do not put a comma after a topic particle (`저는, …`).
 
+## Rule 4: no habitual figurative or emotional phrasing
+
+Technical prose uses plain, exact engineering verbs by default: `의존하다`, `전제하다`, `포함하다`, `반영하다`, `제약이 되다`. Do not personalize code, APIs, layouts, buffers or systems with verbs such as `기대다`, `녹여내다`, `품고 있다`, `발목을 잡다`, `어깨를 나란히 하다`, `숨결`, `민낯`. Use a metaphor only in a rare place where it clarifies something plain words cannot, and mark that line with `<!-- voice-ignore -->`.
+
+| Before | After |
+| --- | --- |
+| 비공개 이름에 기댄 코드였습니다. | 비공개 이름에 의존한 코드였습니다. |
+| 철학을 녹여낸 구조입니다. | 철학을 반영한 구조입니다. |
+| 이 설계가 확장의 발목을 잡습니다. | 이 설계가 확장을 제약합니다. |
+
+Not affected: `기대하다` "expect" (`기대합니다`, `기대한 결과`) and physical posture (`책상에 기대어 차를 마십니다`).
+
 ## Pairs from the owner
 
 ### Pair 1
@@ -79,6 +91,8 @@ Linter result: Before → `VOICE-ESSAY-TIME`, `VOICE-PARALLEL-ANTITHESIS`, `VOIC
 | `VOICE-CLICHE` | error | the stock phrases in Rule 3 |
 | `VOICE-REDUNDANT-APPROX` | error | `약 N여 개`, `N여 개 남짓` |
 | `VOICE-CALQUE` | error | `심리스`, `확장 메모리 상한` |
+| `VOICE-METAPHOR` | error (ja: off) | technical subject + `에 기댄/기대어/기대는/기대고/기댔` (physical posture and `기대하다` exempt) |
+| `VOICE-FIGURATIVE` | warning (ja: off) | `녹여내/녹아들`, `발목을 잡`, `어깨를 나란히`, `숨결`, `민낯`, `(구조/코드/설계…) … 품고 있` |
 | `VOICE-ALONG-WITH` | warning | `(와/과) 함께 (남깁니다/기록합니다/정리합니다/공유합니다/살펴봅니다/제공합니다)` |
 | `VOICE-PARALLEL-ANTITHESIS` | warning | `~에는 …고, ~는 …` in one sentence |
 | `VOICE-ESSAY-TIME` | warning | `(년/개월/달/주) 가까이 지난 지금` |
@@ -87,3 +101,12 @@ Linter result: Before → `VOICE-ESSAY-TIME`, `VOICE-PARALLEL-ANTITHESIS`, `VOIC
 Profile `ja` turns off every Korean-only rule (all rules above).
 
 Add new pairs below Pair 1 with the owner's exact wording. When a pair shows a new mechanical pattern, add a rule and a test to `scripts/lint-voice.mjs` and `scripts/lint-voice.test.mjs`.
+
+### Pair 2
+
+- Before (AI): `비공개 클래스 이름에 기댄 코드였습니다.`
+- After (Owner standard): `비공개 클래스 이름에 의존한 코드였습니다.` (or `비공개 클래스 이름을 전제한 코드였습니다.`)
+
+Owner feedback: `~에 기댄 코드였다에서 기대다 하는 것은 어울리지 않습니다. 에이전트는 쉽사리 감성적인 언어나 비유적인 표현을 많이 사용하는데 그것을 자제 시켜야 합니다. 정말 필요할 때 사용하게 해야해요.`
+
+Linter result: Before → `VOICE-METAPHOR` (error). After → 0 errors, 0 warnings.

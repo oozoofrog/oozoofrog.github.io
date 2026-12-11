@@ -214,6 +214,17 @@ const ESSAY_TIME = /(?:년|개월|달|주)\s+가까이\s+지난\s+지금/;
 const CLICHE = /함께\s*살펴보겠습니다|우연이\s*아닙니다|토대를\s*닦|질문을\s*던졌|본래\s*뜻을\s*되찾|답글이\s*쏟아졌|가장\s*먼저\s*내려놓은\s*건/;
 const REDUNDANT_APPROX = /약\s*\d[\d,]*\s*여\s*개|\d[\d,]*\s*여\s*개\s*남짓/;
 const CALQUE = /심리스|확장\s*메모리\s*상한/;
+// Figurative "leaning on" for technical subjects (에 기댄 코드). Physical posture nouns are exempt; 기대하다 "expect" never matches.
+const LEAN = /([^\s,.]+?)에\s+(?:기댄|기대어|기대는|기대고|기댔)(?![가-힣])/g;
+const LEAN_PHYSICAL = /(?:책상|벽|의자|소파|침대|난간|창문|창틀|문|기둥|나무|등받이|쿠션|어깨|팔걸이|탁자|테이블|바위|담|울타리|지팡이|손|몸)$/;
+// Habitual AI figurative/emotional phrasing on technical prose.
+const FIGURATIVE = /녹여\s*내|녹여낸|녹아\s*들|발목을\s*잡|어깨를\s*나란히|숨결|민낯|(?:구조|코드|설계|아키텍처|시스템|클래스|함수|모듈|구현|API|프레임워크|라이브러리|ⓒ)[^.!?\n]{0,24}품고\s*있(?:습니다|는)/;
+function leansOn(sentence) {
+  LEAN.lastIndex = 0;
+  let m;
+  while ((m = LEAN.exec(sentence))) if (!LEAN_PHYSICAL.test(m[1])) return m;
+  return null;
+}
 const TOPIC_COMMA = /(?:^|\s)(?:저|나|우리|이것|그것|이건|그건|결론|문제|핵심|요점)[은는],\s/;
 
 /**
@@ -225,6 +236,8 @@ export const RULES = [
   { id: 'VOICE-CLICHE', level: 'error', koOnly: true },
   { id: 'VOICE-REDUNDANT-APPROX', level: 'error', koOnly: true },
   { id: 'VOICE-CALQUE', level: 'error', koOnly: true },
+  { id: 'VOICE-METAPHOR', level: 'error', koOnly: true },
+  { id: 'VOICE-FIGURATIVE', level: 'warning', koOnly: true },
   { id: 'VOICE-ALONG-WITH', level: 'warning', koOnly: true },
   { id: 'VOICE-PARALLEL-ANTITHESIS', level: 'warning', koOnly: true },
   { id: 'VOICE-ESSAY-TIME', level: 'warning', koOnly: true },
@@ -266,7 +279,10 @@ export function lintText(source, { profile = 'blog' } = {}) {
     }
     const lv = livesIn(s.text);
     if (lv) add('VOICE-LIVES-IN', s.offset + lv.index, '"lives in" calque (…에 산다/살고 있다); use 놓입니다/들어 있습니다/저장됩니다/위치합니다', lv[0]);
+    const ln = leansOn(s.text);
+    if (ln) add('VOICE-METAPHOR', s.offset + ln.index, 'figurative "에 기댄/기대어" on a technical subject; use 의존한/전제한 (wrap in <!-- voice-ignore --> if intentional)', ln[0]);
     const checks = [
+      ['VOICE-FIGURATIVE', FIGURATIVE, 'habitual figurative/emotional phrasing (녹여내다, 발목을 잡다, 숨결, 민낯, 품고 있다); use a plain engineering verb (포함한, 반영한, 제약이 된)'],
       ['VOICE-CLICHE', CLICHE, 'AI cliché phrase; say the concrete thing instead'],
       ['VOICE-REDUNDANT-APPROX', REDUNDANT_APPROX, 'redundant approximation (약 N여 개 / N여 개 남짓); use one: 약 N개 or N여 개'],
       ['VOICE-CALQUE', CALQUE, 'English calque (심리스 / 확장 메모리 상한); use plain Korean'],

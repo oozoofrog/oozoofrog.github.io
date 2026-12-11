@@ -309,3 +309,28 @@ test('CLI rejects unknown options with exit 2', () => {
   assert.equal(r.status, 2);
   assert.match(r.stderr, /unknown option/);
 });
+
+// ---------- VOICE-METAPHOR / VOICE-FIGURATIVE ----------
+test('owner pair #2: 에 기댄 코드 fails VOICE-METAPHOR, 의존한/전제한 pass', () => {
+  assert.ok(errors('비공개 클래스 이름에 기댄 코드였습니다.').includes('VOICE-METAPHOR'));
+  assert.ok(errors('이 함수는 내부 구현에 기대어 동작합니다.').includes('VOICE-METAPHOR'));
+  assert.deepEqual(lint('비공개 클래스 이름에 의존한 코드였습니다.'), []);
+  assert.deepEqual(lint('비공개 클래스 이름을 전제한 코드였습니다.'), []);
+});
+
+test('VOICE-METAPHOR ignores 기대하다 and physical leaning', () => {
+  for (const s of ['결과를 기대합니다.', '기대한 결과가 나왔습니다.', '책상에 기대어 차를 마십니다.', '벽에 기대어 쉽니다.', '의자에 기대어 앉았습니다.'])
+    assert.ok(!has(s, 'VOICE-METAPHOR'), s);
+});
+
+test('VOICE-FIGURATIVE warns on habitual figurative phrasing', () => {
+  for (const s of ['철학을 녹여낸 구조입니다.', '이 설계가 확장의 발목을 잡습니다.', '오픈소스의 민낯을 봅니다.', '이 코드는 두 가지 의미를 품고 있습니다.'])
+    assert.ok(warnings(s).includes('VOICE-FIGURATIVE'), s);
+  assert.deepEqual(errors('철학을 녹여낸 구조입니다.'), []);
+});
+
+test('voice-ignore and profile ja switch metaphor rules off', () => {
+  assert.deepEqual(lint('비공개 이름에 기댄 코드였습니다. <!-- voice-ignore -->'), []);
+  assert.deepEqual(lint('<!-- voice-ignore-start -->\n철학을 녹여낸 구조입니다.\n<!-- voice-ignore-end -->'), []);
+  assert.deepEqual(lint('비공개 이름에 기댄 코드였습니다.', { profile: 'ja' }), []);
+});
