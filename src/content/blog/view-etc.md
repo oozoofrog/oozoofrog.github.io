@@ -12,4 +12,4 @@ latex   : false
 
 # ViewController
 
-- presented한 ViewController가 있을 경우 dissmiss없이 UIWindow의 rootViewController를 바꾸게 되면 이전 VC가 제대로 사라지지 않는다.
+- presented한 ViewController가 있을 경우 dissmiss없이 UIWindow의 rootViewController를 바꾸게 되면 이전 VC가 제대로 사라지지 않습니다.

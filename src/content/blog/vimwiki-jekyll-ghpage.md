@@ -10,15 +10,15 @@ parent: developing
 
 # 숙제들
 
-- **[해결]** utteranc.es 잘 작동 안한다. 모색중
-    - 당시 메모에는 새 저장소를 만드는 방법을 해결책으로 적어두었다. 다만 fork라는 이유만으로 Issues를 사용할 수 없는 것은 아니다. 저장소 Settings에서 Issues를 활성화할 수 있는지 확인하고, utterances가 요구하는 공개 저장소·앱 설치·권한을 확인하면 된다. [utterances 설정 안내](https://utteranc.es/)와 [GitHub Issues 설정](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-issues) 참조.
+- **[해결]** utteranc.es가 잘 작동하지 않습니다. 모색 중입니다.
+    - 당시 메모에는 새 저장소를 만드는 방법을 해결책으로 적어두었습니다. 다만 fork라는 이유만으로 Issues를 사용할 수 없는 것은 아닙니다. 저장소 Settings에서 Issues를 활성화할 수 있는지 확인하고, utterances가 요구하는 공개 저장소·앱 설치·권한을 확인하면 됩니다. [utterances 설정 안내](https://utteranc.es/)와 [GitHub Issues 설정](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-issues)에 자세한 내용이 있습니다.
 
 # 진행
 
 **아래에 쓴 것보다 더 좋은 방법을 [johngrib](https://johngrib.github.io/wiki/vimwiki/#vimscript-서포트-코드 )님의 블로그에서 찾았습니다.**
 
 ### 처음 작성해본 함수
-처음 위키 파일을 만들면 yaml을 상단 자동으로 생성하게 하고 싶었다. 그래서 아래와 같은 함수를 만드는데... 2시간 걸렸다...
+처음 위키 파일을 만들면 yaml을 상단 자동으로 생성하게 하고 싶었습니다. 그래서 아래와 같은 함수를 만드는데... 2시간 걸렸습니다...
 
 `.vimrc`
 ~~~vimscript
@@ -38,4 +38,4 @@ augroup WikiYAML
 augroup END
 ~~~
 
-`BufRead`만으로는 아직 디스크에 없는 새 파일을 잡을 수 없다. [`BufNewFile`](https://vimhelp.org/autocmd.txt.html#BufNewFile)을 함께 등록한다. 이 예제의 `layout: wiki`는 당시 Jekyll용 필드이며, 다른 사이트 생성기에 그대로 적용하는 설정은 아니다. 빈 파일과 이미 내용이 있는 파일을 각각 열어 자동 삽입 범위를 확인하자.
+`BufRead`만으로는 아직 디스크에 없는 새 파일을 잡을 수 없습니다. [`BufNewFile`](https://vimhelp.org/autocmd.txt.html#BufNewFile)을 함께 등록합니다. 이 예제의 `layout: wiki`는 당시 Jekyll용 필드이며, 다른 사이트 생성기에 그대로 적용하는 설정은 아닙니다. 빈 파일과 이미 내용이 있는 파일을 각각 열어 자동 삽입 범위를 확인해 봅시다.

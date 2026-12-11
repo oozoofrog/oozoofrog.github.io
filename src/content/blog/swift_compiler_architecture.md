@@ -6,7 +6,7 @@ updated : 2022-01-18 21:00:00 +0900
 categories : swift compiler architecture
 ---
 
-> **읽기 안내 · 2026-10-28 정리:** 2017년 원문의 부분 번역에 2022년 Swift 5.5 관련 메모를 덧붙인 글입니다. 현재 번역 범위는 Driver부터 Parse까지입니다. Swift 3.1 로그, 옛 C++ 드라이버 설명, Swift 5.5 보충 내용을 분리해서 읽어주세요.
+> **읽기 안내 · 2026-10-28 정리:** 2017년 원문의 부분 번역에 2022년 Swift 5.5 관련 메모를 덧붙인 글입니다. 현재 번역 범위는 Driver부터 Parse까지입니다. Swift 3.1 로그, 옛 C++ 드라이버 설명, Swift 5.5 보충 내용을 분리해서 읽어 주십시오.
 
 # Swift compiler architecture
 
@@ -14,11 +14,11 @@ categories : swift compiler architecture
 
 *원문의 설명을 보존하되, 버전이 다른 보충 내용에는 기준을 표시했습니다. 전체 컴파일러 구조의 최신 번역본은 아닙니다.*
 
-Swift 컴파일러 개발을 시작해보고 싶은 분들을 위해, 컴파일러의 전체 구성이 어떻게 되어있는지 대략적으로 설명해보겠습니다. 코드를 읽을 때 참고가 되면 좋겠네요.
+Swift 컴파일러 개발을 시작해보고 싶은 분들을 위해, 컴파일러의 전체 구성이 어떻게 되어있는지 대략적으로 설명해보겠습니다. 코드를 읽을 때 참고가 되면 좋겠습니다.
 
 저는 프로그램을 파악할 때, 엔트리포인트(entrypoint, 최초로 실행되는 곳, main 함수)를 알지 못하면 불안해집니다. 바꿔 말하면, 엔트리포인트만 알면 거기서부터 처리 과정을 따라가면 좋기 때문에, 그 다음 과정에 대한 이해도 굉장히 쉬워집니다. 그렇기 때문에 가장 먼저 swift 명령어의 엔트리포인트 부터 시작하겠습니다.
 
-주의: 각 진입부는 깃헙에 있는 실제 코드의 링크를 달고 있는데, 행번호는 시간이 지나면서 변경되기 때문에, 파일까지의 링크만 달아놓았습니다. 함수명등으로 검색해주세요.
+주의: 각 진입부는 깃헙에 있는 실제 코드의 링크를 달고 있는데, 행번호는 시간이 지나면서 변경되기 때문에, 파일까지의 링크만 달아놓았습니다. 함수명등으로 검색해 주십시오.
 
 
 
@@ -38,9 +38,9 @@ tools/driver/driver.cpp에 main 함수가 있어, 여기서부터 [Swift 3.1 lib
 
 `swift package`로 호출되면 `swift`실행파일과 동일한 디렉토리에 있는 `swift-package`를 기동할 뿐인 런처입니다. `swift`명령어의 가장 첫 번째 argument가 아래의 조건에 모두 일치할 때 실행됩니다.
 
-- -로 시작하지 않는다
-- .을 포함하지 않는다 (파일명이 아니다)
-- repl이 아니다 <sup>[1](#note-1)</sup>
+- -로 시작하지 않습니다
+- .을 포함하지 않습니다 (파일명이 아닙니다)
+- repl이 아닙니다 <sup>[1](#note-1)</sup>
 
 시험삼아 `swift oozoofrog` 같은 느낌으로 명령어를 실행하면 swift-oozoofrog 라는 서브명령어를 찾지 못했다는 에러를 표시하게 됩니다.
 ```shell
@@ -88,7 +88,7 @@ $ swiftc -driver-print-jobs -o hello main.swift hello.swift
 
 ### frontend mode
 
-Swift 컴파일러의 핵심입니다. `swift -frontend <action> [options...] <inputs...>` 로 호출할 수 있습니다. Clang 에서의 `-cc1`과 비슷하고, 거두절미하고 말하자면 `.swift`파일을 읽어들여 `.o`파일로 변환까지를 담당합니다. 컴파일러의 본체가 되네요. 위에서 말했던 batch mode(`swiftc`)에서의 컴파일러도, 실제로는 frontend mode를 sub-command로써 실행하고 있습니다. frontend에도 여러가지 모드(action)이 있습니다만, 통으로 실행하는건 `-c`(`-emit-object`)입니다.
+Swift 컴파일러의 핵심입니다. `swift -frontend <action> [options...] <inputs...>` 로 호출할 수 있습니다. Clang 에서의 `-cc1`과 비슷하고, 거두절미하고 말하자면 `.swift`파일을 읽어들여 `.o`파일로 변환까지를 담당합니다. 컴파일러의 본체가 됩니다. 위에서 말했던 batch mode(`swiftc`)에서의 컴파일러도, 실제로는 frontend mode를 sub-command로써 실행하고 있습니다. frontend에도 여러가지 모드(action)이 있습니다만, 통으로 실행하는건 `-c`(`-emit-object`)입니다.
 
 ```shell
 # emit-object
@@ -178,7 +178,7 @@ Debugger commands:
 | swift stdlib-tool | |
 | swift symbolgraph-extract | 라이브러리로부터 심볼 그래프를 json의 형태로 추출합니다. |
 
-각 모드가 명령어 옵션을 지정하거나, 심볼릭 링크에 의한 명령어의 이름의 별칭이거나 한것은 무슨 기준일까요.
+각 모드가 명령어 옵션을 지정하거나, 심볼릭 링크에 의한 명령어의 이름의 별칭이거나 한것은 무슨 기준인지 모르겠습니다.
 
 ## Frontend의 구성 (기존 번역 범위)
 
@@ -219,7 +219,7 @@ CompilerInstance는 아래와 같은, 컴파일러의 중요한 싱글턴을 가
 
 등의 역할을 가지고 있고, 또, Frontend의 각 서브시스템은 실행중에 `FrontendTool`이나 `CompilerInstance`를 접근하진 않지만, `ASTContext`는 `Frontend`의 거의 모든 부분에서 참조합니다.
 
-또한 `SourceManager` 나 `DiagnosticEngine` 를 참조하고 있어, 각 서브시스템으로부터 이를 참조해야할 필요가 생기는 경우의 창구역할을 하고 있습니다. 여러군데서 찾아보고 싶은 경우는 일단 여기에 넣어두자 라는 친구죠.
+또한 `SourceManager` 나 `DiagnosticEngine` 를 참조하고 있어, 각 서브시스템으로부터 이를 참조해야할 필요가 생기는 경우의 창구역할을 하고 있습니다. 여러군데서 찾아보고 싶은 경우는 일단 여기에 넣어두자 라는 친구입니다.
 
 ## 서브시스템 (Parse까지 부분 번역)
 

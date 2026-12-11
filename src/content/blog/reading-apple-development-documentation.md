@@ -16,27 +16,27 @@ latex   : false
 
 # About App Development with UIKit
 ## 개요
-UIKit framework 으로는 iOS, tvOS 개발이 가능하다. 콘텐트를 화면에 뿌리고 콘텐트와 상호작용하는데 사용할 수 있다.
-`Xcode가 필요하다.`
-Xcode에서는 템플릿 프로젝트로 앱 개발을 시작하게 된다.
+UIKit framework 으로는 iOS, tvOS 개발이 가능합니다. 콘텐트를 화면에 뿌리고 콘텐트와 상호작용하는데 사용할 수 있습니다.
+`Xcode가 필요합니다.`
+Xcode에서는 템플릿 프로젝트로 앱 개발을 시작하게 됩니다.
 
 ## 필요한 자원
 - App icons
 - Launch screen storyboard
 
 ### 필요한 메타데이터
-- Info.plist 파일은 앱의 설정과 필요한 기능·권한 설명 등의 메타데이터를 담고 있다.
-    - 자세한 내용은 [Information Property List Key Reference](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009247)에서 찾아보자
+- Info.plist 파일은 앱의 설정과 필요한 기능·권한 설명 등의 메타데이터를 담고 있습니다.
+    - 자세한 내용은 [Information Property List Key Reference](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009247)에서 찾아봅시다.
 
 ## Code Structure of a UIKit App
 
-- UIKit 앱은 MVC 디자인 패턴에 기반한다.
-    - Model은 앱의 데이터와 비즈니스 로직을 담는다.
-    - View는 데이터를 가시적으로 표현한다.
-    - Controller는 View와 Model 사이에서 데이터의 흐름을 주선한다.
+- UIKit 앱은 MVC 디자인 패턴에 기반합니다.
+    - Model은 앱의 데이터와 비즈니스 로직을 담습니다.
+    - View는 데이터를 가시적으로 표현합니다.
+    - Controller는 View와 Model 사이에서 데이터의 흐름을 주선합니다.
 
-UIKit과 Foundation framework는 모델의 기본 타입을 제공하고, UIKit에서 제공하는 UIDocument는 디스크 기반의 데이터 구조를 구성할 수 있다. Foundation은 문자열, 숫자, 배열 등의 기타 데이터 타입을 제공한다.
-UIKit는 UIView 클래스를 통해 사용자의 콘텐트를 표현하고, UIApplication 객체를 통해서는 앱의 메인 이벤트 루프와 라이프 사이클을 수행한다.
+UIKit과 Foundation framework는 모델의 기본 타입을 제공하고, UIKit에서 제공하는 UIDocument는 디스크 기반의 데이터 구조를 구성할 수 있습니다. Foundation은 문자열, 숫자, 배열 등의 기타 데이터 타입을 제공합니다.
+UIKit는 UIView 클래스를 통해 사용자의 콘텐트를 표현하고, UIApplication 객체를 통해서는 앱의 메인 이벤트 루프와 라이프 사이클을 수행합니다.
 
 ## 지금 읽을 때 참고할 점
 

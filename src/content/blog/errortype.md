@@ -16,12 +16,12 @@ latex   : false
 
 # Error(Type)
 
-- 파일명은 ErrorType.swift로 되어있지만, protocol 은 Error로 되어있다.
+- 파일명은 ErrorType.swift로 되어 있지만, protocol은 Error로 되어 있습니다.
 
 ## Swift <-> NSError
 
-- 당시에는 문서에서 찾지 못했지만, Swift 3부터 `CustomNSError`와 `LocalizedError`라는 공개 프로토콜이 제공된다. 아래 밑줄 프로퍼티는 당시 소스 관찰 기록이며 앱에서 직접 구현할 방법으로 권하지 않는다. `enum SomeError: Error`로 구현한 경우 NSError로 변환시 `Error Domain=__lldb_expr_1.SomeError Code=1 "(null)"`의 형태로 출력된다. 나쁠건 없지만, 그래도 좀 더 읽기 편한게 좋을거 같다.
-- ErrorType.swift의 소스를 보면 아래와 같다.
+- 당시에는 문서에서 찾지 못했지만, Swift 3부터 `CustomNSError`와 `LocalizedError`라는 공개 프로토콜이 제공됩니다. 아래 밑줄 프로퍼티는 당시 소스 관찰 기록이며 앱에서 직접 구현할 방법으로 권하지 않습니다. `enum SomeError: Error`로 구현한 경우 NSError로 변환할 때 `Error Domain=__lldb_expr_1.SomeError Code=1 "(null)"`의 형태로 출력됩니다. 나쁠 건 없지만, 그래도 좀 더 읽기 편한 게 좋을 것 같습니다.
+- ErrorType.swift의 소스를 보면 아래와 같습니다.
 
 ~~~swift
 public protocol Error {
@@ -32,9 +32,9 @@ public protocol Error {
 }
 ~~~
 
-그냥 봐도 바로 이 부분이 NSError의 domain, code, userInfo인것 같다.
+그냥 봐도 바로 이 부분이 NSError의 domain, code, userInfo인 것 같습니다.
 
-1. _domain은 에러 도메인이다. 난 com.facebook.post 같은 형식으로 하긴 하지만 강요하지 않는다. 구현은 아래와 같다.
+1. _domain은 에러 도메인입니다. 저는 com.facebook.post 같은 형식으로 하긴 하지만 강요하지는 않습니다. 구현은 아래와 같습니다.
 ~~~swift
 enum SomeError: Error {
     ...
@@ -44,7 +44,7 @@ enum SomeError: Error {
     ...
 }
 ~~~
-2. _code는 에러 코드이다. 구현은 아래와 같다.
+2. _code는 에러 코드입니다. 구현은 아래와 같습니다.
 ~~~swift
 enum SomeError: Error {
     ...
@@ -59,7 +59,7 @@ enum SomeError: Error {
 }
 ~~~
 
-3. `_userInfo`는 당시 소스에서 `AnyObject?`로 표현되어 있었다. 원문의 `_userDomain`은 오기다. 아래는 당시 시도했던 코드 조각이며, Swift Dictionary와 NSDictionary의 브리징을 구분해야 한다. 공개 `CustomNSError.errorUserInfo`의 타입은 `[String: Any]`다.
+3. `_userInfo`는 당시 소스에서 `AnyObject?`로 표현되어 있었습니다. 원문의 `_userDomain`은 오기입니다. 아래는 당시 시도했던 코드 조각이며, Swift Dictionary와 NSDictionary의 브리징을 구분해야 합니다. 공개 `CustomNSError.errorUserInfo`의 타입은 `[String: Any]`입니다.
 
 ~~~swift
 enum SomeError: Error {
@@ -77,13 +77,13 @@ enum SomeError: Error {
 }
 ~~~
 
-이 부분은 브리징 내부를 살펴본 메모로 남긴다. 실제 앱의 domain, code, userInfo 지정에는 아래 공개 API를 사용한다.
+이 부분은 브리징 내부를 살펴본 메모로 남겨 둡니다. 실제 앱의 domain, code, userInfo 지정에는 아래 공개 API를 사용합니다.
 
-어따 쓸지는 모르겠지만, 필요할 때가 있겠지.
+어디에 쓸지는 모르겠지만, 필요할 때가 있을 것입니다.
 
 ## 공개 API로 작성하는 예
 
-다음은 Swift 3 이후의 `CustomNSError` 예다. Foundation을 import하고 `NSError`로 브리징한 값을 확인한다.
+다음은 Swift 3 이후의 `CustomNSError` 예입니다. Foundation을 import하고 `NSError`로 브리징한 값을 확인합니다.
 
 ```swift
 import Foundation
@@ -103,4 +103,4 @@ assert(error.domain == "com.example.post")
 assert(error.code == 1)
 ```
 
-`LocalizedError`는 설명·실패 이유·복구 제안 등을 제공하는 별도 공개 방법이다. 밑줄 프로퍼티를 오버라이드하지 않아도 된다. [SE-0112: Improved NSError Bridging](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0112-nserror-bridging.md)에 두 프로토콜과 브리징 규칙이 설명되어 있다. 예제는 API 계약을 보여 주며 이 편집 환경에서는 Swift 실행 검증을 하지 않았다.
+`LocalizedError`는 설명·실패 이유·복구 제안 등을 제공하는 별도 공개 방법입니다. 밑줄 프로퍼티를 오버라이드하지 않아도 됩니다. [SE-0112: Improved NSError Bridging](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0112-nserror-bridging.md)에 두 프로토콜과 브리징 규칙이 설명되어 있습니다. 예제는 API 계약을 보여 주며 이 편집 환경에서는 Swift 실행 검증을 하지 않았습니다.

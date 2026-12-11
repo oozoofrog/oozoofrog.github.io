@@ -15,5 +15,5 @@ latex   : false
 
 ## 엔터티 참조 관계에서의 Delete Rules
 ### Deny 
-최소한 하나의 destination 객체가 있을 경우 source 객체도 지우지 않는다.
+최소한 하나의 destination 객체가 있을 경우 source 객체도 지우지 않습니다.
 

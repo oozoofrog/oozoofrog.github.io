@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "lint:comic": "node scripts/lint-comic.mjs",
-    "test:comic-lint": "node --test scripts/lint-comic.test.mjs"
+    "test:comic-lint": "node --test scripts/lint-comic.test.mjs",
+    "lint:voice": "node scripts/lint-voice.mjs",
+    "test:voice-lint": "node --test scripts/lint-voice.test.mjs"
   },
   "repository": {
     "type": "git",

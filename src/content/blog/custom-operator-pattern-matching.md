@@ -5,7 +5,7 @@ categories:
 - swift
 ---
 
-> **2026-10-28 검토:** 2016년 Swift 2 계열 문법의 실험 글입니다. 범위의 끝값 누락과 제네릭 강제 캐스팅을 바로잡았습니다. 아래 옛 문법을 현재 Swift에 그대로 붙여 넣는 예제로 보지는 말아 주세요.
+> **2026-10-28 검토:** 2016년 Swift 2 계열 문법의 실험 글입니다. 범위의 끝값 누락과 제네릭 강제 캐스팅을 바로잡았습니다. 아래 옛 문법을 현재 Swift에 그대로 붙여 넣는 예제로 보지 말아 주십시오.
 
 
 오늘도 뜬금없는 글입니다. 이번에는 custom operator에 특히 switch case문에서 사용하는 custom expression pattern에 대해 써보겠습니다.
@@ -85,14 +85,14 @@ case 0...100:
         return pattern.compare(value)
     }
 
-    // 직접 tuple값으로 (예: (op: <, to: 100)) 패턴을 생성해보려 했으나 실패했습니다. tuple패턴은 switch에도 역시 tuple이 와야하더군요. swift3에서 튜플 타입에 변화가 생기면 사용가능할까 하여 놔뒀습니다.
+    // 직접 tuple값으로 (예: (op: <, to: 100)) 패턴을 생성해보려 했으나 실패했습니다. tuple패턴은 switch에도 역시 tuple이 와야 했습니다. swift3에서 튜플 타입에 변화가 생기면 사용가능할까 하여 놔뒀습니다.
     func ~=<C: Comparable>(pattern: (op:(lhs: C, rhs: C)->Bool, to:C), value: C) -> Bool {
         return pattern.0(lhs:value, rhs: pattern.1)
     }
 
-    // Comparable에서 직접 Pattern struct를 생성하도록 만든 프로토콜입니다. 다만 문법상으로 순서가 애매합니다. 비교연산자의 우측에 가야할 값을 좌측으로 보내야해서 좀 헷갈린다고나 할까요. 그냥 이런것도 가능하구나 하고 생각해주시면 될 거 같습니다. 더 좋은 방식이 있다면 함께 의논해보면 좋겠습니다.
+    // Comparable에서 직접 Pattern struct를 생성하도록 만든 프로토콜입니다. 다만 문법상으로 순서가 애매합니다. 비교연산자의 우측에 가야할 값을 좌측으로 보내야해서 좀 헷갈린다고 할 수 있습니다. 그냥 이런것도 가능하구나 하고 생각해주시면 될 거 같습니다. 더 좋은 방식이 있다면 함께 의논해보면 좋겠습니다.
     // 예) 100보다 큰 숫자를 체크할 경우
-    // case 100.patterned(>) - 이상하죠?
+    // case 100.patterned(>) - 이상합니다.
     protocol Patternable {}
     extension Int: Patternable {}
     extension Int8: Patternable {}
@@ -159,14 +159,14 @@ case 0...100:
 
 >smaller than test1 bigger than 100.0
 
-#### Comparable을 제너릭의 상속값으로 사용했기 때문에, 문자열같이 Comparable을 extension으로 가지는 모든 타입에서 사용이 가능하다는 장점이 있습니다. 그래도 if 문보다 손이 많이 가는건 어쩔 수가 없네요. 더 좋은 방법을 함께 토론할 수 있다면 좋겠습니다.
+#### Comparable을 제너릭의 상속값으로 사용했기 때문에, 문자열같이 Comparable을 extension으로 가지는 모든 타입에서 사용이 가능하다는 장점이 있습니다. 그래도 if 문보다 손이 많이 가는건 어쩔 수가 없습니다. 더 좋은 방법을 함께 토론할 수 있다면 좋겠습니다.
 
 
 
-좋은 하루 되세요.
+좋은 하루 되시기 바랍니다.
 
 ## 정정한 부분
 
-`patterned`의 비교 타입을 `Self`와 묶었다. 원래의 별도 타입 `E`와 `self as! E`는 호출자가 서로 다른 타입을 선택할 여지를 만들고 런타임 강제 캐스팅 실패를 일으킨다. 비교 대상과 연산자는 같은 타입이어야 한다.
+`patterned`의 비교 타입을 `Self`와 묶었습니다. 원래의 별도 타입 `E`와 `self as! E`는 호출자가 서로 다른 타입을 선택할 여지를 만들고 런타임 강제 캐스팅 실패를 일으킵니다. 비교 대상과 연산자는 같은 타입이어야 합니다.
 
-실무에서 단순 조건 하나를 옮기는 일이라면 `case let n where n >= 100:`도 가능하다. 커스텀 연산자는 여러 곳에서 같은 패턴을 재사용할 때 선택하면 된다. 경계값은 99, 100, `Int.max`로 확인해야 한다. [Swift의 expression pattern과 `~=` 설명](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/patterns/#Expression-Pattern)을 참고한다.
+실무에서 단순 조건 하나를 옮기는 일이라면 `case let n where n >= 100:`도 가능합니다. 커스텀 연산자는 여러 곳에서 같은 패턴을 재사용할 때 선택하면 됩니다. 경계값은 99, 100, `Int.max`로 확인해야 합니다. [Swift의 expression pattern과 `~=` 설명](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/patterns/#Expression-Pattern)을 참고하면 됩니다.
