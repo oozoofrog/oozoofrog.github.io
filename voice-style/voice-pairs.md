@@ -53,6 +53,7 @@ Not affected: 사다 "buy" (`3,000만 원에 산다`), people living somewhere (
 - Do not use these stock phrases: `함께 살펴보겠습니다`, `우연이 아닙니다`, `토대를 닦다`, `질문을 던졌다`, `본래 뜻을 되찾다`, `답글이 쏟아졌다`, `가장 먼저 내려놓은 건`.
 - Do not stack approximations: `약 30여 개`, `30여 개 남짓`. Use one: `약 30개` or `30여 개`.
 - Do not use calques such as `심리스` or `확장 메모리 상한`. Use plain Korean (`끊김 없이`, the actual limit name).
+- Do not write `코드 조각` / `코드조각` ("code snippet" calque). Name what the code is: `예제 코드`, `아래 코드`/`이 코드`, `발췌 코드`, `코드 블록`, or just `코드`. Use `코드 스니펫` only for IDE template features.
 - Do not put a comma after a topic particle (`저는, …`).
 
 ## Rule 4: no habitual figurative or emotional phrasing
@@ -103,7 +104,7 @@ Linter result: Before → `VOICE-ESSAY-TIME`, `VOICE-PARALLEL-ANTITHESIS`, `VOIC
 | `VOICE-LIVES-IN` | error | code/data subject or location + `에 산다/살고/살아/사는` |
 | `VOICE-CLICHE` | error | the stock phrases in Rule 3 |
 | `VOICE-REDUNDANT-APPROX` | error | `약 N여 개`, `N여 개 남짓` |
-| `VOICE-CALQUE` | error | `심리스`, `확장 메모리 상한` |
+| `VOICE-CALQUE` | error | `심리스`, `확장 메모리 상한`, `코드 조각` |
 | `VOICE-METAPHOR` | error (ja: off) | technical subject + `에 기댄/기대어/기대는/기대고/기댔` (physical posture and `기대하다` exempt) |
 | `VOICE-FIGURATIVE` | warning (sns, shorts, ja: off; frontmatter title always exempt) | `함정` (`의 함정`, `함정이/은/을…`, `함정 N`), `녹여내/녹아들`, `발목을 잡`, `어깨를 나란히`, `숨결`, `민낯`, `(구조/코드/설계…) … 품고 있` |
 | `VOICE-ALONG-WITH` | warning | `(와/과) 함께 (남깁니다/기록합니다/정리합니다/공유합니다/살펴봅니다/제공합니다)` |

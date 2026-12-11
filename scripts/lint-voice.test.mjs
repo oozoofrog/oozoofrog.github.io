@@ -231,6 +231,13 @@ test('VOICE-CALQUE catches 심리스 and 확장 메모리 상한', () => {
   assert.ok(!has('끊김 없이 전환됩니다.', 'VOICE-CALQUE'));
 });
 
+test('VOICE-CALQUE catches 코드 조각 but not 예제 코드 or 코드 스니펫', () => {
+  assert.ok(errors('아래 Swift 코드 조각은 확인했습니다.').includes('VOICE-CALQUE'));
+  assert.ok(errors('코드조각을 붙입니다.').includes('VOICE-CALQUE'));
+  assert.ok(!has('아래 Swift 예제 코드는 확인했습니다.', 'VOICE-CALQUE'));
+  assert.ok(!has('코드 스니펫', 'VOICE-CALQUE'));
+});
+
 // ---------- profiles ----------
 test('profile blog and book enforce VOICE-REGISTER as error', () => {
   for (const profile of ['blog', 'book']) assert.ok(errors('기록을 남긴다.', { profile }).includes('VOICE-REGISTER'), profile);

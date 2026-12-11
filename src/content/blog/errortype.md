@@ -59,7 +59,7 @@ enum SomeError: Error {
 }
 ~~~
 
-3. `_userInfo`는 당시 소스에서 `AnyObject?`로 표현되어 있었습니다. 원문의 `_userDomain`은 오기입니다. 아래는 당시 시도했던 코드 조각이며, Swift Dictionary와 NSDictionary의 브리징을 구분해야 합니다. 공개 `CustomNSError.errorUserInfo`의 타입은 `[String: Any]`입니다.
+3. `_userInfo`는 당시 소스에서 `AnyObject?`로 표현되어 있었습니다. 원문의 `_userDomain`은 오기입니다. 아래는 당시 시도했던 코드이며, Swift Dictionary와 NSDictionary의 브리징을 구분해야 합니다. 공개 `CustomNSError.errorUserInfo`의 타입은 `[String: Any]`입니다.
 
 ~~~swift
 enum SomeError: Error {
