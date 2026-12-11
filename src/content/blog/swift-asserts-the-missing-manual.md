@@ -50,7 +50,7 @@ func transformString(string: String?) -> String {
 }
 ```
 
-Assertion방식의 종료는 내 코드가 버그나 생각하지 못한 결과를 마주쳤음을 알려줄 것이고, 저는 왜 이런일이 발생했는지에 대해 고민할 필요가 생겼습니다.
+Assertion방식의 종료는 제 코드가 버그나 생각하지 못한 결과를 마주쳤음을 알려줄 것이고, 저는 왜 이런일이 발생했는지에 대해 고민할 필요가 생겼습니다.
 
 이런 형태의 체크 방식은 "programmer errors"라고 지칭하며, 디버그 모드의 빌드에서만 이용됩니다. 배포용도로 빌드를 실행할 경우 assert()함수 구문은 빌드과정에서 생략되며, 그 결과로 transformString()의 안전성은 모호해집니다. (어찌됐건 크래쉬는 발생하겠지만, 그 이유는 미궁에 빠집니다.)
 
@@ -66,7 +66,7 @@ SWIFT_OPTIMIZATION_LEVEL
 >SWIFT_OPTIMIZATION_LEVEL = -O          // release<br/>
 >SWIFT_OPTIMIZATION_LEVEL = -Ounchecked // unchecked release
 
-메모(Note를 메모로 번역하다니 좀 부끄럽네요.. 좋은 대안을 알려주세요): DEBUG flags 설정에  `GCC_PREPROCESSOR_DEFINITIONS`건 `ENABLE_NS_ASSERTIONS`이 내용과는 관계가 없습니다.
+메모(Note를 메모로 번역하다니 좀 부끄럽습니다. 좋은 대안을 알려 주십시오): DEBUG flags 설정에  `GCC_PREPROCESSOR_DEFINITIONS`건 `ENABLE_NS_ASSERTIONS`이 내용과는 관계가 없습니다.
 
 ## assertionFailure()
 
@@ -98,7 +98,7 @@ func tprecodition() {
 
 ## preconditionFailure()
 
-**preconditionFailure()** 는 치명적인 에러를 의미합니다. 이 함수는 **assertionFailure()** 와 비슷하며, Swift 2.2에서는 `@noreturn`으로 선언되어, 반환할 수 있는 `assertionFailure()`와 구별됩니다. 조건에 따라 정상 진행하는 `precondition()` 자체가 `@noreturn`인 것은 아닙니다. release unchecked옵션(아래의 주의사항을 봐주세요)을 제외하고 debug, release모두 앱을 강제로 종료시킵니다.:
+**preconditionFailure()** 는 치명적인 에러를 의미합니다. 이 함수는 **assertionFailure()** 와 비슷하며, Swift 2.2에서는 `@noreturn`으로 선언되어, 반환할 수 있는 `assertionFailure()`와 구별됩니다. 조건에 따라 정상 진행하는 `precondition()` 자체가 `@noreturn`인 것은 아닙니다. release unchecked옵션(아래의 주의사항을 봐 주십시오)을 제외하고 debug, release모두 앱을 강제로 종료시킵니다.:
 
 ```
 func tpreconditionFailure() {
@@ -111,7 +111,7 @@ func tpreconditionFailure() {
 
 ##### 함정은 어디?
 
-저는 preconditionFailure()함수의 결과로 SIGTRAP 시그널을 핸들링 할 수 없었습니다. 원래 발생했어야하지만, 발견할 수 없었죠. 저는 preconditionFailure() 함수와 assertionFailure()함수를 역어셈블링 했고, 둘다 비슷해보입니다. (Hopper 어플리케이션으로부터 얻어난 pseudo code입니다.)
+저는 preconditionFailure()함수의 결과로 SIGTRAP 시그널을 핸들링 할 수 없었습니다. 원래 발생했어야하지만, 발견할 수 없었습니다. 저는 preconditionFailure() 함수와 assertionFailure()함수를 역어셈블링 했고, 둘다 비슷해보입니다. (Hopper 어플리케이션으로부터 얻어난 pseudo code입니다.)
 
 `func tpreconditionFailure()`
 
@@ -149,7 +149,7 @@ int __TF6result17tassertionFailureFT_T_() {
 
 `_TTSf4s_s_s_s___TFSs16_assertionFailedFTVSs12StaticStringSSS_Su_T_`.
 
-실질적으로 내가 맞는지, 뭔가 큰 실수를 했는지 알 수가 없습니다. 말할 수 있는건 Xcode 6.3 (6D532l)버전에서 저는 시그널 핸들링을 받을 수 없었습니다.  **당시 역자 메모:** Xcode 7.3에서는 처리 가능하게 관찰되어 버전 문제를 의심했습니다. 다만 원인을 확인한 결과는 아닙니다.
+실질적으로 제가 맞는지, 뭔가 큰 실수를 했는지 알 수가 없습니다. 말할 수 있는건 Xcode 6.3 (6D532l)버전에서 저는 시그널 핸들링을 받을 수 없었습니다.  **당시 역자 메모:** Xcode 7.3에서는 처리 가능하게 관찰되어 버전 문제를 의심했습니다. 다만 원인을 확인한 결과는 아닙니다.
 
 ## CheatSheet
 
@@ -169,7 +169,7 @@ int __TF6result17tassertionFailureFT_T_() {
 
 ## 결론
 
-당신의 코드에 Assert를 사용하는건 좋은 습관입니다. 언제나 말이죠. 스위프트에서 자신에게 큰 피해를 주지 않으려면 현명하게 assertion의 방식을 선택해야합니다. debug, release를 위한 모든 assertion처리의 결과를 항상 명심해야 합니다. **항상 앱스토어 배포전에 품질관리를 하셔야합니다.**
+당신의 코드에 Assert를 사용하는건 좋은 습관입니다. 언제나 그렇습니다. 스위프트에서 자신에게 큰 피해를 주지 않으려면 현명하게 assertion의 방식을 선택해야합니다. debug, release를 위한 모든 assertion처리의 결과를 항상 명심해야 합니다. **항상 앱스토어 배포전에 품질관리를 하셔야합니다.**
 
 저자 트위터: [@krzyzanowskim](http://twitter.com/krzyzanowskim)
 

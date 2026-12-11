@@ -41,7 +41,7 @@ public: true
 - **역할**
     - **AVCodecContext** 내부 버퍼의 packet을 decode해서 **AVFrame**에 넘깁니다.
     - AVERROR(EAGAIN)이 반환될 때까지 함수를 반복해서 호출해야 합니다.
-    - decoding이 끝나 컨텍스트가 drain mode에 들어가면 AVERROR_EOF가 반환될 때까지 이 함수를 호출해 주세요.
+    - decoding이 끝나 컨텍스트가 drain mode에 들어가면 AVERROR_EOF가 반환될 때까지 이 함수를 호출해야 합니다.
 - **흐름**
     1. **frame이 가진 데이터를 클리어합니다. frame 포인터에 av_frame_unref를 호출합니다.** ***주의할 부분입니다.***
     2. 코덱 컨텍스트가 열려 있는지, 디코더용 컨텍스트인지 검사합니다. 조건에 맞지 않으면 이 단계에서 AVERROR(EINVAL)을 반환합니다.

@@ -9,3 +9,7 @@ Keep the author introduction on the About page. Use the home page and the archiv
 # Comic illustrations
 
 Draw comic panels in the locked `ligne-claire-calm-v1` style. Follow `comic-style/ligne-claire-calm/GUIDE.md`, and run `npm run lint:comic` on the manifest before generating and on each image after.
+
+# Korean voice
+
+Write Korean prose in the owner's 합니다체 voice. Follow `voice-style/voice-pairs.md`, and run `npm run lint:voice` (0 errors) on each post you write or edit.

@@ -15,7 +15,7 @@ https://gist.github.com/singcodes/15614c428b83d8eb47dd42f3de1bf4cd
 - mutable 함수를 없애고 모든 기능을 cast 함수에 넣었습니다.
 - pointee를 짧게 쓰는 o 변수를 추가했습니다.
     - mutable pointer에서는 set이 되고, 일반 pointer에서는 에러 없이 무시됩니다.
-    - 다만 조용히 무시하는 방식은 swift답지 않아서 어떻게 고칠지 고민하고 있습니다. 가능하면 protocol의 extension 안에서 해결하고 싶습니다. 좋은 생각이 있으면 꼭 알려 주세요.
+    - 다만 조용히 무시하는 방식은 swift답지 않아서 어떻게 고칠지 고민하고 있습니다. 가능하면 protocol의 extension 안에서 해결하고 싶습니다. 좋은 생각이 있으면 꼭 알려 주십시오.
 - raw pointer로도 바꿀 수 있도록 castRaw 함수를 추가했습니다.
 
 ```swift

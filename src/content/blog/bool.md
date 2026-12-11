@@ -6,7 +6,7 @@ categories : swift
 ---
 
 # Bool은?
-- 놀랍게도 구조체다.
+- 놀랍게도 구조체입니다.
 
 ~~~swift
 

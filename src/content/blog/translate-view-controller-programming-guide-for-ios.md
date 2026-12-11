@@ -44,7 +44,7 @@ latex   : false
 
 콘텐츠 뷰 컨트롤러는 모든 뷰를 직접 관리합니다. 컨테이너 뷰 컨트롤러는 자신의 뷰에다 하위 뷰 컨트롤러들의 루트 뷰들을 관리합니다. 컨테이너는 하위 뷰 컨트롤러들의 콘텐츠에는 관여하지 않습니다. 오직 컨테이너의 설계에 따라 루트 뷰, 사이즈 계산과 위치 지정을 관리합니다. 그림 1-2는 스플릿(split) 뷰 컨트롤러와 하위 뷰 컨트롤러들간의 관계도를 나타냅니다. 스플릿 뷰 컨트롤러는 하위 뷰 컨트롤러가 뷰의 실제적인 내용을 관리하는 것을 제외하고, 하위 뷰의 전반적인 사이즈와 위치를 관리합니다.
 
-*그림 1-2 뷰 컨트롤러는 다른 뷰 컨트롤러의 콘텐츠를 관리할 수 있다.*
+*그림 1-2 뷰 컨트롤러는 다른 뷰 컨트롤러의 콘텐츠를 관리할 수 있습니다.*
 
 이 글에는 그림 1-2 이미지가 첨부되어 있지 않습니다. [원문의 View Management 절](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/)에서 확인할 수 있습니다.
 
@@ -65,5 +65,5 @@ latex   : false
 ### 사용자와의 상호작용
 뷰 컨트롤러는 responder 객체이며(UIResponder를 상속) responder 체인으로 내려온 이벤트들을 처리할 수 있습니다. 그리고 가능은 하지만, 터치 이벤트를 직접 처리하지는 않습니다. 대신, 대개의 상황에서 뷰들이 자신의 터치 이벤트를 처리하고 그 결과를 delegate나 target 객체에 보고 합니다. 따라서, 뷰 컨트롤러 내의 대부분의 이벤트들은 delegate 메소드나 action 메소드를 이용하여 처리합니다.
 
-뷰 컨트롤러 내에서의 action 메소드의 구현에 대해서 더 알고 싶다면, [Handling User Interaction](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW11 )를 살펴보세요. 다른 타입의 이벤트에 대해서 알고 싶다면, [Cocoa Event Handling Guide](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/Introduction/Introduction.html#//apple_ref/doc/uid/10000060i )를 살펴보세요.
+뷰 컨트롤러 내에서의 action 메소드의 구현에 대해서 더 알고 싶다면, [Handling User Interaction](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW11 )를 살펴보시기 바랍니다. 다른 타입의 이벤트에 대해서 알고 싶다면, [Cocoa Event Handling Guide](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/Introduction/Introduction.html#//apple_ref/doc/uid/10000060i )를 살펴보시기 바랍니다.
 

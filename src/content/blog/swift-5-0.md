@@ -21,20 +21,20 @@ latex   : false
 
 ### 새로운 피처
 
-- Swift 라이브러리가 앞으로, macOS, iOS, tvOS, watchOS에 포함. 기존에는 앱에 포함되어 앱의 크기를 키웠음.
+- Swift 라이브러리가 앞으로, macOS, iOS, tvOS, watchOS에 포함됩니다. 기존에는 앱에 포함되어 앱의 크기를 키웠습니다.
     - [ABI 안정화 그리고 그 이상](/blog/abi_stability_and_more/)
     - [Evolving Swift On Apple Platforms After ABI Stability](https://swift.org/blog/abi-stability-and-apple/)
 
 <br/>
 ## Standard Library Updates
 
-- String의 주된 내부 인코딩을 UTF-8로 바꾸어 많은 작업의 성능을 개선함(모든 작업이 빨라진다는 뜻은 아님)
+- String의 주된 내부 인코딩을 UTF-8로 바꾸어 많은 작업의 성능을 개선했습니다(모든 작업이 빨라진다는 뜻은 아닙니다).
     - [UTF-8 String](https://swift.org/blog/utf8-string/)
-- raw text를 지원하는 string literal 추가
+- raw text를 지원하는 string literal이 추가되었습니다.
     - [String Literals](https://swift.org/blog/behind-se-0200/)
-- Result 와 SIMD 벡터 타입 추가
-- String interpolation 확장
-- Dictionary 와 Set의 퍼포먼스 향상
+- Result 와 SIMD 벡터 타입이 추가되었습니다.
+- String interpolation이 확장되었습니다.
+- Dictionary 와 Set의 퍼포먼스가 향상되었습니다.
 
 ### Swift Evolution
 
@@ -72,9 +72,9 @@ latex   : false
 <br/>
 ## Package Manager
 
-- Swift 5의 몇 가지 새로운 기능을 포함
+- Swift 5의 몇 가지 새로운 기능이 포함되었습니다.
     - 의존성 미러링
-    - target 별 빌드 설정(좋다.)
+    - target 별 빌드 설정(좋습니다.)
     - 배포 target 사용자화
     - 코드 커버리지 데이터 생성
     - swift run 명령어를 통해 실행파일 빌드 없이 라이브러리를 REPL로 import할 수 있는 기능

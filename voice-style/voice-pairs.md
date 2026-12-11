@@ -1,0 +1,86 @@
+# Voice pairs: the owner's Korean blog voice
+
+This file is the voice standard for Korean prose in `src/content/blog/`. It records the rules and the Before/After correction pairs that the owner wrote. `scripts/lint-voice.mjs` enforces the mechanical part (Layer 1). The pairs show the part that a linter cannot judge: rhythm, intent, and plain wording.
+
+Run the linter on a post, a folder, or the whole blog:
+
+```sh
+npm run lint:voice                                  # src/content/blog, profile blog
+node scripts/lint-voice.mjs src/content/blog/x.md   # one file
+node scripts/lint-voice.mjs --strict x.md           # fail on warnings too
+node scripts/lint-voice.mjs --profile sns x.md      # blog | book | sns | ja
+npm run test:voice-lint                             # unit tests
+```
+
+Exit code: `0` when there are no errors (with `--strict`: no errors and no warnings), `1` otherwise, `2` for a usage error.
+
+## Rule 1: one register, 합니다체
+
+Write every Korean prose sentence in 합니다체: `~합니다.`, `~습니다.`, `~입니다.`, and every other `~ㅂ니다.` ending (`됩니다`, `봅니다`, `갑니다`, `줍니다`, `냅니다`, `옵니다`, `아닙니다`, `하겠습니다`).
+
+- Do not write 한다체 (`~한다.`, `~했다.`, `~이다.`, `~있다.`, `~없다.`, `~아니다.`).
+- Do not write 해요체 (`~해요.`, `~세요.`, `~네요.`, `~군요.`, `~죠.`, `~까요.`). For an instruction, write `~하십시오.` or restate it as `~하면 됩니다.` / `~해야 합니다.`.
+
+| Before | After |
+| --- | --- |
+| 테스트가 모두 통과했다. | 테스트가 모두 통과했습니다. |
+| 원문을 참고하세요. | 원문을 참고하십시오. / 자세한 내용은 원문에 있습니다. |
+| 그런데 뷰가 10개라면 어떨까요. | 그런데 뷰가 10개라면 어떻게 될까요? → 뷰가 10개라면 코드가 이렇게 늘어납니다. |
+
+Exempt from this rule: quotations (`"..."`, `“...”`, `「...」`), Markdown blockquotes (`> ...`), table cells, noun-fragment bullets with no final period, code, frontmatter, HTML/SVG and comic panels (`<figure class="comic-panel">`). For an intentional example sentence in another register, wrap it in `<!-- voice-ignore-start -->` / `<!-- voice-ignore-end -->`, or end its line with `<!-- voice-ignore -->`.
+
+## Rule 2: code does not "live" anywhere
+
+Do not write `어디에 산다 / 살고 있다 / 살아 있다` for code, files, buffers, memory, data, modules, types, variables, objects, settings, state, logic, functions, classes, packages, or processes. It is a calque of English "lives in". Use a neutral verb: `놓입니다`, `들어 있습니다`, `저장됩니다`, `위치합니다`, `있습니다`.
+
+| Before | After |
+| --- | --- |
+| 이 버퍼는 힙에 삽니다. | 이 버퍼는 힙에 놓입니다. |
+| 설정 값은 메모리에 살고 있습니다. | 설정 값은 메모리에 들어 있습니다. |
+| 이 함수는 `Foo.swift`에 삽니다. | 이 함수는 `Foo.swift`에 있습니다. |
+
+Not affected: 사다 "buy" (`3,000만 원에 산다`), people living somewhere (`서울에 살고 있습니다`), `복사는` "copying", and object lifetime (`계속 살아있는 오브젝트`).
+
+## Rule 3: no translated or press-release phrasing
+
+- Do not write `~와/과 함께 남깁니다 / 기록합니다 / 정리합니다 / 공유합니다 / 살펴봅니다 / 제공합니다` ("along with" calque). Join the actions in order: `수정해서 기록하겠습니다`.
+- Do not build a sentence as a mechanical pair: `X에는 A하고, Y는 B합니다`. Write one plain sequence.
+- Do not open with an essay or press-release time phrase: `N년 가까이 지난 지금`. Say it plainly: `N년이 지났지만`.
+- When the post states what it will do, write the owner's own intent in the first person: `~하겠습니다`.
+- Do not use these stock phrases: `함께 살펴보겠습니다`, `우연이 아닙니다`, `토대를 닦다`, `질문을 던졌다`, `본래 뜻을 되찾다`, `답글이 쏟아졌다`, `가장 먼저 내려놓은 건`.
+- Do not stack approximations: `약 30여 개`, `30여 개 남짓`. Use one: `약 30개` or `30여 개`.
+- Do not use calques such as `심리스` or `확장 메모리 상한`. Use plain Korean (`끊김 없이`, the actual limit name).
+- Do not put a comma after a topic particle (`저는, …`).
+
+## Pairs from the owner
+
+### Pair 1
+
+- Before (AI): `10년 가까이 지난 지금 질문에는 답을 달고, 버그는 고친 코드와 함께 남깁니다.`
+- After (Owner): `10년이 지났지만 그래도 질문에 답을 찾고, 버그를 수정해서 기록하겠습니다.`
+
+What changed:
+
+1. `10년 가까이 지난 지금` → `10년이 지났지만 그래도`: the essay opening becomes a plain fact, and `그래도` carries the owner's attitude.
+2. `질문에는 …고, 버그는 …` → `질문에 …고, 버그를 …`: the symmetric 에는/는 pair becomes an ordinary sequence of objects.
+3. `고친 코드와 함께 남깁니다` → `수정해서 기록하겠습니다`: the "along with" calque becomes two verbs in order, and `~하겠습니다` states the owner's intent.
+
+Linter result: Before → `VOICE-ESSAY-TIME`, `VOICE-PARALLEL-ANTITHESIS`, `VOICE-ALONG-WITH` (warnings). After → 0 errors, 0 warnings.
+
+## Rule table (Layer 1)
+
+| Rule | Level (blog/book) | What it catches |
+| --- | --- | --- |
+| `VOICE-REGISTER` | error (sns: warning, ja: off) | 한다체 `~다.` or 해요체 `~요.`/`~죠.` sentence ending |
+| `VOICE-LIVES-IN` | error | code/data subject or location + `에 산다/살고/살아/사는` |
+| `VOICE-CLICHE` | error | the stock phrases in Rule 3 |
+| `VOICE-REDUNDANT-APPROX` | error | `약 N여 개`, `N여 개 남짓` |
+| `VOICE-CALQUE` | error | `심리스`, `확장 메모리 상한` |
+| `VOICE-ALONG-WITH` | warning | `(와/과) 함께 (남깁니다/기록합니다/정리합니다/공유합니다/살펴봅니다/제공합니다)` |
+| `VOICE-PARALLEL-ANTITHESIS` | warning | `~에는 …고, ~는 …` in one sentence |
+| `VOICE-ESSAY-TIME` | warning | `(년/개월/달/주) 가까이 지난 지금` |
+| `VOICE-TOPIC-COMMA` | warning | `저는, `, `핵심은, ` and similar topic-particle commas |
+
+Profile `ja` turns off every Korean-only rule (all rules above).
+
+Add new pairs below Pair 1 with the owner's exact wording. When a pair shows a new mechanical pattern, add a rule and a test to `scripts/lint-voice.mjs` and `scripts/lint-voice.test.mjs`.

@@ -24,4 +24,4 @@ latex   : false
 
 ## 지금 시작한다면
 
-옛 스냅샷을 설치하기보다 [Swift 공식 VS Code 설정 안내](https://www.swift.org/documentation/articles/getting-started-with-vscode-swift.html)를 따라 Swift 툴체인과 Swift 확장을 설치한다. 먼저 `swift --version`으로 선택된 툴체인을 확인하고, `Package.swift`가 있는 프로젝트를 열어 빌드와 코드 탐색을 확인하자. Xcode 프로젝트 지원과 Swift 패키지 지원을 같은 것으로 가정하지 않도록 확장의 지원 프로젝트 범위도 확인한다.
+옛 스냅샷을 설치하기보다 [Swift 공식 VS Code 설정 안내](https://www.swift.org/documentation/articles/getting-started-with-vscode-swift.html)를 따라 Swift 툴체인과 Swift 확장을 설치합니다. 먼저 `swift --version`으로 선택된 툴체인을 확인하고, `Package.swift`가 있는 프로젝트를 열어 빌드와 코드 탐색을 확인해 봅시다. Xcode 프로젝트 지원과 Swift 패키지 지원을 같은 것으로 가정하지 않도록 확장의 지원 프로젝트 범위도 확인합니다.
