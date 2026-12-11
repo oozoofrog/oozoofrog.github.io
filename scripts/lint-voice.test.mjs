@@ -334,3 +334,30 @@ test('voice-ignore and profile ja switch metaphor rules off', () => {
   assert.deepEqual(lint('<!-- voice-ignore-start -->\n철학을 녹여낸 구조입니다.\n<!-- voice-ignore-end -->'), []);
   assert.deepEqual(lint('비공개 이름에 기댄 코드였습니다.', { profile: 'ja' }), []);
 });
+
+test('VOICE-FIGURATIVE flags "함정" in body prose under blog and book', () => {
+  for (const profile of ['blog', 'book']) {
+    assert.ok(warnings('디코딩 코드에는 함정이 4개 있습니다.', { profile }).includes('VOICE-FIGURATIVE'), profile);
+    assert.ok(warnings('이 함수의 함정을 정리합니다.', { profile }).includes('VOICE-FIGURATIVE'), profile);
+  }
+  assert.deepEqual(lint('디코딩 코드에는 잘못된 부분이 4곳 있습니다.'), []);
+});
+
+test('frontmatter title with "함정" is exempt under blog', () => {
+  const doc = '---\ntitle: "FFmpeg 디코딩의 함정 4가지"\n---\n\n디코딩 코드에는 잘못된 부분이 4곳 있습니다.\n';
+  assert.deepEqual(lint(doc, { profile: 'blog' }), []);
+});
+
+test('"함정" passes under shorts and sns profiles', () => {
+  for (const profile of ['shorts', 'sns'])
+    assert.deepEqual(lint('디코딩 코드에는 함정이 4개 있습니다.', { profile }), [], profile);
+});
+
+test('shorts keeps LIVES-IN/CLICHE rules but drops REGISTER', () => {
+  assert.deepEqual(lint('이거 진짜 중요해요.', { profile: 'shorts' }), []);
+  assert.ok(errors('이 버퍼는 힙에 삽니다.', { profile: 'shorts' }).includes('VOICE-LIVES-IN'));
+});
+
+test('"함정" with voice-ignore passes under blog', () => {
+  assert.deepEqual(lint('디코딩 코드에는 함정이 4개 있습니다. <!-- voice-ignore -->'), []);
+});

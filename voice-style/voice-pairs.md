@@ -8,7 +8,7 @@ Run the linter on a post, a folder, or the whole blog:
 npm run lint:voice                                  # src/content/blog, profile blog
 node scripts/lint-voice.mjs src/content/blog/x.md   # one file
 node scripts/lint-voice.mjs --strict x.md           # fail on warnings too
-node scripts/lint-voice.mjs --profile sns x.md      # blog | book | sns | ja
+node scripts/lint-voice.mjs --profile sns x.md      # blog | book | sns | shorts | ja
 npm run test:voice-lint                             # unit tests
 ```
 
@@ -59,8 +59,21 @@ Not affected: 사다 "buy" (`3,000만 원에 산다`), people living somewhere (
 
 Technical prose uses plain, exact engineering verbs by default: `의존하다`, `전제하다`, `포함하다`, `반영하다`, `제약이 되다`. Do not personalize code, APIs, layouts, buffers or systems with verbs such as `기대다`, `녹여내다`, `품고 있다`, `발목을 잡다`, `어깨를 나란히 하다`, `숨결`, `민낯`. Use a metaphor only in a rare place where it clarifies something plain words cannot, and mark that line with `<!-- voice-ignore -->`.
 
+**Scope exception.** High-context and figurative expressions, including metaphors such as `함정`, are useful in article titles (`frontmatter.title`), YouTube/Shorts scripts (`--profile shorts`) and SNS hooks (`--profile sns`), and are exempt there. The plain-verb restriction applies to technical body prose (`blog` and `book` profiles), including body `##`/`###` headings.
+
+Honest replacements for `함정` in body prose:
+
+| Meaning | Use |
+| --- | --- |
+| Code bug or mistake | `버그`, `오류`, `결함`, `실수`, `잘못 구현한 부분` |
+| API or spec quirk | `제약`, `주의할 점`, `놓치기 쉬운 조건`, `예상과 다른 동작` |
+| Edge case | `경계 조건 오류`, `예외 상황`, `숨은 결함` |
+| Silent misbehavior | `미정의 동작(UB)`, `겉으로 드러나지 않는 오류` |
+| Several issues together | `문제`, `문제점`, `잘못된 부분`, `고쳐야 할 점` |
+
 | Before | After |
 | --- | --- |
+| 디코딩 코드에는 함정이 4개 있습니다. | 디코딩 코드에는 잘못된 부분이 4곳 있습니다. |
 | 비공개 이름에 기댄 코드였습니다. | 비공개 이름에 의존한 코드였습니다. |
 | 철학을 녹여낸 구조입니다. | 철학을 반영한 구조입니다. |
 | 이 설계가 확장의 발목을 잡습니다. | 이 설계가 확장을 제약합니다. |
@@ -86,19 +99,19 @@ Linter result: Before → `VOICE-ESSAY-TIME`, `VOICE-PARALLEL-ANTITHESIS`, `VOIC
 
 | Rule | Level (blog/book) | What it catches |
 | --- | --- | --- |
-| `VOICE-REGISTER` | error (sns: warning, ja: off) | 한다체 `~다.`/`~다!`/`~까?`/`~는가?`/`~하나?` or 해요체 `~요.`/`~요?`/`~죠?`/`~요!` sentence ending (`.` `?` `!`) |
+| `VOICE-REGISTER` | error (sns: warning, shorts: off because Shorts use spoken register, ja: off) | 한다체 `~다.`/`~다!`/`~까?`/`~는가?`/`~하나?` or 해요체 `~요.`/`~요?`/`~죠?`/`~요!` sentence ending (`.` `?` `!`) |
 | `VOICE-LIVES-IN` | error | code/data subject or location + `에 산다/살고/살아/사는` |
 | `VOICE-CLICHE` | error | the stock phrases in Rule 3 |
 | `VOICE-REDUNDANT-APPROX` | error | `약 N여 개`, `N여 개 남짓` |
 | `VOICE-CALQUE` | error | `심리스`, `확장 메모리 상한` |
 | `VOICE-METAPHOR` | error (ja: off) | technical subject + `에 기댄/기대어/기대는/기대고/기댔` (physical posture and `기대하다` exempt) |
-| `VOICE-FIGURATIVE` | warning (ja: off) | `녹여내/녹아들`, `발목을 잡`, `어깨를 나란히`, `숨결`, `민낯`, `(구조/코드/설계…) … 품고 있` |
+| `VOICE-FIGURATIVE` | warning (sns, shorts, ja: off; frontmatter title always exempt) | `함정` (`의 함정`, `함정이/은/을…`, `함정 N`), `녹여내/녹아들`, `발목을 잡`, `어깨를 나란히`, `숨결`, `민낯`, `(구조/코드/설계…) … 품고 있` |
 | `VOICE-ALONG-WITH` | warning | `(와/과) 함께 (남깁니다/기록합니다/정리합니다/공유합니다/살펴봅니다/제공합니다)` |
 | `VOICE-PARALLEL-ANTITHESIS` | warning | `~에는 …고, ~는 …` in one sentence |
 | `VOICE-ESSAY-TIME` | warning | `(년/개월/달/주) 가까이 지난 지금` |
 | `VOICE-TOPIC-COMMA` | warning | `저는, `, `핵심은, ` and similar topic-particle commas |
 
-Profile `ja` turns off every Korean-only rule (all rules above).
+Profile `shorts` turns off `VOICE-REGISTER` and `VOICE-FIGURATIVE` and keeps the rest. Profile `sns` turns off `VOICE-FIGURATIVE` and downgrades `VOICE-REGISTER` to a warning. `VOICE-FIGURATIVE` is active in `blog`/`book` body prose only. Profile `ja` turns off every Korean-only rule (all rules above).
 
 Add new pairs below Pair 1 with the owner's exact wording. When a pair shows a new mechanical pattern, add a rule and a test to `scripts/lint-voice.mjs` and `scripts/lint-voice.test.mjs`.
 

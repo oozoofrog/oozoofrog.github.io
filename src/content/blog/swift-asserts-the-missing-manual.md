@@ -109,7 +109,7 @@ func tpreconditionFailure() {
 
 주의: `-Ounchecked`에서 `preconditionFailure()` 호출 경로는 도달 불가능하다고 가정할 수 있습니다. 이를 “아무 일 없이 반환한다”는 뜻으로 읽으면 안 됩니다. 최적화 옵션과 관계없이 중단해야 하는 경로는 `fatalError()`로 표현합니다.
 
-##### 함정은 어디?
+##### 문제가 있는 곳
 
 저는 preconditionFailure()함수의 결과로 SIGTRAP 시그널을 핸들링 할 수 없었습니다. 원래 발생했어야하지만, 발견할 수 없었습니다. 저는 preconditionFailure() 함수와 assertionFailure()함수를 역어셈블링 했고, 둘다 비슷해보입니다. (Hopper 어플리케이션으로부터 얻어난 pseudo code입니다.)
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Layer 1 voice linter for Korean blog prose. Standard: voice-style/voice-pairs.md
-// Usage: node scripts/lint-voice.mjs [files-or-dir...] [--strict] [--json] [--profile blog|book|sns|ja]
+// Usage: node scripts/lint-voice.mjs [files-or-dir...] [--strict] [--json] [--profile blog|book|sns|shorts|ja]
 // Default target: src/content/blog. Exit 0 when errors === 0 (with --strict: errors + warnings === 0), else 1.
 // Pure Node ESM; no npm dependencies.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_TARGET = join(ROOT, 'src/content/blog');
-export const PROFILES = ['blog', 'book', 'sns', 'ja'];
+export const PROFILES = ['blog', 'book', 'sns', 'shorts', 'ja'];
 
 const HANGUL = /[가-힣]/;
 const CODE_MARK = 'ⓒ'; // placeholder for inline code (not Hangul, not punctuation)
@@ -218,7 +218,7 @@ const CALQUE = /심리스|확장\s*메모리\s*상한/;
 const LEAN = /([^\s,.]+?)에\s+(?:기댄|기대어|기대는|기대고|기댔)(?![가-힣])/g;
 const LEAN_PHYSICAL = /(?:책상|벽|의자|소파|침대|난간|창문|창틀|문|기둥|나무|등받이|쿠션|어깨|팔걸이|탁자|테이블|바위|담|울타리|지팡이|손|몸)$/;
 // Habitual AI figurative/emotional phrasing on technical prose.
-const FIGURATIVE = /녹여\s*내|녹여낸|녹아\s*들|발목을\s*잡|어깨를\s*나란히|숨결|민낯|(?:구조|코드|설계|아키텍처|시스템|클래스|함수|모듈|구현|API|프레임워크|라이브러리|ⓒ)[^.!?\n]{0,24}품고\s*있(?:습니다|는)/;
+const FIGURATIVE = /녹여\s*내|녹여낸|녹아\s*들|발목을\s*잡|어깨를\s*나란히|숨결|민낯|의\s+함정|함정(?:이|은|을|에|으로|까지|도)|함정\s*\d+|(?:구조|코드|설계|아키텍처|시스템|클래스|함수|모듈|구현|API|프레임워크|라이브러리|ⓒ)[^.!?\n]{0,24}품고\s*있(?:습니다|는)/;
 function leansOn(sentence) {
   LEAN.lastIndex = 0;
   let m;
@@ -246,13 +246,17 @@ export const RULES = [
 
 function levelFor(rule, profile) {
   if (profile === 'ja' && rule.koOnly) return null;
+  // High-context figurative language is allowed in SNS hooks and Shorts scripts (titles are exempt via frontmatter).
+  if ((profile === 'sns' || profile === 'shorts') && rule.id === 'VOICE-FIGURATIVE') return null;
   if (profile === 'sns' && rule.id === 'VOICE-REGISTER') return 'warning';
+  // Shorts scripts use spoken register.
+  if (profile === 'shorts' && rule.id === 'VOICE-REGISTER') return null;
   return rule.level;
 }
 
 /**
  * Lints Markdown/plain text. Returns [{ rule, level, line, message, excerpt }].
- * options.profile: 'blog' (default) | 'book' | 'sns' | 'ja'
+ * options.profile: 'blog' (default) | 'book' | 'sns' | 'shorts' | 'ja'
  */
 export function lintText(source, { profile = 'blog' } = {}) {
   if (!PROFILES.includes(profile)) throw new Error(`unknown profile "${profile}" (use ${PROFILES.join('|')})`);
@@ -282,7 +286,7 @@ export function lintText(source, { profile = 'blog' } = {}) {
     const ln = leansOn(s.text);
     if (ln) add('VOICE-METAPHOR', s.offset + ln.index, 'figurative "에 기댄/기대어" on a technical subject; use 의존한/전제한 (wrap in <!-- voice-ignore --> if intentional)', ln[0]);
     const checks = [
-      ['VOICE-FIGURATIVE', FIGURATIVE, 'habitual figurative/emotional phrasing (녹여내다, 발목을 잡다, 숨결, 민낯, 품고 있다); use a plain engineering verb (포함한, 반영한, 제약이 된)'],
+      ['VOICE-FIGURATIVE', FIGURATIVE, 'habitual figurative/emotional phrasing (녹여내다, 발목을 잡다, 숨결, 민낯, 품고 있다, 함정); use a plain engineering verb (포함한, 반영한, 제약이 된)'],
       ['VOICE-CLICHE', CLICHE, 'AI cliché phrase; say the concrete thing instead'],
       ['VOICE-REDUNDANT-APPROX', REDUNDANT_APPROX, 'redundant approximation (약 N여 개 / N여 개 남짓); use one: 약 N개 or N여 개'],
       ['VOICE-CALQUE', CALQUE, 'English calque (심리스 / 확장 메모리 상한); use plain Korean'],
@@ -335,7 +339,7 @@ export function parseArgs(argv) {
 export function main(argv) {
   const opts = parseArgs(argv);
   if (opts.help) {
-    console.log('usage: lint-voice.mjs [files-or-dir...] [--strict] [--json] [--profile blog|book|sns|ja]');
+    console.log('usage: lint-voice.mjs [files-or-dir...] [--strict] [--json] [--profile blog|book|sns|shorts|ja]');
     return 0;
   }
   const results = collectFiles(opts.targets).map((file) => ({ file, issues: lintFile(file, { profile: opts.profile }) }));

@@ -172,9 +172,9 @@ a | b = [1.0, 10.0, 120.0, 32.0, 15.0, 1.0, 11.0, 12.0, 13.0]
 
 순서가 상관없으면 `Set`을 쓰면 됩니다. 해시 기반이라 포함 검사가 평균 O(1)이고 중복은 저절로 사라집니다. `Set(a).union(b)`를 정렬하면 `[1.0, 10.0, 11.0, 12.0, 13.0, 15.0, 32.0, 120.0]`입니다. 들어온 순서를 지켜야 하면 [swift-collections](https://github.com/apple/swift-collections)의 `OrderedSet`이 있습니다. 삽입 순서를 유지하면서 `union`, `subtracting` 같은 `SetAlgebra` 연산을 해시 속도로 해 줍니다.
 
-## FFmpeg 3.x 디코딩 코드의 함정 네 가지와 이제 유일한 표준이 된 그 API
+## FFmpeg 3.x 디코딩 코드의 잘못된 부분 네 가지와 이제 유일한 표준이 된 그 API
 
-[FFmpeg 3.x에 새로 추가된 디코딩 API 분석](/blog/ffmpeg-3-new-decoding-api/)과 [FFmpeg AVFrame(오디오)을 AVAudioEngine으로 재생하기](/blog/ffmpeg-avframe-audio-avaudioengine-accelerate/)는 2016년 회사 동영상 플레이어를 Swift 3로 옮기며 쓴 글입니다. 두 글을 이어 읽으면 함정이 네 개 보입니다.
+[FFmpeg 3.x에 새로 추가된 디코딩 API 분석](/blog/ffmpeg-3-new-decoding-api/)과 [FFmpeg AVFrame(오디오)을 AVAudioEngine으로 재생하기](/blog/ffmpeg-avframe-audio-avaudioengine-accelerate/)는 2016년 회사 동영상 플레이어를 Swift 3로 옮기며 쓴 글입니다. 두 글을 이어 읽으면 잘못된 부분이 네 곳 보입니다.
 
 ### 패킷 하나에 `avcodec_receive_frame`을 한 번만 부르면 프레임이 밀립니다
 
