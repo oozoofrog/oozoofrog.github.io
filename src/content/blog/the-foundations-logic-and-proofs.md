@@ -26,8 +26,8 @@ latex   : false
     - "일본의 수도는 도쿄다."
     - 1 + 1 = 2
 - 명제가 아닌 경우
-    - 몇 시인가요?
-    - 잘자
+    - "몇 시인가요?"
+    - "잘자"
     - x + 1 = 2
 
 하나 혹은 여러 개의 명제를 조합하여 만드는 명제를 **복합명제(compound propositions)** 라고 하며, **The Laws of Thought**에서 George Boole이 논의했습니다.

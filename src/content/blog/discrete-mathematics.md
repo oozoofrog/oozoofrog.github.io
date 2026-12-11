@@ -26,7 +26,7 @@ latex   : false
 
 참고: T. W. Körner의 [Metric and Topological Spaces](https://www.dpmms.cam.ac.uk/~twk10/Top.pdf), Definition 5.1.
 
-# 무엇으로 공부하나?
+# 무엇으로 공부합니까?
 Rosen의 이산수학 책으로 공부합니다.
 
 1. [기초: 논리와 증명](/blog/the-foundations-logic-and-proofs/)

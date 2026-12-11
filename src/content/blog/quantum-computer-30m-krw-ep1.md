@@ -9,9 +9,9 @@ public: true
 
 어느 날 양자컴퓨터의 동작 원리가 너무 궁금해졌습니다. 시중의 입문서도 사서 읽고, 유튜브 강의도 찾아보고, AI 에이전트까지 동원해 온갖 방식으로 지식을 밀어 넣어 보려 했습니다. 결국 다 실패했습니다. "0과 1이 동시에 존재한다", "공중에서 돌아가는 동전과 같다" 같은 비유는 그럴듯했지만, 정작 전선 끝에 무슨 신호를 넣어야 큐비트가 바뀌는지, 왜 극저온이 필요한지 머리에 전혀 들어오지 않았습니다.
 
-그러다가 생각을 바꿨습니다. 남이 정리한 비유를 읽어서 안 된다면, 실제로 만드는 과정을 시뮬레이션해 보면 어떨까요? 교과서가 매끈하게 건너뛰는 현실의 제약(냉각, 진공, 노이즈, 부품 가격)과 그 문제를 해결하는 고통을 대리로 겪어 보면 비로소 구조가 손에 잡히지 않을까 싶었습니다.
+그러다가 생각을 바꿨습니다. 남이 정리한 비유를 읽어서 안 된다면, 실제로 만드는 과정을 시뮬레이션해 보기로 했습니다. 교과서가 매끈하게 건너뛰는 현실의 제약(냉각, 진공, 노이즈, 부품 가격)과 그 문제를 해결하는 고통을 대리로 겪어 보면 비로소 구조가 손에 잡히지 않을까 싶었습니다.
 
-조건은 현실적으로 잡았습니다. 제 수중에 실제로 3,000만 원이 있고, 그 예산 안에서 시뮬레이터가 아닌 진짜 양자컴퓨터를 책상 위에 올려 보려 한다면 어디까지 갈 수 있을까요? 끝까지 만들지 못하더라도, 어디서 어떤 물리 법칙과 견적서에 막히는지 직접 부딪혀 보면 적어도 책 열 권보다 많은 것을 배우지 않을까요? 좋습니다. 직접 조사하고, 부품을 고르고, 글을 써 보겠습니다.
+조건은 현실적으로 잡았습니다. 제 수중에 실제로 3,000만 원이 있고, 그 예산 안에서 시뮬레이터가 아닌 진짜 양자컴퓨터를 책상 위에 올려 보려 한다면 어디까지 갈 수 있을지 따져 보겠습니다. 끝까지 만들지 못하더라도, 어디서 어떤 물리 법칙과 견적서에 막히는지 직접 부딪혀 보면 적어도 책 열 권보다 많은 것을 배울 수 있을 것입니다. 좋습니다. 직접 조사하고, 부품을 고르고, 글을 써 보겠습니다.
 
 <figure class="comic-panel">
   <div class="comic-panel__art">
@@ -61,7 +61,7 @@ public: true
 
 <figure class="tech-diagram">
   <div class="tech-diagram__scroll" tabindex="0">
-    <svg viewBox="0 0 960 560" role="img" aria-label="왼쪽은 로그 눈금 온도 비교다. 상온 300 K는 5 GHz 큐비트 에너지 간격을 온도로 바꾼 0.24 K보다 약 1,250배 높고, 동작 목표는 약 10 mK다. 오른쪽은 Bluefors LD250 희석 냉동기의 다단 냉각판으로 300 K, 50 K, 4 K, 800 mK, 약 10 mK 혼합 챔버 순서로 차가워진다. 조달 문서 가격은 415,294.57달러다." fill="#1f1f1f" font-size="20">
+    <svg viewBox="0 0 960 560" role="img" aria-label="왼쪽은 로그 눈금 온도 비교입니다. 상온 300 K는 5 GHz 큐비트 에너지 간격을 온도로 바꾼 0.24 K보다 약 1,250배 높고, 동작 목표는 약 10 mK입니다. 오른쪽은 Bluefors LD250 희석 냉동기의 다단 냉각판으로 300 K, 50 K, 4 K, 800 mK, 약 10 mK 혼합 챔버 순서로 차가워집니다. 조달 문서 가격은 415,294.57달러입니다." fill="#1f1f1f" font-size="20">
       <rect width="960" height="560" fill="#fbf7ee"/>
       <text x="40" y="56" font-size="22" font-weight="700">온도 비교 (로그 눈금)</text>
       <text x="500" y="56" font-size="22" font-weight="700">희석 냉동기 다단 냉각</text>
@@ -103,7 +103,7 @@ public: true
       <text x="710" y="526" text-anchor="middle" font-weight="700">Bluefors LD250 · $415,294.57</text>
     </svg>
   </div>
-  <figcaption>상온 300 K, 0.24 K, 10 mK를 로그 눈금으로 놓고 Bluefors LD250의 냉각판 5단과 나란히 비교했다.</figcaption>
+  <figcaption>상온 300 K, 0.24 K, 10 mK를 로그 눈금으로 놓고 Bluefors LD250의 냉각판 5단과 나란히 비교했습니다.</figcaption>
 </figure>
 
 돈이 있어도 개인은 장바구니에 담을 곳이 없습니다. 희석 냉동기, 극저온 동축 배선, 파운드리에서 찍는 큐비트 칩에는 소비자용 웹스토어 결제 버튼이 없습니다. 기관이나 법인 명의로 견적(RFQ)을 요청하고, 납기 계약을 맺고, 냉동기를 받을 실험실 전력·냉각수 설비를 먼저 갖춰야 합니다.
@@ -130,7 +130,7 @@ NV 센터는 다이아몬드 격자에서 탄소 자리 하나에 질소가 들�
 
 <figure class="tech-diagram">
   <div class="tech-diagram__scroll" tabindex="0">
-    <svg viewBox="0 0 960 600" role="img" aria-label="왼쪽은 다이아몬드 탄소 격자에서 탄소 자리 하나에 질소 N이 들어가고 바로 옆 자리가 빈 V인 NV 센터다. 오른쪽은 상온 동작 3단계다. 첫째, 532 nm 녹색 빛으로 스핀을 ms=0에 모은다. 2.87 GHz는 약 0.14 K라 상온에서는 열로 섞이기 때문입니다. 둘째, 2.87 GHz 마이크로파로 ms=0과 ms=±1 사이를 돌린다. 셋째, 637~800 nm 붉은 형광 세기를 잰다. ms=0은 밝고 ms=±1은 어두워 2.87 GHz에서 형광 딥이 생긴다." fill="#1f1f1f" font-size="20">
+    <svg viewBox="0 0 960 600" role="img" aria-label="왼쪽은 다이아몬드 탄소 격자에서 탄소 자리 하나에 질소 N이 들어가고 바로 옆 자리가 빈 V인 NV 센터입니다. 오른쪽은 상온 동작 3단계입니다. 첫째, 532 nm 녹색 빛으로 스핀을 ms=0에 모읍니다. 2.87 GHz는 약 0.14 K라 상온에서는 열로 섞이기 때문입니다. 둘째, 2.87 GHz 마이크로파로 ms=0과 ms=±1 사이를 돌립니다. 셋째, 637~800 nm 붉은 형광 세기를 잽니다. ms=0은 밝고 ms=±1은 어두워 2.87 GHz에서 형광 딥이 생깁니다." fill="#1f1f1f" font-size="20">
       <defs>
         <marker id="td-c-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#15803d"/></marker>
         <marker id="td-c-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c2410c"/></marker>
@@ -192,7 +192,7 @@ NV 센터는 다이아몬드 격자에서 탄소 자리 하나에 질소가 들�
       <text x="908" y="570" font-size="17" text-anchor="end">주파수</text>
     </svg>
   </div>
-  <figcaption>NV 센터 구조와 상온 동작 3단계. 532 nm로 초기화하고, 2.87 GHz로 돌리고, 637~800 nm 형광으로 읽는다.</figcaption>
+  <figcaption>NV 센터 구조와 상온 동작 3단계. 532 nm로 초기화하고, 2.87 GHz로 돌리고, 637~800 nm 형광으로 읽습니다.</figcaption>
 </figure>
 
 | 단계 | 구성 | 예상 비용 | 근거 |
@@ -228,7 +228,7 @@ NV 쪽 부품은 대부분 개인 카드로 결제할 수 있는 웹스토어에
 
 <figure class="tech-diagram">
   <div class="tech-diagram__scroll" tabindex="0">
-    <svg viewBox="0 0 960 650" role="img" aria-label="NV 책상 위 배치도. 광학 경로는 CPS532 532 nm 4.5 mW 레이저에서 DMLP567 567 nm 거울에 반사되어 대물렌즈를 지나 Adámas 다이아몬드에 닿는다. 637~800 nm 붉은 형광은 DMLP567을 통과해 FELH0600 또는 FELH0650 필터를 지나 PDA100A2 포토다이오드로 간다. 마이크로파 경로는 EVAL-ADF4351EB1Z 2.87 GHz 신호원에서 ZRL-3500+ 증폭기와 SMA 동축 케이블을 거쳐 다이아몬드 옆 구리 고리나 50 Ω CPW 안테나로 간다. Red Pitaya STEMlab 125-14가 PDA100A2 전압을 샘플링하고 2.80~2.94 GHz 주파수 스윕을 제어한다. LG3 보안경을 먼저 착용한다." fill="#1f1f1f" font-size="20">
+    <svg viewBox="0 0 960 650" role="img" aria-label="NV 책상 위 배치도. 광학 경로는 CPS532 532 nm 4.5 mW 레이저에서 DMLP567 567 nm 거울에 반사되어 대물렌즈를 지나 Adámas 다이아몬드에 닿습니다. 637~800 nm 붉은 형광은 DMLP567을 통과해 FELH0600 또는 FELH0650 필터를 지나 PDA100A2 포토다이오드로 갑니다. 마이크로파 경로는 EVAL-ADF4351EB1Z 2.87 GHz 신호원에서 ZRL-3500+ 증폭기와 SMA 동축 케이블을 거쳐 다이아몬드 옆 구리 고리나 50 Ω CPW 안테나로 갑니다. Red Pitaya STEMlab 125-14가 PDA100A2 전압을 샘플링하고 2.80~2.94 GHz 주파수 스윕을 제어합니다. LG3 보안경을 먼저 착용합니다." fill="#1f1f1f" font-size="20">
       <defs>
         <marker id="td-d-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#15803d"/></marker>
         <marker id="td-d-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c2410c"/></marker>
@@ -299,7 +299,7 @@ SPDC(자발적 매개 하향 변환)는 405 nm 펌프 광자 하나가 BBO 같�
 
 <figure class="tech-diagram">
   <div class="tech-diagram__scroll" tabindex="0">
-    <svg viewBox="0 0 960 470" role="img" aria-label="SPDC 광학 경로. 405 nm 펌프 레이저가 BBO 결정에 들어가 810 nm 편광 얽힘 광자쌍으로 갈라진다. 두 광자는 각각 파장판, PBS, 필터를 지나 SPCM-AQRH 검출기 1번과 2번에 닿고, 동시 계수 FPGA·TDC가 두 검출 신호를 묶는다. 검출기 2대가 필수이고 가격은 6,220~22,167.50달러이며 개인 KC 1대 면제 밖이다." fill="#1f1f1f" font-size="20">
+    <svg viewBox="0 0 960 470" role="img" aria-label="SPDC 광학 경로. 405 nm 펌프 레이저가 BBO 결정에 들어가 810 nm 편광 얽힘 광자쌍으로 갈라집니다. 두 광자는 각각 파장판, PBS, 필터를 지나 SPCM-AQRH 검출기 1번과 2번에 닿고, 동시 계수 FPGA·TDC가 두 검출 신호를 묶습니다. 검출기 2대가 필수이고 가격은 6,220~22,167.50달러이며 개인 KC 1대 면제 밖입니다." fill="#1f1f1f" font-size="20">
       <defs>
         <marker id="td-e-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6d28d9"/></marker>
         <marker id="td-e-ir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b91c1c"/></marker>
@@ -335,7 +335,7 @@ SPDC(자발적 매개 하향 변환)는 405 nm 펌프 광자 하나가 BBO 같�
       <text x="480" y="432" text-anchor="middle" font-weight="700">검출기 2대 필수 · $6,220~$22,167.50 · 개인 KC 1대 면제 밖</text>
     </svg>
   </div>
-  <figcaption>SPDC 광학 경로. 405 nm 펌프가 BBO 결정에서 810 nm 광자쌍으로 갈라져 검출기 두 대로 간다.</figcaption>
+  <figcaption>SPDC 광학 경로. 405 nm 펌프가 BBO 결정에서 810 nm 광자쌍으로 갈라져 검출기 두 대로 갑니다.</figcaption>
 </figure>
 
 | 품목 | 예상 비용 | 근거 |

@@ -53,6 +53,19 @@ test('every ~ㅂ니다 / ~습니다 / ~ㅂ시다 ending is valid 합니다체', 
   assert.deepEqual(lint(ok.map((v) => `결과를 정리${v}.`).join(' ')), []);
 });
 
+test('? and ! endings in 해요체/한다체 fail VOICE-REGISTER', () => {
+  for (const s of ['어디까지 갈 수 있을까요?', '그렇게 하면 되죠?', '드디어 됐어요!', '결국 다 실패했다!', '정말 그렇다?', '무슨 일로 토론을 했을까?', '무엇을 하려 하는가?', '무엇으로 공부하나?'])
+    assert.ok(errors(s).includes('VOICE-REGISTER'), s);
+  assert.equal(registerOf('어디까지 갈 수 있을까요?'), 'haeyo');
+  assert.equal(registerOf('결국 다 실패했다!'), 'handa');
+});
+
+test('합니다체 questions/exclamations and fragment questions pass VOICE-REGISTER', () => {
+  for (const s of ['어디까지 갈 수 있겠습니까?', '다른 플랫폼에서는 어떻습니까?', '어디까지 갈 수 있는지 따져 보겠습니다.', '반드시 실제로 수신 가능한 주소여야 합니다!', '시작합시다!',
+    'D-U-N-S Number란?', '전체 소요 시간은?', 'PWT는 그럼 어디에?', '무료 메일 불가!', '드디어 완성!', '한글 이름과 영문 이름 둘 다!'])
+    assert.deepEqual(errors(s), [], s);
+});
+
 test('합니다체 with emphasis, parentheses and ellipsis passes', () => {
   assert.deepEqual(errors('이 값은 **필수입니다.** (자세한 내용은 아래를 참고합니다.) 그래서 다시 시도했습니다...'), []);
 });

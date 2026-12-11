@@ -20,7 +20,7 @@ categories:
 이것저것 테스트를 몇 번 해보며 문제를 파악할 수 있었습니다.
 
 
-`init` 본문에서 **자기 클래스의 저장 프로퍼티를 초기화할 때**는 그 프로퍼티의 `willSet`·`didSet`에 초기 설정을 맡기면 안 됩니다. 반면 하위 클래스의 initializer에서 `super.init()` 뒤에 **상속받은 프로퍼티**를 변경하면 observer가 호출될 수 있습니다. initializer 안이라는 이유만으로 전부 생략되는 것은 아닙니다. [Swift Properties의 Property Observers 설명](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/properties/#Property-Observers)을 참고하십시오.
+`init` 본문에서 **자기 클래스의 저장 프로퍼티를 초기화할 때**는 그 프로퍼티의 `willSet`·`didSet`에 초기 설정을 맡기면 안 됩니다. 반면 하위 클래스의 initializer에서 `super.init()` 뒤에 **상속받은 프로퍼티**를 변경하면 observer가 호출될 수 있습니다. initializer 안이라는 이유만으로 전부 생략되는 것은 아닙니다. [Swift Properties의 Property Observers 설명](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/properties/#Property-Observers)을 참고하면 됩니다.
 
 당시 예제는 `characterSet`과 `scanner`의 초기값을 생략한 채 `super.init()`을 먼저 불렀습니다. 완성된 초기화 코드로는 사용할 수 없습니다. 자신의 저장 프로퍼티에 값을 준비한 다음 `super.init()`을 호출해야 합니다.
 
@@ -72,7 +72,7 @@ class Child: Base {
 <details>
 <summary>당시 문제 설명과 우회 실험 (권장 예제 아님)</summary>
 
-아래는 2016년 원문의 문제 설명과 closure/setter 우회 실험입니다. 코드 서식만 정리해 보존합니다. **초기값과 초기화 순서를 생략한 코드이며 그대로 컴파일할 수 없습니다.** “init 밖에서 대입하면 된다”는 당시 결론을 일반적인 해결책으로 권하지 않습니다. 올바른 초기화와 상속 프로퍼티의 차이는 위 정정 본문을 참고하십시오.
+아래는 2016년 원문의 문제 설명과 closure/setter 우회 실험입니다. 코드 서식만 정리해 보존합니다. **초기값과 초기화 순서를 생략한 코드이며 그대로 컴파일할 수 없습니다.** “init 밖에서 대입하면 된다”는 당시 결론을 일반적인 해결책으로 권하지 않습니다. 올바른 초기화와 상속 프로퍼티의 차이는 위 정정 본문을 참고하면 됩니다.
 
 여기 제가 어떤 실수를 범했는지 세세한 문법은 좀 생략한 예제를 써보겠습니다.
 

@@ -25,7 +25,7 @@ var nightwish = ["Tuomas", "Erno", "Jukka", "Marco", "Troy"]
 
 _심포닉 메탈 배열~~ 예이~~_
 
-보컬이 빠졌습니다. Thread 1에서는 `nightwish.append("Anette")`, Thread 2에서는 `nightwish.append("Floor")`를 동시에 호출한다고 해봅시다. 결과는 어떻게 될까요?
+보컬이 빠졌습니다. Thread 1에서는 `nightwish.append("Anette")`, Thread 2에서는 `nightwish.append("Floor")`를 동시에 호출한다고 해봅시다. 결과가 어떻게 되는지 보겠습니다.
 
 ## append와 버퍼
 

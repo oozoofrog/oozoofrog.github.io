@@ -48,7 +48,7 @@ latex   : false
 
 이 글에는 그림 1-2 이미지가 첨부되어 있지 않습니다. [원문의 View Management 절](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/)에서 확인할 수 있습니다.
 
-뷰 컨트롤러의 뷰를 관리하는 방법에 대해서는 [뷰 레이아웃 관리(Managing View Layout)](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW6)를 참조하시기 바랍니다.
+뷰 컨트롤러의 뷰를 관리하는 방법에 대해서는 [뷰 레이아웃 관리(Managing View Layout)](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW6)에 설명되어 있습니다.
 
 ### 데이터 마샬링([참조](https://ko.wikipedia.org/wiki/%EB%A7%88%EC%83%AC%EB%A7%81_(%EC%BB%B4%ED%93%A8%ED%84%B0_%EA%B3%BC%ED%95%99)))
 
@@ -65,5 +65,5 @@ latex   : false
 ### 사용자와의 상호작용
 뷰 컨트롤러는 responder 객체이며(UIResponder를 상속) responder 체인으로 내려온 이벤트들을 처리할 수 있습니다. 그리고 가능은 하지만, 터치 이벤트를 직접 처리하지는 않습니다. 대신, 대개의 상황에서 뷰들이 자신의 터치 이벤트를 처리하고 그 결과를 delegate나 target 객체에 보고 합니다. 따라서, 뷰 컨트롤러 내의 대부분의 이벤트들은 delegate 메소드나 action 메소드를 이용하여 처리합니다.
 
-뷰 컨트롤러 내에서의 action 메소드의 구현에 대해서 더 알고 싶다면, [Handling User Interaction](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW11 )를 살펴보시기 바랍니다. 다른 타입의 이벤트에 대해서 알고 싶다면, [Cocoa Event Handling Guide](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/Introduction/Introduction.html#//apple_ref/doc/uid/10000060i )를 살펴보시기 바랍니다.
+뷰 컨트롤러 내에서의 action 메소드의 구현에 대해서 더 알고 싶다면, [Handling User Interaction](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW11 )를 보면 됩니다. 다른 타입의 이벤트에 대해서 알고 싶다면, [Cocoa Event Handling Guide](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/Introduction/Introduction.html#//apple_ref/doc/uid/10000060i )에 설명되어 있습니다.
 

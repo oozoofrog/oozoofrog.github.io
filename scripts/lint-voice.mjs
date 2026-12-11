@@ -155,17 +155,29 @@ function lastWord(text, end) {
   return text.slice(s, end);
 }
 
-/** Classifies a sentence ending. Returns null (ok) or 'handa' | 'haeyo'. */
+/**
+ * Classifies a sentence ending. Returns null (ok) or 'handa' | 'haeyo'.
+ * Terminators: . 。 ? ! ？ ！ (so ~까요? / ~죠? / ~다! / ~요! are caught too).
+ * Questions only: plain-form ~까? / ~는가? / ~하나? are 한다체; ~ㅂ니까? / ~습니까? pass.
+ */
 export function registerOf(sentence) {
-  const m = /([가-힣])([.。]+)[)\]"'”’*_~\s]*$/.exec(sentence);
+  const m = /([가-힣])([.。?!？！]+)[)\]"'”’*_~\s]*$/.exec(sentence);
   if (!m) return null;
   const end = m.index; // index of final Hangul syllable
   const ch = m[1];
+  const question = /[?？]/.test(m[2]);
   const word = lastWord(sentence, end + 1);
+  const prev = sentence[end - 1];
+  const prev2 = sentence[end - 2];
+  const hapnida = (prev === '니' || prev === '시') && prev2 && jong(prev2) === JONG_B; // ~ㅂ니다 / ~습니다 / ~ㅂ시다 / ~ㅂ니까
+  if (question) {
+    if (ch === '까') return hapnida ? null : 'handa'; // ~습니까? ok; ~할까? / ~했을까? plain
+    if (ch === '가' && /(?:는|인|은|던)가$/.test(word)) return 'handa'; // ~하는가? / ~인가?
+    if (ch === '나' && /[하있없되았었했겠]나$/.test(word)) return 'handa'; // ~하나? / ~있나?
+  }
   if (ch === '다') {
-    const prev = sentence[end - 1];
-    const prev2 = sentence[end - 2];
-    if ((prev === '니' || prev === '시') && prev2 && jong(prev2) === JONG_B) return null; // ~ㅂ니다 / ~습니다 / ~ㅂ시다
+    if (hapnida) return null;
+    if (word === '다') return null; // standalone adverb 다 "all" (둘 다!)
     if (DA_NOUNS.some((n) => word === n || word.endsWith(n))) return null;
     return 'handa';
   }
@@ -249,8 +261,8 @@ export function lintText(source, { profile = 'blog' } = {}) {
     const lastLine = proseLines[lineOf(starts, s.offset + s.text.length - 1) - 1] ?? '';
     if (!isTableRow(line) && !isTableRow(lastLine)) {
       const reg = registerOf(s.text);
-      if (reg === 'handa') add('VOICE-REGISTER', s.offset, '한다체 ending (~다.); use 합니다체 (~합니다./~습니다./~입니다.)', s.text);
-      if (reg === 'haeyo') add('VOICE-REGISTER', s.offset, '해요체 ending (~요./~죠.); use 합니다체 (~합니다./~습니다./~입니다.)', s.text);
+      if (reg === 'handa') add('VOICE-REGISTER', s.offset, '한다체 ending (~다. / ~다! / ~까?); use 합니다체 (~합니다./~습니다./~입니다./~습니까?)', s.text);
+      if (reg === 'haeyo') add('VOICE-REGISTER', s.offset, '해요체 ending (~요. / ~요? / ~죠?); use 합니다체 (~합니다./~습니다./~입니다./~습니까?)', s.text);
     }
     const lv = livesIn(s.text);
     if (lv) add('VOICE-LIVES-IN', s.offset + lv.index, '"lives in" calque (…에 산다/살고 있다); use 놓입니다/들어 있습니다/저장됩니다/위치합니다', lv[0]);

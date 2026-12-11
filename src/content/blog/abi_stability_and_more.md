@@ -32,4 +32,4 @@ Apple OS들에서의 ABI 안정화는 해당 런타임을 포함하는 새 OS �
 ABI 안정화는 앱 실행시에 스위프트의 여러 버전을 사용할 수 있는 것에 대한 내용입니다. 컴파일 타임에는 어떻습니까?
 
 
-이 번역은 여기까지입니다. ABI 안정화는 실행 시 바이너리 호환성, 모듈 안정화는 서로 다른 컴파일러 버전 사이에서 라이브러리 인터페이스를 읽는 문제로 구분해서 보면 좋습니다. 이어지는 설명은 [원문의 Module Stability 절](https://www.swift.org/blog/abi-stability-and-more/#module-stability)을 참고하십시오.
+이 번역은 여기까지입니다. ABI 안정화는 실행 시 바이너리 호환성, 모듈 안정화는 서로 다른 컴파일러 버전 사이에서 라이브러리 인터페이스를 읽는 문제로 구분해서 보면 좋습니다. 이어지는 설명은 [원문의 Module Stability 절](https://www.swift.org/blog/abi-stability-and-more/#module-stability)을 참고하면 됩니다.

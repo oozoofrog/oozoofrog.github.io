@@ -90,4 +90,4 @@ class ViewController: UIViewController {
 ## 결론
 당시에는 `DispatchQueue` 대신 `RunLoop`를 사용하는 우회를 고려했습니다. 두 스케줄러는 실행 문맥과 스케줄링 특성이 같지 않으므로 무조건 교체할 처방은 아닙니다. 지원 대상 OS에서 재현한 뒤, 필요한 큐·스레드 보장과 이벤트 전달 동작을 함께 확인해야 합니다.
 
-API의 계약은 [Apple Scheduler 문서](https://developer.apple.com/documentation/combine/scheduler)를 참고하십시오. 이 문서는 위 크래시의 존재나 수정 버전을 증명하는 자료는 아닙니다.
+API의 계약은 [Apple Scheduler 문서](https://developer.apple.com/documentation/combine/scheduler)를 참고하면 됩니다. 이 문서는 위 크래시의 존재나 수정 버전을 증명하는 자료는 아닙니다.

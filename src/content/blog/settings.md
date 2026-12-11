@@ -57,7 +57,7 @@ karabiner의 설정값은 JSON으로 되어 있습니다. 여기에 쓰는 팁�
 
 `to_if_alone`은 키를 단독으로 눌렀을 때의 동작입니다. `hold_down_milliseconds`는 이벤트를 누르고 있는 시간이며, 그 자체가 두 동작 사이의 지연을 지정하는 것은 아닙니다. ESC 이벤트와 입력 소스 전환의 순서는 가져온 규칙 전체를 확인해야 합니다. `japanese_eisuu`가 원하는 입력 소스로 전환되는지도 키보드와 macOS 입력 소스 설정에 따라 직접 확인해야 합니다.
 
-수정 전에는 설정을 백업하고, 한 규칙씩 켠 뒤 ESC 동작과 영문 입력을 각각 시험해 보십시오. 현재 형식은 [공식 complex modifications 문서](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/)와 [`to_if_alone` 설명](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/to-if-alone/)을 기준으로 확인합니다.
+수정 전에는 설정을 백업하고, 한 규칙씩 켠 뒤 ESC 동작과 영문 입력을 각각 시험해 보면 됩니다. 현재 형식은 [공식 complex modifications 문서](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/)와 [`to_if_alone` 설명](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/to-if-alone/)을 기준으로 확인합니다.
 
 끗
 

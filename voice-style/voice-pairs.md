@@ -19,13 +19,16 @@ Exit code: `0` when there are no errors (with `--strict`: no errors and no warni
 Write every Korean prose sentence in 합니다체: `~합니다.`, `~습니다.`, `~입니다.`, and every other `~ㅂ니다.` ending (`됩니다`, `봅니다`, `갑니다`, `줍니다`, `냅니다`, `옵니다`, `아닙니다`, `하겠습니다`).
 
 - Do not write 한다체 (`~한다.`, `~했다.`, `~이다.`, `~있다.`, `~없다.`, `~아니다.`).
-- Do not write 해요체 (`~해요.`, `~세요.`, `~네요.`, `~군요.`, `~죠.`, `~까요.`). For an instruction, write `~하십시오.` or restate it as `~하면 됩니다.` / `~해야 합니다.`.
+- Do not write 해요체 (`~해요.`, `~세요.`, `~네요.`, `~군요.`, `~죠.`, `~까요.`), including question and exclamation forms (`~까요?`, `~죠?`, `~요!`).
+- Do not write plain-form questions or exclamations (`~다!`, `~할까?`, `~하는가?`, `~하나?`). A 합니다체 question ends in `~습니까?` / `~ㅂ니까?`; often a statement reads better (`어디까지 갈 수 있을지 따져 보겠습니다.`).
+- Instructions in prose: prefer `~하면 됩니다.` or a declarative restatement (`자세한 내용은 원문에 있습니다.`, `직접 시험해 볼 수 있습니다.`). Keep `~하십시오.` for checklists and numbered step instructions.
 
 | Before | After |
 | --- | --- |
 | 테스트가 모두 통과했다. | 테스트가 모두 통과했습니다. |
-| 원문을 참고하세요. | 원문을 참고하십시오. / 자세한 내용은 원문에 있습니다. |
-| 그런데 뷰가 10개라면 어떨까요. | 그런데 뷰가 10개라면 어떻게 될까요? → 뷰가 10개라면 코드가 이렇게 늘어납니다. |
+| 원문을 참고하세요. | 자세한 내용은 원문에 있습니다. |
+| 그런데 뷰가 10개라면 어떨까요. | 뷰가 10개라면 코드가 이렇게 늘어납니다. |
+| 어디까지 갈 수 있을까요? | 어디까지 갈 수 있을지 따져 보겠습니다. |
 
 Exempt from this rule: quotations (`"..."`, `“...”`, `「...」`), Markdown blockquotes (`> ...`), table cells, noun-fragment bullets with no final period, code, frontmatter, HTML/SVG and comic panels (`<figure class="comic-panel">`). For an intentional example sentence in another register, wrap it in `<!-- voice-ignore-start -->` / `<!-- voice-ignore-end -->`, or end its line with `<!-- voice-ignore -->`.
 
@@ -71,7 +74,7 @@ Linter result: Before → `VOICE-ESSAY-TIME`, `VOICE-PARALLEL-ANTITHESIS`, `VOIC
 
 | Rule | Level (blog/book) | What it catches |
 | --- | --- | --- |
-| `VOICE-REGISTER` | error (sns: warning, ja: off) | 한다체 `~다.` or 해요체 `~요.`/`~죠.` sentence ending |
+| `VOICE-REGISTER` | error (sns: warning, ja: off) | 한다체 `~다.`/`~다!`/`~까?`/`~는가?`/`~하나?` or 해요체 `~요.`/`~요?`/`~죠?`/`~요!` sentence ending (`.` `?` `!`) |
 | `VOICE-LIVES-IN` | error | code/data subject or location + `에 산다/살고/살아/사는` |
 | `VOICE-CLICHE` | error | the stock phrases in Rule 3 |
 | `VOICE-REDUNDANT-APPROX` | error | `약 N여 개`, `N여 개 남짓` |

@@ -169,4 +169,4 @@ case 0...100:
 
 `patterned`의 비교 타입을 `Self`와 묶었습니다. 원래의 별도 타입 `E`와 `self as! E`는 호출자가 서로 다른 타입을 선택할 여지를 만들고 런타임 강제 캐스팅 실패를 일으킵니다. 비교 대상과 연산자는 같은 타입이어야 합니다.
 
-실무에서 단순 조건 하나를 옮기는 일이라면 `case let n where n >= 100:`도 가능합니다. 커스텀 연산자는 여러 곳에서 같은 패턴을 재사용할 때 선택하면 됩니다. 경계값은 99, 100, `Int.max`로 확인해야 합니다. [Swift의 expression pattern과 `~=` 설명](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/patterns/#Expression-Pattern)을 참고해 주십시오.
+실무에서 단순 조건 하나를 옮기는 일이라면 `case let n where n >= 100:`도 가능합니다. 커스텀 연산자는 여러 곳에서 같은 패턴을 재사용할 때 선택하면 됩니다. 경계값은 99, 100, `Int.max`로 확인해야 합니다. [Swift의 expression pattern과 `~=` 설명](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/patterns/#Expression-Pattern)을 참고하면 됩니다.

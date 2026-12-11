@@ -282,7 +282,7 @@ for pos_id in range(block_size):
 
 핵심:
 
-- 위 블록도 전체 샘플 출력 코드의 발췌입니다. 생성 토큰을 문자열로 모으는 부분은 원문을 참고해 주십시오.
+- 위 블록도 전체 샘플 출력 코드의 발췌입니다. 생성 토큰을 문자열로 모으는 부분은 원문에 있습니다.
 - temperature는 양수로 두고 다양성을 조절
 - `BOS`가 나오면 샘플 종료
 
@@ -391,11 +391,11 @@ func * (lhs: Value, rhs: Value) -> Value {
 3. reverse topo 순회하며 child.grad 누적
 
 주의:
-- Swift는 재귀 깊이/성능 이슈가 있을 수 있으니, 필요하면 iterative DFS로 변경하십시오.
+- Swift는 재귀 깊이/성능 이슈가 있을 수 있으니, 필요하면 iterative DFS로 바꾸면 됩니다.
 
 ## 6) 모델/학습 루프 이식 순서
 
-한 번에 다 옮기지 말고 아래 순서로 테스트하며 진행하십시오.
+한 번에 다 옮기기보다 아래 순서로 테스트하며 진행하면 됩니다.
 
 1. `Value` 단위 테스트 (`(a*b + c).backward()`)
 2. `linear`, `softmax`, `rmsnorm` 이식

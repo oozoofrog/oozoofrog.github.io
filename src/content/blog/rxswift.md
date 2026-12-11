@@ -127,4 +127,4 @@ let next: RxSwift.Observable<String> = Completable.empty()
     .andThen(RxSwift.Observable.just("next"))
 ```
 
-첫 Completable이 error로 끝나면 다음 시퀀스는 구독하지 않습니다. 이는 이벤트 계약을 보여 주는 최소 예이며 실제 비동기 작업의 실행 결과는 아닙니다. [PrimitiveSequenceType의 andThen 문서](https://docs.rxswift.org/protocols/primitivesequencetype)를 참고해 주십시오.
+첫 Completable이 error로 끝나면 다음 시퀀스는 구독하지 않습니다. 이는 이벤트 계약을 보여 주는 최소 예이며 실제 비동기 작업의 실행 결과는 아닙니다. [PrimitiveSequenceType의 andThen 문서](https://docs.rxswift.org/protocols/primitivesequencetype)를 참고하면 됩니다.

@@ -11,7 +11,7 @@ parent: developing
 # 숙제들
 
 - **[해결]** utteranc.es가 잘 작동하지 않습니다. 모색 중입니다.
-    - 당시 메모에는 새 저장소를 만드는 방법을 해결책으로 적어두었습니다. 다만 fork라는 이유만으로 Issues를 사용할 수 없는 것은 아닙니다. 저장소 Settings에서 Issues를 활성화할 수 있는지 확인하고, utterances가 요구하는 공개 저장소·앱 설치·권한을 확인하면 됩니다. [utterances 설정 안내](https://utteranc.es/)와 [GitHub Issues 설정](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-issues) 참조하십시오.
+    - 당시 메모에는 새 저장소를 만드는 방법을 해결책으로 적어두었습니다. 다만 fork라는 이유만으로 Issues를 사용할 수 없는 것은 아닙니다. 저장소 Settings에서 Issues를 활성화할 수 있는지 확인하고, utterances가 요구하는 공개 저장소·앱 설치·권한을 확인하면 됩니다. [utterances 설정 안내](https://utteranc.es/)와 [GitHub Issues 설정](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-issues)에 자세한 내용이 있습니다.
 
 # 진행
 
