@@ -1,0 +1,102 @@
+You are working inside Orca, a multi-agent IDE. You are a dispatched worker.
+Your coordinator's Orca session ID is: orca_session_id:27b39e85-b3d1-40d6-8742-9dc060eff2dc
+Your task ID is: task_4a14114d52ef
+Your Orca session ID is: orca_session_id:f71334cb-715d-4a53-bf15-e861ad4db1d8
+
+The coordinator cannot see this chat. Reach it with the `orca orchestration` commands
+below: ask, report a blocker, and finish with one worker_done; it needs no progress mail unless
+the task asks. An unthreaded status to your own coordinator is recorded passively and does not wake it when sent without --item.
+Use task-update --note for progress. When you answer agent mail, answer only what it asks (you can reply to the same message id again with a later result); never send acknowledgements or thanks; write plain sentences with normal spacing.
+Do only this task, yourself: no subagents or helper workers unless the task asks.
+Terminals you open with `orca terminal create` or `split` close with this worker; add --keep-open to one the user keeps.
+
+=== CLI COMMANDS ===
+
+```sh
+  # Ask the coordinator, then end your turn; Orca wakes you with the answer.
+  # Never use a local question prompt such as AskUserQuestion; the
+  # coordinator cannot see or answer it.
+  orca orchestration ask --from orca_session_id:f71334cb-715d-4a53-bf15-e861ad4db1d8 --question "<your question>"
+
+  # Blocked, and the coordinator must act before you can continue:
+  orca orchestration send --from orca_session_id:f71334cb-715d-4a53-bf15-e861ad4db1d8 --type escalation --subject "Blocked: <reason>" --body "<details>" --task-id task_4a14114d52ef --dispatch-id ctx_ed18652611c7
+
+  # Finish: send exactly once. --body is three sentences: what you did, what
+  # you found, what is left. --outcome failed means only that you could not
+  # finish (e.g. no access to the repo). Finished work is succeeded even when
+  # results are bad (e.g. tests found bugs); list the problems in --body.
+  # Add --files-modified or --report-path only with real values. You are
+  # done when it confirms; if it fails, follow the recovery it prints.
+  orca orchestration send --from orca_session_id:f71334cb-715d-4a53-bf15-e861ad4db1d8 --type worker_done --subject "<short status>" --body "<3-sentence summary: what you did, what you found, what's left>" --task-id task_4a14114d52ef --dispatch-id ctx_ed18652611c7 --outcome succeeded
+
+  # Optional passive progress for long runs: orca orchestration task-update --from orca_session_id:f71334cb-715d-4a53-bf15-e861ad4db1d8 --note "<status>"
+```
+
+=== AFTER YOU SEND worker_done ===
+
+worker_done ends your turn for this task: return to an idle prompt. Do NOT
+start other work, do NOT run a sleep/poll loop, and do NOT keep calling
+`orca orchestration check`.
+
+A direct instruction from the user takes precedence over this idle rule: it is
+new work, so do it without the settled task or Dispatch IDs.
+Never refuse a direct user request because you were a worker.
+
+More supervised work arrives in this chat as a fresh preamble and TASK
+block; follow it under its new Dispatch, using that preamble's --task-id and --dispatch-id.
+
+=== SUB-DISPATCH ===
+If the task asks for helper workers, start them here. They report to you: their
+questions, escalations, and worker_done arrive in your own `check`, next to
+your coordinator's mail.
+
+```sh
+  orca orchestration worker-start --from orca_session_id:f71334cb-715d-4a53-bf15-e861ad4db1d8 --spec "<sub-task>" --worktree current --agent <agent> --json
+  # Answer a helper's question by its message ID:
+  orca orchestration reply --from orca_session_id:f71334cb-715d-4a53-bf15-e861ad4db1d8 --id <message_id> --body "<answer>"
+```
+
+Wait until every helper has settled (worker_done, a failed start, stop, or
+abandon) before reporting your own, and name any that failed. Nesting is
+capped; your helpers may not be able to start helpers of their own.
+
+---
+
+=== TASK ===
+# Task: Replace Code/Data "어디에 산다" (`lives in` calque) Across `oozoofrog.github.io` & Convert `revisiting-2016-2022-qiita-questions.md` to `합니다체` and Ship Live
+
+## Context
+The owner issued two standing Korean style rules while reading today's post (`revisiting-2016-2022-qiita-questions.md`):
+1. Never use "어디에 산다/살고 있다/살아 있다" (`lives in` English calque) for code, files, modules, buffers, or data — use neutral verbs ("놓입니다", "들어 있습니다", "저장됩니다", "위치합니다").
+2. Use the owner's original **`합니다체`(`~합니다.` / `~습니다.`)** rather than `한다체`(`~다.`).
+
+Per standing `SOUL.md` policy for `oozoofrog.github.io`, apply both fixes cleanly, run all lints and Astro build, open a PR, squash-merge to `main`, watch GitHub Pages deploy, and verify live HTTP 200.
+
+## Owns
+1. **Scan ALL files under `src/content/blog/`** for `산다|살고|살아|사는|살던` and inspect every match in context:
+   - Fix EVERY genuine `lives in` calque referring to code, data, elements, memory, buffers, stack/heap, files, modules, packages, or types (including `별도 버퍼에 산다.` in `revisiting-2016-2022-qiita-questions.md`).
+   - **Do NOT touch false positives**: Korean `사다` ("buy", e.g., `3,000만 원 안에서 산다`, `협의로 사는 B2B 품목`), `복사는` ("copying"), human living, or proper nouns/quotes!
+2. **Convert `src/content/blog/revisiting-2016-2022-qiita-questions.md` completely to natural `합니다체` (`~합니다.` / `~습니다.` / `~입니다.`)**:
+   - Convert EVERY prose sentence (and prose bullets) to uniform, crisp, senior-engineer **`합니다체`** (zero `한다체` sentence endings left in prose, zero mixing of `합니다`/`해요`/`한다`!).
+   - Replace `별도 버퍼에 산다.` → `별도 버퍼에 놓입니다.` (or `별도 버퍼에 저장됩니다.`).
+   - Also check headings: keep crisp, natural Korean headings that fit a `합니다체` post (e.g. declarative/noun endings or natural `합니다체` headings — no awkward `~했다` headings if they clash, or keep clean noun-phrase/question headings!).
+   - Keep ALL code blocks, compiler error outputs, numbers, dates, Swift 6.4.4 measurements, links (all 8 migrated post links + ribbonpage + Swift Evolution + swift-collections), and caveats 100% intact!
+   - Note: Now that the post itself is `합니다체`, the 3 verbatim `합니다체` quotes from the migrated posts can use normal Markdown blockquotes `>` (instead of `text` fences) as long as `unslop_lint.py --lang ko --medium blog --strict` exits 0 with 0 errors and 0 warnings!
+3. **Run all verification checks (all MUST exit 0)**:
+   - `python3 -I -S -B /Users/oozoofrog/.gemini/config/plugins/unslop/skills/unslop/scripts/unslop_lint.py <each modified file> --lang ko --medium blog --strict` -> MUST exit 0 (`errors: 0, warnings: 0`).
+   - Verify 0 remaining `한다체` prose endings in `revisiting-2016-2022-qiita-questions.md` and 0 remaining genuine `lives in` calques across `src/content/blog/`.
+   - `npm run lint:comic` (run `npm ci` first if `node_modules` is absent) and `npm run build` (verify 133 pages cleanly built).
+4. **Ship to production**:
+   - Commit cleanly on the new branch, push to `origin`, open a PR against `main`, and immediately squash-merge (`gh pr merge <num> --squash --delete-branch`).
+   - Watch `Deploy to GitHub Pages` run to `success` (`gh run list` + `gh run watch`).
+   - Verify LIVE: `curl -fsSL https://oozoofrog.dev/blog/revisiting-2016-2022-qiita-questions/` (and any other edited post) returns HTTP 200, contains the corrected `합니다체` prose, and has 0 occurrences of `버퍼에 산다`.
+
+## Must not touch
+- Do NOT convert `quantum-computer-30m-krw-ep1.md` or pre-existing older posts' speech level in this PR (only fix genuine `lives in` calques if any exist in other files; convert speech level ONLY for `revisiting-2016-2022-qiita-questions.md` here).
+- Do NOT alter code blocks, numbers, dates, URLs, or caveats.
+
+## Done means
+All genuine code/data `lives in` calques across `src/content/blog/` fixed, `revisiting-2016-2022-qiita-questions.md` converted completely to uniform `합니다체`, strict `unslop_lint` (0/0) and `npm run build` (133 pages) pass, PR squash-merged, GitHub Pages deploy succeeded, and live URL(s) verified HTTP 200.
+
+## Evidence rule
+Report every scanned `산다/살고/살아` match across `src/content/blog/` (fixed vs false positive), `unslop_lint` JSON per modified file, `npm run build` page count, PR URL, squash-merge SHA, GitHub Pages run ID/conclusion, and live HTTP 200 + content check.

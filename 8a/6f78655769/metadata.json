@@ -1,0 +1,25 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "8a6f78655769",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/fix-style-calque-hapnida",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/content/blog/revisiting-2016-2022-qiita-questions.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/8a/6f78655769/0/metadata.json",
+      "transcript": "/8a/6f78655769/0/full.jsonl",
+      "content_hash": "/8a/6f78655769/0/content_hash.txt",
+      "prompt": "/8a/6f78655769/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 106199,
+    "cache_read_tokens": 435988,
+    "output_tokens": 20674,
+    "api_call_count": 6
+  }
+}

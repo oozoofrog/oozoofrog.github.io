@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "8a6f78655769",
+  "session_id": "266c4ca8-df84-4ac3-846e-fd339ca36eae",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-11T08:55:43.758118Z",
+  "branch": "oozoofrog/fix-style-calque-hapnida",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/content/blog/revisiting-2016-2022-qiita-questions.md"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "1fc722bf9b82",
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 106199,
+    "cache_read_tokens": 435988,
+    "output_tokens": 20674,
+    "api_call_count": 6
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-11T08:55:43.73543Z",
+    "agent_lines": 66,
+    "agent_removed": 72,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 66,
+    "total_lines_changed": 138,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
