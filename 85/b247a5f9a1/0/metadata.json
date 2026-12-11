@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "85b247a5f9a1",
+  "session_id": "682bd452-9c46-4098-9a51-87b6d004d03f",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-11T03:37:28.077998Z",
+  "branch": "oozoofrog/qiita-old-posts-ko",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/content/blog/swiftlayout-uiview-dsl-library.md",
+    "src/content/blog/ios10-nsjsonserialization-changes.md",
+    "src/content/blog/ffmpeg-avframe-audio-avaudioengine-accelerate.md",
+    "src/content/blog/avframe-tuple-to-array.md",
+    "src/content/blog/ffmpeg-3-new-decoding-api.md",
+    "src/content/blog/unsafe-pointer-casting.md",
+    "src/content/blog/optionset-custom-operator.md",
+    "src/content/blog/array-custom-operators.md"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "f1c3057f08b8",
+  "token_usage": {
+    "input_tokens": 30,
+    "cache_creation_tokens": 101838,
+    "cache_read_tokens": 1164844,
+    "output_tokens": 19714,
+    "api_call_count": 15
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-11T03:37:28.060114Z",
+    "agent_lines": 600,
+    "agent_removed": 0,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 600,
+    "total_lines_changed": 600,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
