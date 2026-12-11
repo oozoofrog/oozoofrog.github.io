@@ -1,0 +1,28 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "59c5e357f83c",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/fix-voice-metaphor",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "scripts/lint-voice.mjs",
+    "scripts/lint-voice.test.mjs",
+    "src/content/blog/revisiting-2016-2022-qiita-questions.md",
+    "voice-style/voice-pairs.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/59/c5e357f83c/0/metadata.json",
+      "transcript": "/59/c5e357f83c/0/full.jsonl",
+      "content_hash": "/59/c5e357f83c/0/content_hash.txt",
+      "prompt": "/59/c5e357f83c/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 18,
+    "cache_creation_tokens": 82273,
+    "cache_read_tokens": 585518,
+    "output_tokens": 6911,
+    "api_call_count": 9
+  }
+}

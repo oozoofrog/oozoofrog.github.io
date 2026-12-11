@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "59c5e357f83c",
+  "session_id": "1e633f74-0dca-44c1-9c6e-a094bd130c68",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-11T12:51:01.774277Z",
+  "branch": "oozoofrog/fix-voice-metaphor",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "scripts/lint-voice.mjs",
+    "scripts/lint-voice.test.mjs",
+    "src/content/blog/revisiting-2016-2022-qiita-questions.md",
+    "voice-style/voice-pairs.md"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "81c79c80e5bb",
+  "token_usage": {
+    "input_tokens": 18,
+    "cache_creation_tokens": 82273,
+    "cache_read_tokens": 585518,
+    "output_tokens": 6911,
+    "api_call_count": 9
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-11T12:51:01.758927Z",
+    "agent_lines": 65,
+    "agent_removed": 1,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 65,
+    "total_lines_changed": 66,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
