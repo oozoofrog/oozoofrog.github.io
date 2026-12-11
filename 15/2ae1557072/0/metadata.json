@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "152ae1557072",
+  "session_id": "4d30c5ca-8c46-4d8e-abfa-946bd25c06f6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-11T13:02:35.485745Z",
+  "branch": "oozoofrog/fix-voice-trap-rule",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "scripts/lint-voice.mjs",
+    "scripts/lint-voice.test.mjs",
+    "src/content/blog/apple-developer-organization-guide.md",
+    "src/content/blog/revisiting-2016-2022-qiita-questions.md",
+    "src/content/blog/swift-asserts-the-missing-manual.md",
+    "voice-style/voice-pairs.md"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "47cc646a39aa",
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 92207,
+    "cache_read_tokens": 724541,
+    "output_tokens": 6864,
+    "api_call_count": 10
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-11T13:02:35.467741Z",
+    "agent_lines": 58,
+    "agent_removed": 14,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 58,
+    "total_lines_changed": 72,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
