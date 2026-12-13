@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "1598f2b08b0c",
+  "session_id": "11796b5e-6f8b-4835-91eb-7593911e18b2",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-13T11:11:33.42595Z",
+  "branch": "oozoofrog/local-remote-mac-post",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-1-remote-allow.jpg",
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-2-swiftail-night.jpg",
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-3-permission-windows.jpg",
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-4-hotspot-pairing.jpg",
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-5-chat-only.jpg",
+    "src/content/blog/remote-mac-ai-trust-and-swiftail.md",
+    "src/layouts/BlogPost.astro"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "080c9b1231c8",
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 46612,
+    "cache_read_tokens": 285158,
+    "output_tokens": 1847,
+    "api_call_count": 5
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-13T11:11:33.410258Z",
+    "agent_lines": 652,
+    "agent_removed": 473,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 652,
+    "total_lines_changed": 1125,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}

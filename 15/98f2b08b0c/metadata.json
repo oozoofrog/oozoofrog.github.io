@@ -1,0 +1,31 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "1598f2b08b0c",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/local-remote-mac-post",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-1-remote-allow.jpg",
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-2-swiftail-night.jpg",
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-3-permission-windows.jpg",
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-4-hotspot-pairing.jpg",
+    "public/assets/images/posts/remote-mac-ai-trust-and-swiftail/scene-5-chat-only.jpg",
+    "src/content/blog/remote-mac-ai-trust-and-swiftail.md",
+    "src/layouts/BlogPost.astro"
+  ],
+  "sessions": [
+    {
+      "metadata": "/15/98f2b08b0c/0/metadata.json",
+      "transcript": "/15/98f2b08b0c/0/full.jsonl",
+      "content_hash": "/15/98f2b08b0c/0/content_hash.txt",
+      "prompt": "/15/98f2b08b0c/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 46612,
+    "cache_read_tokens": 285158,
+    "output_tokens": 1847,
+    "api_call_count": 5
+  }
+}
