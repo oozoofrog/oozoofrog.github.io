@@ -7,6 +7,8 @@ categories: [AI, macOS, iOS]
 tags: [Mac Pilot, BrowserHub, RemoteSudo, RemoteDebug, Tailscale, Swiftail, Security]
 ---
 
+*언어: **한국어** · [English](/blog/remote-mac-ai-trust-and-swiftail-en/) · [日本語](/blog/remote-mac-ai-trust-and-swiftail-ja/)*
+
 2026년 11월 11일부터 12월 13일까지 33일 동안 집에 켜 둔 Mac mini에서 AI 에이전트로 iPhone 앱을 개발했습니다. 저는 주로 iPhone 채팅으로 작업을 맡겼고, 에이전트는 Mac에서 코드를 수정하고 Xcode 빌드를 만들었습니다. 그 빌드를 손에 든 기기에 설치하고 새 기기와 권한 요청을 승인하는 과정에서 도구 다섯 개가 생기거나 바뀌었습니다. Debug 빌드를 `itms-services` OTA로 설치하는 **RemoteDebug**, tailnet 노드를 순수 Swift 6로 구현한 **Swiftail**, AX API로 Mac UI를 조작하는 **Mac Pilot**(`mac-cu`), 비밀값 사용을 다른 기기에서 승인하는 **RemoteSudo**, 에이전트용 브라우저의 제어권을 사람에게 넘기는 **BrowserHub**입니다.
 
 작업이 막힌 지점은 두 층으로 나뉩니다. iPhone이 Mac에 어떤 경로로 닿는지를 다루는 네트워크 경로 층과, 에이전트가 저 대신 어디까지 승인할 수 있는지를 다루는 승인 경계 층입니다. 이 글은 두 층에서 일어난 일을 커밋 해시와 로그 시각 순서로 적은 연대기입니다. 시각은 모두 KST이고, 원인을 확인하지 못한 항목은 확인하지 못했다고 적었습니다.
