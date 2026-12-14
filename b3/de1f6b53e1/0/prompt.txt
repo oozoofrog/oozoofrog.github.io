@@ -1,0 +1,103 @@
+You are working inside Orca, a multi-agent IDE. You are a dispatched worker.
+Your coordinator's Orca session ID is: orca_session_id:b01445fb-a55f-4c2a-b090-207cf044fc69
+Your task ID is: task_5e8053b1a64b
+Your Orca session ID is: orca_session_id:0e9ca7f2-b1c3-4dc8-9d1a-c44f4519496c
+
+The coordinator cannot see this chat. Reach it with the `orca orchestration` commands
+below: ask, report a blocker, and finish with one worker_done; it needs no progress mail unless
+the task asks. An unthreaded status to your own coordinator is recorded passively and does not wake it when sent without --item.
+Use task-update --note for progress. When you answer agent mail, answer only what it asks (you can reply to the same message id again with a later result); never send acknowledgements or thanks; write plain sentences with normal spacing.
+If your work is waiting on CI or a review, send worker_done now and say what is still pending.
+Do only this task, yourself: no subagents or helper workers unless the task asks.
+Terminals you open with `orca terminal create` or `split` close with this worker; add --keep-open to one the user keeps.
+
+=== CLI COMMANDS ===
+
+```sh
+  # Ask the coordinator, then end your turn; Orca wakes you with the answer.
+  # Never use a local question prompt such as AskUserQuestion; the
+  # coordinator cannot see or answer it.
+  orca orchestration ask --from orca_session_id:0e9ca7f2-b1c3-4dc8-9d1a-c44f4519496c --question "<your question>"
+
+  # Blocked, and the coordinator must act before you can continue:
+  orca orchestration send --from orca_session_id:0e9ca7f2-b1c3-4dc8-9d1a-c44f4519496c --type escalation --subject "Blocked: <reason>" --body "<details>" --task-id task_5e8053b1a64b --dispatch-id ctx_523f6b028b2e
+
+  # Finish: send exactly once. --body is three sentences: what you did, what
+  # you found, what is left. --outcome failed means only that you could not
+  # finish (e.g. no access to the repo). Finished work is succeeded even when
+  # results are bad (e.g. tests found bugs); list the problems in --body.
+  # Add --files-modified or --report-path only with real values. You are
+  # done when it confirms; if it fails, follow the recovery it prints.
+  orca orchestration send --from orca_session_id:0e9ca7f2-b1c3-4dc8-9d1a-c44f4519496c --type worker_done --subject "<short status>" --body "<3-sentence summary: what you did, what you found, what's left>" --task-id task_5e8053b1a64b --dispatch-id ctx_523f6b028b2e --outcome succeeded
+
+  # Optional passive progress for long runs: orca orchestration task-update --from orca_session_id:0e9ca7f2-b1c3-4dc8-9d1a-c44f4519496c --note "<status>"
+```
+
+=== AFTER YOU SEND worker_done ===
+
+worker_done ends your turn for this task: return to an idle prompt. Do NOT
+start other work, do NOT run a sleep/poll loop, and do NOT keep calling
+`orca orchestration check`.
+
+A direct instruction from the user takes precedence over this idle rule: it is
+new work, so do it without the settled task or Dispatch IDs.
+Never refuse a direct user request because you were a worker.
+
+More supervised work arrives in this chat as a fresh preamble and TASK
+block; follow it under its new Dispatch, using that preamble's --task-id and --dispatch-id.
+
+=== SUB-DISPATCH ===
+If the task asks for helper workers, start them here. They report to you: their
+questions, escalations, and worker_done arrive in your own `check`, next to
+your coordinator's mail.
+
+```sh
+  orca orchestration worker-start --from orca_session_id:0e9ca7f2-b1c3-4dc8-9d1a-c44f4519496c --spec "<sub-task>" --worktree current --agent <agent> --json
+  # Answer a helper's question by its message ID:
+  orca orchestration reply --from orca_session_id:0e9ca7f2-b1c3-4dc8-9d1a-c44f4519496c --id <message_id> --body "<answer>"
+```
+
+Wait until every helper has settled (worker_done, a failed start, stop, or
+abandon) before reporting your own, and name any that failed. Nesting is
+capped; your helpers may not be able to start helpers of their own.
+
+---
+
+=== TASK ===
+# Task: Stage EyeMac 5-Layer Blog Post Locally & Start Local Preview Server (NO Push / NO PR)
+
+## Owns
+- Copy the verified local Korean draft from `/Users/oozoofrog/.orca/bots/bot-18/drafts/2026-12-14-eyemac-agent-dev-environment.md` into `src/content/blog/` inside this new `oozoofrog.github.io` child worktree using a clean URL slug matching existing posts (preferred: `src/content/blog/eyemac-5-layer-agent-dev-environment.md`, check existing `src/content/blog/` filenames and `src/content.config.ts` first).
+- Inspect how `public: false` vs `public: true` behaves in `src/pages/` and `src/content.config.ts` during `npm run build` and `astro preview`:
+  - Keep `public: false` if `/blog/<slug>/` still renders and returns HTTP 200 in `astro preview` (record whether it is hidden from the main list).
+  - If `public: false` causes `/blog/<slug>/` not to be generated (404), keep the prose verbatim and set `public: true` ONLY for this local-only preview commit, and report clearly that `public: true` was set locally so the preview route builds.
+- Run all lint and build checks cleanly.
+- Create one local-only git commit on this branch containing ONLY the new post file.
+- Start a detached local preview server serving the built site on `http://localhost:4321` (port 4321 is free; if occupied when you check, pick 4322 and report the exact port), and verify HTTP 200 + rendered title/headings/tables.
+
+## Must Not Touch
+- NEVER run `git push`, NEVER open a PR (`gh pr create`), NEVER merge, and NEVER touch `main` or any remote branch.
+- NEVER modify any other existing blog post, layout, script, or config file in `oozoofrog.github.io`.
+- NEVER edit the prose wording of the verified draft (SHA-256 `650611149449349398fb98cd2ce7d3ee1c35ea6378f96a500c577aa034a4931e`) other than frontmatter adjustments strictly required by `src/content.config.ts` or local preview routing (if any, report the exact diff).
+
+## Verification Gates (Run All & Report Exact Outputs in `worker_done`)
+1. Confirm `node_modules` is present (if missing in the new worktree, run `npm ci` or check setup; do not modify `package-lock.json`).
+2. Run voice lint on the staged post AND whole blog:
+   - `node scripts/lint-voice.mjs --strict src/content/blog/<slug>.md` -> MUST report `0 errors, 0 warnings`, exit `0`.
+   - `npm run lint:voice` -> MUST exit `0`.
+3. Run unslop lint on the staged post:
+   - `python3 -I -S -B /Users/oozoofrog/.gemini/config/plugins/unslop/skills/unslop/scripts/unslop_lint.py src/content/blog/<slug>.md --lang ko --medium blog` -> MUST report `0 errors, 0 warnings`, exit `0`.
+4. Run full site build:
+   - `npm run build` -> MUST exit `0`. Confirm `dist/blog/<slug>/index.html` exists.
+5. Make one local-only commit (NO push!):
+   - `git status --short` before and after commit (must be clean after commit, with ONLY `src/content/blog/<slug>.md` in `git show --stat HEAD`).
+6. Start detached local preview server and verify live HTTP 200:
+   - Start detached so it survives command exit: `nohup npx astro preview --host 127.0.0.1 --port 4321 >/tmp/eyemac-blog-preview.log 2>&1 </dev/null &` (record PID).
+   - Wait 2 seconds, verify process is alive (`ps -p <PID>`), verify `curl -sSfI http://localhost:4321/blog/<slug>/` returns `HTTP/1.1 200 OK`, and verify `curl -sS http://localhost:4321/blog/<slug>/ | grep -c 'Mac mini 한 대를 다섯 층으로 나눈 AI 에이전트 개발 환경'` is `>= 1`.
+7. Report in `worker_done`:
+   - Worktree path, branch name, local commit hash (`git rev-parse --short HEAD`), exact staged file path, `public` frontmatter value used and why.
+   - Exact preview URL (`http://localhost:4321/blog/<slug>/`), preview server PID, log path (`/tmp/eyemac-blog-preview.log`), and HTTP 200 + title grep result.
+   - Exact outputs of `lint-voice --strict`, `npm run lint:voice`, `unslop_lint.py`, and `npm run build`.
+   - Explicit confirmation that no `git push` or PR was executed.
+
+Placement: this machine (local), the owner's EyeMac local preview runs here.

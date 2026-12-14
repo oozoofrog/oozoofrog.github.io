@@ -1,0 +1,25 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "b3de1f6b53e1",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/local-eyemac-env-post",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/content/blog/eyemac-5-layer-agent-dev-environment.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/b3/de1f6b53e1/0/metadata.json",
+      "transcript": "/b3/de1f6b53e1/0/full.jsonl",
+      "content_hash": "/b3/de1f6b53e1/0/content_hash.txt",
+      "prompt": "/b3/de1f6b53e1/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 44534,
+    "cache_read_tokens": 276646,
+    "output_tokens": 1956,
+    "api_call_count": 5
+  }
+}

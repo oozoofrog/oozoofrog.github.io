@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "b3de1f6b53e1",
+  "session_id": "a26d91f7-23dd-498c-adb3-ae6170edf830",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-14T06:26:29.862867Z",
+  "branch": "oozoofrog/local-eyemac-env-post",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/content/blog/eyemac-5-layer-agent-dev-environment.md"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "352d7e646678",
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 44534,
+    "cache_read_tokens": 276646,
+    "output_tokens": 1956,
+    "api_call_count": 5
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-14T06:26:29.847104Z",
+    "agent_lines": 102,
+    "agent_removed": 0,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 102,
+    "total_lines_changed": 102,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
