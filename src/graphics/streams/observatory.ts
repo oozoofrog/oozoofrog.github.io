@@ -118,7 +118,7 @@ export async function mountObservatory(): Promise<void> {
 
   // Point initial globe at current subsolar longitude so sunlit habitats face the visitor!
   const initialSubsolar = engine.getSubsolar();
-  engine.setCameraImmediate(14, initialSubsolar.lon, 4.05);
+  engine.setCameraImmediate(14, initialSubsolar.lon, 3.75);
 
   const engineBadge = document.getElementById('engine-badge');
   if (engineBadge) {
@@ -127,12 +127,37 @@ export async function mountObservatory(): Promise<void> {
 
   // UI elements
   const hudClockEl = document.getElementById('hud-clock');
+  const stageCountEl = document.getElementById('stage-count');
+  const drawerBadgeEl = document.getElementById('drawer-badge');
   const daylightCountEl = document.getElementById('daylight-count');
+  const favCountEl = document.getElementById('fav-count');
   const filterCountEl = document.getElementById('filter-count');
+  const filterResetBtn = document.getElementById('btn-filter-reset') as HTMLButtonElement | null;
+  const globeEmptyEl = document.getElementById('globe-empty');
+  const globeEmptyTextEl = document.getElementById('globe-empty-text');
+  const liveAnnouncerEl = document.getElementById('observatory-live');
+
+  const quickWatchPill = document.getElementById('quick-watch-pill') as HTMLButtonElement | null;
+  const quickWatchThumb = document.getElementById('quick-watch-thumb') as HTMLImageElement | null;
+  const quickWatchTitle = document.getElementById('quick-watch-title');
+
+  const watchCardEl = document.getElementById('watch-card');
+  const closeCardBtn = document.getElementById('btn-close-card') as HTMLButtonElement | null;
+  const expandCardBtn = document.getElementById('btn-expand-card') as HTMLButtonElement | null;
+  const selectedPhaseBadge = document.getElementById('selected-phase-badge');
+  const selectedPhaseText = document.getElementById('selected-phase-text');
+
+  const drawerEl = document.getElementById('directory-drawer');
+  const drawerBackdropEl = document.getElementById('drawer-backdrop');
+  const drawerToggleBtn = document.getElementById('btn-drawer') as HTMLButtonElement | null;
+  const closeDrawerBtn = document.getElementById('btn-close-drawer') as HTMLButtonElement | null;
+  const fallbackDrawerBtn = document.getElementById('btn-fallback-drawer') as HTMLButtonElement | null;
+
   const playerPosterEl = document.getElementById('player-poster') as HTMLButtonElement | null;
   const playerPosterImg = document.getElementById('player-poster-img') as HTMLImageElement | null;
   const playerStatusEl = document.getElementById('player-status');
   const playerStatusTextEl = document.getElementById('player-status-text');
+  const retryPlayerBtn = document.getElementById('btn-retry-player') as HTMLButtonElement | null;
   const playerFallbackLink = document.getElementById('player-fallback-link') as HTMLAnchorElement | null;
   const selectedTitleEl = document.getElementById('selected-title');
   const selectedMetaEl = document.getElementById('selected-meta');
@@ -142,11 +167,20 @@ export async function mountObservatory(): Promise<void> {
   const prevBtn = document.getElementById('btn-prev') as HTMLButtonElement | null;
   const nextBtn = document.getElementById('btn-next') as HTMLButtonElement | null;
   const randomBtn = document.getElementById('btn-random') as HTMLButtonElement | null;
+  const topRandomBtn = document.getElementById('btn-top-random') as HTMLButtonElement | null;
   const resetBtn = document.getElementById('btn-reset') as HTMLButtonElement | null;
   const pauseSpinBtn = document.getElementById('btn-spin') as HTMLButtonElement | null;
+  const zoomInBtn = document.getElementById('btn-zoom-in') as HTMLButtonElement | null;
+  const zoomOutBtn = document.getElementById('btn-zoom-out') as HTMLButtonElement | null;
   const searchInput = document.getElementById('station-search') as HTMLInputElement | null;
   const stationListEl = document.getElementById('station-list');
   const emptyListEl = document.getElementById('station-empty');
+
+  function announce(msg: string) {
+    if (liveAnnouncerEl) {
+      liveAnnouncerEl.textContent = msg;
+    }
+  }
 
   const favorites = loadFavorites();
   const filter: FilterState = {
@@ -158,8 +192,10 @@ export async function mountObservatory(): Promise<void> {
   };
 
   let selectedIndex = -1;
+  let recommendedIndex = 0;
   let filteredIndices: number[] = streams.map((_, i) => i);
   let filteredSet = new Set<number>(filteredIndices);
+  let lastTriggerEl: HTMLElement | null = null;
 
   // YouTube persistent player
   const ytPlayer = new StreamsYouTubePlayer(playerMount, {
@@ -167,6 +203,7 @@ export async function mountObservatory(): Promise<void> {
       if (!playerStatusEl) return;
       if (status === 'idle') {
         playerStatusEl.hidden = true;
+        if (retryPlayerBtn) retryPlayerBtn.hidden = true;
         if (playerFallbackLink) playerFallbackLink.hidden = true;
         if (playerPosterEl) playerPosterEl.hidden = false;
       } else if (status === 'loading') {
@@ -175,20 +212,25 @@ export async function mountObservatory(): Promise<void> {
         if (playerStatusTextEl) {
           playerStatusTextEl.textContent = '실시간 스트림을 연결하는 중입니다…';
         }
+        if (retryPlayerBtn) retryPlayerBtn.hidden = true;
         if (playerFallbackLink) playerFallbackLink.hidden = true;
         playerStatusEl.dataset.state = 'loading';
       } else if (status === 'playing') {
         if (playerPosterEl) playerPosterEl.hidden = true;
         playerStatusEl.hidden = true;
+        if (retryPlayerBtn) retryPlayerBtn.hidden = true;
         if (playerFallbackLink) playerFallbackLink.hidden = true;
         playerStatusEl.dataset.state = 'playing';
       } else if (status === 'error') {
         playerStatusEl.hidden = false;
+        const text = message || '스트림을 재생하지 못했습니다.';
         if (playerStatusTextEl) {
-          playerStatusTextEl.textContent = message || '스트림을 재생하지 못했습니다.';
+          playerStatusTextEl.textContent = text;
         }
+        if (retryPlayerBtn) retryPlayerBtn.hidden = false;
         if (playerFallbackLink) playerFallbackLink.hidden = false;
         playerStatusEl.dataset.state = 'error';
+        announce(text);
       }
     },
   });
@@ -206,6 +248,7 @@ export async function mountObservatory(): Promise<void> {
       `<span class="marker-cluster" hidden></span>`;
     btn.addEventListener('click', (ev) => {
       ev.stopPropagation();
+      lastTriggerEl = btn;
       selectStation(idx, { startVideo: true, updateUrl: true });
     });
     markerLayer.appendChild(btn);
@@ -222,7 +265,11 @@ export async function mountObservatory(): Promise<void> {
       btn.addEventListener('click', () => {
         const idx = indexById.get(id);
         if (idx !== undefined) {
+          lastTriggerEl = btn;
           selectStation(idx, { startVideo: true, updateUrl: true });
+          if (window.innerWidth <= 960) {
+            closeDrawer(false);
+          }
         }
       });
     });
@@ -413,8 +460,29 @@ export async function mountObservatory(): Promise<void> {
     }
     filteredSet = new Set(filteredIndices);
 
+    const activeFilterCount =
+      (filter.daylightOnly ? 1 : 0) +
+      (filter.favoritesOnly ? 1 : 0) +
+      (filter.continent ? 1 : 0) +
+      (filter.habitat ? 1 : 0) +
+      (q ? 1 : 0);
+
     if (filterCountEl) {
       filterCountEl.textContent = `${filteredIndices.length} / ${streams.length} 관측소`;
+    }
+    if (stageCountEl) {
+      stageCountEl.textContent = `표시 ${filteredIndices.length}/${streams.length}`;
+    }
+    if (drawerBadgeEl) {
+      drawerBadgeEl.textContent = String(filteredIndices.length);
+    }
+    if (favCountEl) {
+      favCountEl.textContent = String(favorites.size);
+    }
+    if (filterResetBtn) {
+      filterResetBtn.hidden = activeFilterCount === 0;
+      filterResetBtn.textContent =
+        activeFilterCount > 0 ? `필터 초기화 (${activeFilterCount})` : '필터 초기화';
     }
 
     for (let i = 0; i < streams.length; i++) {
@@ -427,9 +495,62 @@ export async function mountObservatory(): Promise<void> {
     if (emptyListEl) {
       emptyListEl.hidden = filteredIndices.length > 0;
     }
+    if (globeEmptyEl) {
+      globeEmptyEl.hidden = filteredIndices.length > 0;
+      if (globeEmptyTextEl) {
+        globeEmptyTextEl.textContent = `조건에 맞는 관측소가 없습니다 (0 / ${streams.length})`;
+      }
+    }
 
     updatePriorities();
     requestRender();
+  }
+
+  function openDrawer() {
+    if (!drawerEl) return;
+    drawerEl.hidden = false;
+    if (drawerBackdropEl) drawerBackdropEl.hidden = false;
+    drawerToggleBtn?.setAttribute('aria-expanded', 'true');
+    searchInput?.focus();
+  }
+
+  function closeDrawer(restoreFocus = true) {
+    if (!drawerEl || drawerEl.hidden) return;
+    drawerEl.hidden = true;
+    if (drawerBackdropEl) drawerBackdropEl.hidden = true;
+    drawerToggleBtn?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) {
+      drawerToggleBtn?.focus();
+    }
+  }
+
+  function closeWatchCard(restoreFocus = true) {
+    ytPlayer.stop();
+    selectedIndex = -1;
+    if (watchCardEl) watchCardEl.hidden = true;
+    if (quickWatchPill) quickWatchPill.hidden = false;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('cam');
+    window.history.replaceState({}, '', url.toString());
+    rowButtons.forEach((b) => {
+      b.classList.remove('is-active');
+      b.setAttribute('aria-current', 'false');
+    });
+    const cam = engine.getCamera();
+    if (cam.dist < 3.1) {
+      engine.flyTo(cam.lat, cam.lon, 3.75);
+      startLoop();
+    }
+    updatePriorities();
+    requestRender();
+    announce('플레이어를 닫고 지구본 탐색으로 돌아왔습니다.');
+    if (restoreFocus) {
+      if (lastTriggerEl && document.contains(lastTriggerEl) && !lastTriggerEl.hidden) {
+        lastTriggerEl.focus();
+      } else {
+        quickWatchPill?.focus();
+      }
+    }
   }
 
   function updateClocksAndSolarHUD() {
@@ -483,8 +604,16 @@ export async function mountObservatory(): Promise<void> {
     const phase = engine.views.phase[idx];
     const localTime = formatLocalTime(stream.timeZoneIdentifier, now);
     if (selectedTitleEl) selectedTitleEl.textContent = stream.title;
+    if (selectedPhaseBadge) {
+      selectedPhaseBadge.dataset.phase = String(phase);
+      const dot = selectedPhaseBadge.querySelector<HTMLElement>('.legend-dot');
+      if (dot) dot.dataset.phase = String(phase);
+    }
+    if (selectedPhaseText) {
+      selectedPhaseText.textContent = `${localTime} ${phaseLabel(phase)}`;
+    }
     if (selectedMetaEl) {
-      selectedMetaEl.textContent = `${stream.locationName} · ${localTime} (${phaseLabel(phase)}) · ${formatCoord(
+      selectedMetaEl.textContent = `${stream.locationName} · ${formatCoord(
         stream.coordinate.latitude,
         stream.coordinate.longitude,
       )}`;
@@ -502,7 +631,8 @@ export async function mountObservatory(): Promise<void> {
     if (favBtn) {
       const isFav = favorites.has(stream.id);
       favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
-      favBtn.textContent = isFav ? '★ 즐겨찾기됨' : '☆ 즐겨찾기';
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.setAttribute('aria-label', isFav ? '즐겨찾기 해제' : '즐겨찾기 추가');
     }
   }
 
@@ -514,6 +644,9 @@ export async function mountObservatory(): Promise<void> {
     selectedIndex = idx;
     const stream = streams[idx];
     lastInteractionTime = performance.now();
+
+    if (watchCardEl) watchCardEl.hidden = false;
+    if (quickWatchPill) quickWatchPill.hidden = true;
 
     // Update active row highlight
     rowButtons.forEach((btn, id) => {
@@ -545,6 +678,7 @@ export async function mountObservatory(): Promise<void> {
       void ytPlayer.play(stream);
     }
 
+    announce(`${stream.title} (${stream.locationName}) 선택됨`);
     updatePriorities();
     startLoop();
   }
@@ -735,39 +869,95 @@ export async function mountObservatory(): Promise<void> {
 
   // Controls wiring
   playerPosterEl?.addEventListener('click', () => {
-    const idx = selectedIndex >= 0 ? selectedIndex : 0;
+    const idx = selectedIndex >= 0 ? selectedIndex : recommendedIndex;
     selectStation(idx, { startVideo: true, updateUrl: true });
   });
+
+  quickWatchPill?.addEventListener('click', () => {
+    lastTriggerEl = quickWatchPill;
+    selectStation(recommendedIndex, { startVideo: true, updateUrl: true });
+  });
+
+  retryPlayerBtn?.addEventListener('click', () => {
+    if (selectedIndex >= 0) {
+      void ytPlayer.play(streams[selectedIndex]);
+      announce('실시간 스트림 재연결을 시도합니다.');
+    }
+  });
+
+  closeCardBtn?.addEventListener('click', () => closeWatchCard(true));
+
+  expandCardBtn?.addEventListener('click', () => {
+    if (!watchCardEl) return;
+    const expanded = watchCardEl.classList.toggle('is-expanded');
+    expandCardBtn.setAttribute('aria-pressed', String(expanded));
+    expandCardBtn.textContent = expanded ? '⤡' : '⤢';
+    expandCardBtn.title = expanded ? '기본 크기로 축소' : '크게 보기';
+  });
+
+  drawerToggleBtn?.addEventListener('click', () => {
+    if (drawerEl?.hidden) {
+      openDrawer();
+    } else {
+      closeDrawer(true);
+    }
+  });
+
+  closeDrawerBtn?.addEventListener('click', () => closeDrawer(true));
+  drawerBackdropEl?.addEventListener('click', () => closeDrawer(true));
+  fallbackDrawerBtn?.addEventListener('click', () => openDrawer());
 
   prevBtn?.addEventListener('click', () => stepSelection(-1));
   nextBtn?.addEventListener('click', () => stepSelection(1));
   randomBtn?.addEventListener('click', () => pickRandomStation());
+  topRandomBtn?.addEventListener('click', () => {
+    lastTriggerEl = topRandomBtn;
+    pickRandomStation();
+  });
 
   resetBtn?.addEventListener('click', () => {
     lastInteractionTime = performance.now();
     const sub = engine.getSubsolar();
-    engine.flyTo(14, sub.lon, 4.05);
+    engine.flyTo(14, sub.lon, 3.75);
     startLoop();
+    announce('태양이 비추는 정면으로 지구본을 초기화했습니다.');
+  });
+
+  zoomInBtn?.addEventListener('click', () => {
+    lastInteractionTime = performance.now();
+    engine.orbit(0, 0, -0.5);
+    renderOnce();
+    announce('지구본을 확대했습니다.');
+  });
+
+  zoomOutBtn?.addEventListener('click', () => {
+    lastInteractionTime = performance.now();
+    engine.orbit(0, 0, 0.5);
+    renderOnce();
+    announce('지구본을 축소했습니다.');
   });
 
   pauseSpinBtn?.addEventListener('click', () => {
     idlePaused = !idlePaused;
     pauseSpinBtn.setAttribute('aria-pressed', idlePaused ? 'true' : 'false');
-    pauseSpinBtn.textContent = idlePaused ? '자전 재생' : '자전 멈춤';
+    pauseSpinBtn.textContent = idlePaused ? '자전 ▶' : '자전 ⏸';
+    announce(idlePaused ? '지구본 자동 자전을 멈췄습니다.' : '지구본 자동 자전을 재개했습니다.');
     if (!idlePaused) startLoop();
   });
 
   favBtn?.addEventListener('click', () => {
     if (selectedIndex < 0) return;
     const id = streams[selectedIndex].id;
-    if (favorites.has(id)) {
-      favorites.delete(id);
-    } else {
+    const added = !favorites.has(id);
+    if (added) {
       favorites.add(id);
+    } else {
+      favorites.delete(id);
     }
     saveFavorites(favorites);
     renderSelectedMeta(streams[selectedIndex], selectedIndex);
     applyFilters();
+    announce(added ? '즐겨찾기에 추가했습니다.' : '즐겨찾기에서 해제했습니다.');
   });
 
   searchInput?.addEventListener('input', () => {
@@ -809,6 +999,7 @@ export async function mountObservatory(): Promise<void> {
         });
       }
       applyFilters();
+      announce(`표시 중인 관측소 ${filteredIndices.length}곳`);
     });
   });
 
@@ -821,7 +1012,7 @@ export async function mountObservatory(): Promise<void> {
       active instanceof HTMLIFrameElement
     ) {
       if (e.key === 'Escape' && active === searchInput) {
-        searchInput.blur();
+        closeDrawer(true);
       }
       return;
     }
@@ -829,7 +1020,7 @@ export async function mountObservatory(): Promise<void> {
 
     if (e.key === '/') {
       e.preventDefault();
-      searchInput?.focus();
+      openDrawer();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       stepSelection(1);
@@ -845,18 +1036,18 @@ export async function mountObservatory(): Promise<void> {
     } else if (e.key === 'd' || e.key === 'D') {
       e.preventDefault();
       document.querySelector<HTMLButtonElement>('[data-filter-kind="daylight"]')?.click();
+    } else if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      zoomInBtn?.click();
+    } else if (e.key === '-' || e.key === '_') {
+      e.preventDefault();
+      zoomOutBtn?.click();
     } else if (e.key === 'Escape') {
-      ytPlayer.stop();
-      selectedIndex = -1;
-      const url = new URL(window.location.href);
-      url.searchParams.delete('cam');
-      window.history.replaceState({}, '', url.toString());
-      rowButtons.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-current', 'false');
-      });
-      updatePriorities();
-      requestRender();
+      if (drawerEl && !drawerEl.hidden) {
+        closeDrawer(true);
+      } else if (watchCardEl && !watchCardEl.hidden) {
+        closeWatchCard(true);
+      }
     }
   });
 
@@ -888,6 +1079,10 @@ export async function mountObservatory(): Promise<void> {
     engine.setReducedMotion(reducedMotion);
     if (reducedMotion) {
       idlePaused = true;
+      if (pauseSpinBtn) {
+        pauseSpinBtn.setAttribute('aria-pressed', 'true');
+        pauseSpinBtn.textContent = '자전 ▶';
+      }
       stopLoop();
     }
   });
@@ -897,20 +1092,24 @@ export async function mountObservatory(): Promise<void> {
   updateClocksAndSolarHUD();
   applyFilters();
 
+  const firstDayIdx = streams.findIndex((_, i) => engine.views.phase[i] >= 2);
+  recommendedIndex = firstDayIdx >= 0 ? firstDayIdx : 0;
+  const recommendedStream = streams[recommendedIndex];
+  if (quickWatchThumb) {
+    quickWatchThumb.src = `https://i.ytimg.com/vi/${recommendedStream.source.videoID}/hqdefault.jpg`;
+  }
+  if (quickWatchTitle) {
+    quickWatchTitle.textContent = recommendedStream.title;
+  }
+
   const initialCam = new URLSearchParams(window.location.search).get('cam');
   if (initialCam && indexById.has(initialCam)) {
     selectStation(indexById.get(initialCam)!, { startVideo: true, updateUrl: false, instant: true });
   } else {
-    // Highlight first sunlit station as preview poster without auto-starting audio until clicked
-    const firstDayIdx = streams.findIndex((_, i) => engine.views.phase[i] >= 2);
-    const previewIdx = firstDayIdx >= 0 ? firstDayIdx : 0;
-    selectedIndex = previewIdx;
-    renderSelectedMeta(streams[previewIdx], previewIdx);
-    if (playerPosterImg) {
-      playerPosterImg.src = `https://i.ytimg.com/vi/${streams[previewIdx].source.videoID}/hqdefault.jpg`;
-      playerPosterImg.alt = `${streams[previewIdx].title} 실시간 미리보기`;
-    }
-    rowButtons.get(streams[previewIdx].id)?.classList.add('is-active');
+    // Globe-first landing: unobstructed Earth + compact quick-watch pill until user picks a pin
+    selectedIndex = -1;
+    if (watchCardEl) watchCardEl.hidden = true;
+    if (quickWatchPill) quickWatchPill.hidden = false;
     updatePriorities();
     requestRender();
   }
