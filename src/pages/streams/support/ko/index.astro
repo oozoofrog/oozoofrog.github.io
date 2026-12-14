@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Streams 고객 지원"
+  description="iPhone, iPad, Apple TV, Apple Vision Pro, HomePod용 Streams 앱 도움말: 네이티브 HLS 재생, AirPlay 2 백그라운드 자연음, Siri 단축어, 커스텀 .m3u8 채널 추가."
+  lang="ko"
+>
+  <div class="support-page">
+    <header class="page-header">
+      <nav class="locale-switch" aria-label="언어 선택">
+        <a href="/streams/support/" class="locale-pill" hreflang="en" lang="en">EN</a>
+        <a href="/streams/support/ko/" class="locale-pill is-active" hreflang="ko" lang="ko">한국어</a>
+      </nav>
+      <h1>Streams 고객 지원</h1>
+      <p class="intro">3D 위성 지구본 위에서 전 세계 자연과 야생 라이브를 탐색하는 Streams의 사용 안내입니다. 궁금한 점은 아래 이메일로 문의해 주세요.</p>
+    </header>
+
+    <section class="faq-section">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details>
+          <summary><span class="icon">▶</span><span class="question">한 번 구매하면 어떤 기기에서 쓸 수 있나요?</span></summary>
+          <div class="answer">
+            <p>Streams는 유니버설 구매(Universal Purchase) 유료 앱입니다. 한 번 구매로 iPhone(iOS 26+), iPad(iPadOS 26+), Apple TV(tvOS 26+), Apple Vision Pro(visionOS 26+)에서 모두 사용할 수 있으며, AirPlay 2와 Siri 단축어를 통해 HomePod으로 자연음을 보낼 수 있습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">HomePod으로 실시간 자연음을 듣는 방법은?</span></summary>
+          <div class="answer">
+            <ol>
+              <li>직접 추가한 HTTPS <code>.m3u8</code> 채널(초록색 <strong>HLS</strong> 배지 표시)을 엽니다.</li>
+              <li>플레이어 하단 또는 전체 화면 컨트롤의 AirPlay 버튼을 눌러 HomePod 또는 HomePod mini를 선택합니다.</li>
+              <li>화면을 잠그거나 다른 앱으로 전환해도 백그라운드 오디오로 재생이 이어지며, 잠금 화면이나 Siri로 제어할 수 있습니다.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">내 HTTPS HLS(.m3u8) 채널은 어떻게 추가하나요?</span></summary>
+          <div class="answer">
+            <ol>
+              <li>지구본 우측 상단의 <strong>+</strong> 버튼 또는 채널 필터 바의 <strong>HLS 추가</strong> 버튼을 누릅니다.</li>
+              <li>채널 이름, <code>https://</code>로 시작하는 공개 HLS(<code>.m3u8</code>) 주소, 위치, 대륙, 서식지, 위도·경도를 입력합니다.</li>
+              <li>추가를 누르면 3D 지구본 위에 핀이 바로 표시되며, 데이터는 내 기기에만 저장됩니다.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">야생 YouTube 채널은 왜 앱 밖에서 열리나요?</span></summary>
+          <div class="answer">
+            <p>유료 앱에서의 YouTube 이용약관과 각 방송사의 권리를 준수하기 위해 Streams는 앱 내부에 YouTube 웹 플레이어를 내장하지 않습니다. 25개 야생 서식지의 실시간 태양 고도·현지 시각·대륙/서식지 탐색은 3D 지구본에서 그대로 이용하고, 영상 시청은 공식 YouTube 앱 또는 Safari로 바로 이어집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">'지금 낮인 곳' 필터는 어떻게 계산되나요?</span></summary>
+          <div class="answer">
+            <p>Streams는 현재 UTC 시각과 각 서식지의 위도·경도를 바탕으로 천문 태양 고도각을 기기 내에서 직접 계산합니다. 위치 권한을 요구하지 않습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">일부 라이브가 재생되지 않을 때는 어떻게 하나요?</span></summary>
+          <div class="answer">
+            <p>야외 공개 카메라는 기상 악화, 태양광 전원 점검, 방송사 정비로 일시 중단될 수 있습니다. '다시 시도'를 누르거나 방송사 웹 페이지를 확인해 보시고, 장기 중단 채널은 아래 이메일로 알려 주세요.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <h2>문의하기</h2>
+      <p class="contact-intro">버그 제보, 사용 문의, 공개 HLS 채널 추천은 아래 이메일로 보내 주세요.</p>
+      <div class="contact-card">
+        <span class="label">이메일</span>
+        <a href="mailto:oozoofrog@oozoofrog.dev" class="email-link">oozoofrog@oozoofrog.dev</a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <nav class="footer-links">
+        <a href="/streams/privacy/ko/">개인정보 처리방침</a>
+        <span class="separator" aria-hidden="true">•</span>
+        <a href="/streams/support/">English Support</a>
+      </nav>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .support-page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .page-header,
+  details,
+  .contact-card {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+
+  .page-header {
+    padding: 32px 24px;
+    border-radius: 22px;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.92), rgba(255, 255, 255, 0.84));
+  }
+
+  .locale-switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .locale-pill {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #065f46;
+    border: 1px solid rgba(6, 95, 70, 0.14);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .locale-pill.is-active {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #fff;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: #0f2922;
+    margin-bottom: 10px;
+  }
+
+  .intro {
+    color: #2f4841;
+    line-height: 1.7;
+  }
+
+  .faq-section,
+  .contact-section {
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+    color: #0f2922;
+    margin-bottom: 18px;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  details {
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+
+  details[open] {
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #0f2922;
+    font-weight: 700;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .icon {
+    color: #065f46;
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .icon {
+    transform: rotate(90deg);
+  }
+
+  .question {
+    flex: 1;
+  }
+
+  .answer {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #d9ebe4;
+    color: #2f4841;
+    line-height: 1.8;
+  }
+
+  .answer p,
+  .answer ol {
+    margin: 0;
+  }
+
+  .answer ol {
+    padding-left: 1.2rem;
+  }
+
+  .answer li + li {
+    margin-top: 6px;
+  }
+
+  .contact-intro {
+    color: #2f4841;
+    margin-bottom: 12px;
+  }
+
+  .contact-card {
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .label {
+    color: #065f46;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .email-link {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f2922;
+  }
+
+  .page-footer {
+    padding-top: 10px;
+  }
+
+  .footer-links {
+    text-align: center;
+  }
+
+  .footer-links a {
+    color: #065f46;
+    display: inline-block;
+    padding: 6px 10px;
+  }
+
+  .separator {
+    margin: 0 8px;
+    color: rgba(47, 72, 65, 0.55);
+  }
+
+  @media (max-width: 640px) {
+    .page-header {
+      padding: 24px 18px;
+    }
+
+    .locale-switch {
+      justify-content: flex-start;
+    }
+  }
+</style>
