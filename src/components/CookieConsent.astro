@@ -37,7 +37,10 @@
 
   function saveConsent(analytics, ads) {
     var consent = { analytics: analytics, ads: ads, timestamp: Date.now() };
-    localStorage.setItem('cookie-consent', JSON.stringify(consent));
+    window.__oozoofrogConsent = consent;
+    try {
+      localStorage.setItem('cookie-consent', JSON.stringify(consent));
+    } catch(e) {}
 
     if (typeof gtag === 'function') {
       gtag('consent', 'update', {

@@ -1,77 +1,172 @@
 ---
-// Google AdSense 광고 단위
-// AdSense 대시보드에서 광고 단위 생성 후 data-ad-slot 값을 교체하세요.
+// Google AdSense manual ad unit (deduplicated client init, width-aware, Consent Mode v2 aware)
 interface Props {
-  slot?: string;       // 광고 단위 슬롯 ID (예: "1234567890")
-  format?: string;     // auto, horizontal, vertical, rectangle
-  layout?: string;     // in-article, in-feed 등
+  adSlot?: string;
+  format?: string;
+  layout?: string;
   responsive?: boolean;
+  label?: string;
+  minHeight?: string;
 }
 
 const {
-  slot = '',
+  adSlot = '',
   format = 'auto',
   layout,
   responsive = true,
+  label = '광고',
+  minHeight = '120px',
 } = Astro.props;
 ---
 
-{slot && (
-  <div class="ad-container" data-ad-slot={slot} data-ad-format={format} data-ad-layout={layout || ''} data-ad-responsive={responsive ? 'true' : 'false'} style="display:none;">
-    <ins class="adsbygoogle"
-      style="display:block"
-      data-ad-client="ca-pub-3564426383519521"
-      data-ad-slot={slot}
-      data-ad-format={format}
-      {...(layout && { 'data-ad-layout': layout })}
-      {...(responsive && { 'data-full-width-responsive': 'true' })}
-    ></ins>
-  </div>
+{adSlot && (
+  <aside class="ad-slot" aria-label={label} data-ad-slot-wrapper>
+    <p class="ad-slot-label">{label}</p>
+    <div
+      class="ad-container"
+      data-ad-slot={adSlot}
+      style={`min-height:${minHeight};`}
+    >
+      <ins
+        class="adsbygoogle"
+        style="display:block;width:100%;"
+        data-ad-client="ca-pub-3564426383519521"
+        data-ad-slot={adSlot}
+        data-ad-format={format}
+        {...(layout && { 'data-ad-layout': layout })}
+        {...(responsive && { 'data-full-width-responsive': 'true' })}
+      ></ins>
+    </div>
+  </aside>
 )}
 
-<script is:inline>
-(function() {
-  function hasAdConsent() {
-    try {
-      var consent = JSON.parse(localStorage.getItem('cookie-consent'));
-      return consent && consent.ads;
-    } catch(e) {
-      return false;
+<script>
+  type ConsentState = { analytics?: boolean; ads?: boolean } | null;
+
+  declare global {
+    interface Window {
+      adsbygoogle?: unknown[];
+      __oozoofrogConsent?: ConsentState;
+      __oozoofrogAdInitBound?: boolean;
     }
   }
 
-  function loadAds() {
-    var containers = document.querySelectorAll('.ad-container');
-    containers.forEach(function(container) {
-      if (container.dataset.adLoaded) return;
-      container.style.display = '';
-      container.dataset.adLoaded = 'true';
-      try {
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      } catch(e) {}
+  function readConsent(): ConsentState {
+    if (window.__oozoofrogConsent !== undefined) {
+      return window.__oozoofrogConsent;
+    }
+    try {
+      const raw = localStorage.getItem('cookie-consent');
+      return raw ? (JSON.parse(raw) as ConsentState) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function isAdAllowed(): boolean {
+    const consent = readConsent();
+    // Honor explicit opt-out ("모두 거부" / ads: false).
+    // Before a visitor interacts with the banner, Google Consent Mode v2 default
+    // (`ad_storage: denied` in Analytics.astro) governs cookieless/limited serving.
+    return !(consent && consent.ads === false);
+  }
+
+  function pushContainer(container: HTMLElement) {
+    if (!isAdAllowed()) return;
+    if (container.dataset.adPushed === 'true') return;
+    const ins = container.querySelector<HTMLElement>('ins.adsbygoogle');
+    if (!ins) return;
+    if (ins.dataset.adsbygoogleStatus === 'done') {
+      container.dataset.adPushed = 'true';
+      return;
+    }
+    const width = container.getBoundingClientRect().width;
+    if (width <= 0) return;
+
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      container.dataset.adPushed = 'true';
+    } catch (err) {
+      console.warn('[AdUnit] adsbygoogle push failed', container.dataset.adSlot, width, err);
+    }
+  }
+
+  function syncAdUnits() {
+    const allowed = isAdAllowed();
+    const wrappers = document.querySelectorAll<HTMLElement>('[data-ad-slot-wrapper]');
+
+    wrappers.forEach((wrapper) => {
+      wrapper.hidden = !allowed;
+      if (!allowed) return;
+
+      const container = wrapper.querySelector<HTMLElement>('.ad-container');
+      if (!container || container.dataset.adPushed === 'true') return;
+
+      const tryPush = () => {
+        if (container.getBoundingClientRect().width > 0) {
+          pushContainer(container);
+        }
+      };
+
+      if (container.getBoundingClientRect().width > 0) {
+        tryPush();
+      } else if (typeof ResizeObserver === 'function' && container.dataset.adObserved !== 'true') {
+        container.dataset.adObserved = 'true';
+        const ro = new ResizeObserver(() => {
+          if (container.dataset.adPushed === 'true' || !isAdAllowed()) {
+            ro.disconnect();
+            return;
+          }
+          if (container.getBoundingClientRect().width > 0) {
+            pushContainer(container);
+            ro.disconnect();
+          }
+        });
+        ro.observe(container);
+      }
     });
   }
 
-  if (hasAdConsent()) {
-    loadAds();
-  }
-
-  window.addEventListener('cookie-consent-updated', function(e) {
-    if (e.detail && e.detail.ads) {
-      loadAds();
+  if (!window.__oozoofrogAdInitBound) {
+    window.__oozoofrogAdInitBound = true;
+    window.addEventListener('cookie-consent-updated', () => {
+      syncAdUnits();
+    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncAdUnits, { once: true });
     } else {
-      document.querySelectorAll('.ad-container').forEach(function(c) {
-        c.style.display = 'none';
-      });
+      syncAdUnits();
     }
-  });
-})();
+  } else {
+    syncAdUnits();
+  }
 </script>
 
 <style>
-  .ad-container {
-    margin: 2rem 0;
-    min-height: 100px;
+  .ad-slot {
+    width: 100%;
+    min-width: 0;
+    margin: 2rem auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--surface-border, #c7bdad) 70%, transparent);
+  }
+
+  .ad-slot[hidden] {
+    display: none;
+  }
+
+  .ad-slot-label {
+    margin: 0 0 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--muted, #555951);
     text-align: center;
+  }
+
+  .ad-container {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    overflow: hidden;
   }
 </style>

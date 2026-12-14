@@ -10,7 +10,10 @@
     "lint:comic": "node scripts/lint-comic.mjs",
     "test:comic-lint": "node --test scripts/lint-comic.test.mjs",
     "lint:voice": "node scripts/lint-voice.mjs",
-    "test:voice-lint": "node --test scripts/lint-voice.test.mjs"
+    "test:voice-lint": "node --test scripts/lint-voice.test.mjs",
+    "build:wasm": "zig build-exe wasm/globe-engine/src/main.zig -target wasm32-freestanding -O small -fno-entry -rdynamic -femit-bin=public/streams/globe-engine.wasm",
+    "bake:earth": "node scripts/bake-earth.mjs",
+    "test:globe": "node --test scripts/globe-engine.test.mjs"
   },
   "repository": {
     "type": "git",

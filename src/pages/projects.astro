@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdUnit from '../components/AdUnit.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
 ---
@@ -11,6 +12,7 @@ import { projects } from '../data/projects';
       <ProjectCard {...project} />
     ))}
   </div>
+  <AdUnit adSlot="7941837952" format="auto" />
 </BaseLayout>
 
 <style>

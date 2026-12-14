@@ -2,6 +2,7 @@
 interface Props {
   fullWidth?: boolean;
   liveSky?: boolean;
+  immersive?: boolean;
   title?: string;
   description?: string;
   canonical?: string;
@@ -16,6 +17,7 @@ interface Props {
 const {
   fullWidth = false,
   liveSky = false,
+  immersive = false,
   title = 'oozoofrog',
   description = 'Building iOS & macOS apps and open-source developer tools.',
   canonical,
@@ -64,6 +66,7 @@ import CookieConsent from '../components/CookieConsent.astro';
   <link rel="icon" href="/favicon.ico" />
   <Analytics />
   <AdSense />
+  <slot name="head" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={type} />
@@ -78,7 +81,7 @@ import CookieConsent from '../components/CookieConsent.astro';
   <meta name="twitter:image" content={ogImage} />
   {type === 'website' && <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />}
 </head>
-<body class:list={[{ "live-lunar-sky": liveSky }]}>
+<body class:list={[{ "live-lunar-sky": liveSky, observatory: immersive }]}>
   <a class="skip" href="#main-content">{lang.startsWith('ko') ? '본문으로 이동' : 'Skip to content'}</a>
   <Header lang={lang} />
   <main id="main-content" tabindex="-1" class:list={[{wrapper: !fullWidth}]}>

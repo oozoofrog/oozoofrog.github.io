@@ -20,7 +20,7 @@ body {
   background-color: var(--paper);
   color: var(--ink);
 }
-body:not(.live-lunar-sky)::before {
+body:not(.live-lunar-sky):not(.observatory)::before {
   content: "";
   pointer-events: none;
   position: fixed;
@@ -30,11 +30,11 @@ body:not(.live-lunar-sky)::before {
   mask-image: linear-gradient(90deg, #0004, #0001 24%, #0002 66%, #0003 84%, #0008);
 }
 @media (max-width: 720px) {
-  body:not(.live-lunar-sky)::before {
+  body:not(.live-lunar-sky):not(.observatory)::before {
     background-position: 73% center;
     mask-image: linear-gradient(90deg, #0001, #0002 70%, #0003);
   }
 }
 @media print, (forced-colors: active) {
-  body:not(.live-lunar-sky)::before { display: none; }
+  body:not(.live-lunar-sky):not(.observatory)::before { display: none; }
 }

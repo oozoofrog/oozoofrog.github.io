@@ -1,0 +1,1006 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdUnit from '../../components/AdUnit.astro';
+import {
+  CONTINENTS,
+  CONTINENT_LABELS,
+  HABITATS,
+  HABITAT_GLYPHS,
+  HABITAT_LABELS,
+  STREAMS,
+} from '../../data/streams';
+
+const firstStream = STREAMS[0];
+---
+
+<BaseLayout
+  fullWidth
+  immersive
+  title="Streams · 실시간 야생 관측소 · 우주개구리"
+  description="WebGL2와 WebAssembly로 구현한 3D 지구본 위에서 전 세계 6대륙 25곳의 무료 야생 라이브 카메라를 실시간 태양광과 현지 시각과 함께 관측합니다."
+>
+  <Fragment slot="head">
+    <link rel="preload" href="/streams/globe-engine.wasm?v=1" as="fetch" crossorigin />
+    <link rel="preload" href="/streams/earth-sdf-2048.webp" as="image" />
+  </Fragment>
+
+  <section class="observatory-shell" aria-label="실시간 야생 관측소">
+    <!-- Left / Primary: Dark Observatory Window cut into the paper journal -->
+    <div id="globe-stage" class="globe-stage" aria-label="3D 야생 관측 지구본">
+      <div id="globe-canvas-host" class="globe-canvas-host" aria-hidden="true"></div>
+      <div id="globe-markers" class="globe-markers" role="group" aria-label="전 세계 야생 관측소 핀"></div>
+
+      <div class="stage-hud-top">
+        <div class="hud-title-block">
+          <p class="hud-eyebrow">LIVE FIELD OBSERVATORY · <span id="engine-badge">WebGL2 · WASM</span></p>
+          <h1>실시간 야생 관측소</h1>
+          <p id="hud-clock" class="hud-clock">UTC 계산 중…</p>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-reset" type="button" class="hud-btn" title="태양이 비추는 낮 지역으로 지구본 초기화">
+            태양 정면
+          </button>
+          <button id="btn-spin" type="button" class="hud-btn" aria-pressed="false">
+            자전 멈춤
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-hud-bottom" role="toolbar" aria-label="관측소 필터">
+        <button type="button" class="stage-chip" data-filter-kind="daylight" aria-pressed="false">
+          <span class="chip-sun" aria-hidden="true">☀</span>
+          낮 <strong id="daylight-count">25</strong>
+        </button>
+        <button type="button" class="stage-chip" data-filter-kind="favorites" aria-pressed="false">
+          ★ 즐겨찾기
+        </button>
+        {CONTINENTS.map((c) => (
+          <button type="button" class="stage-chip" data-filter-kind="continent" data-filter-value={c.key} aria-pressed="false">
+            {c.label}
+          </button>
+        ))}
+        <button type="button" class="stage-chip stage-chip-reset" data-filter-kind="reset">
+          초기화
+        </button>
+      </div>
+
+      <p class="webgl-fallback-note">
+        현재 브라우저에서는 WebGL2 지구본을 표시할 수 없습니다. 오른쪽 관측소 목록에서 25개 야생 라이브를 바로 시청하실 수 있습니다.
+      </p>
+    </div>
+
+    <!-- Right / Field Ledger (warm paper surface) -->
+    <aside class="field-ledger" aria-label="관측 일지 및 라이브 플레이어">
+      <div class="player-frame">
+        <div id="yt-player-mount" class="yt-player-host"></div>
+        <button id="player-poster" type="button" class="player-poster" aria-label="선택된 야생 라이브 재생 시작">
+          <img
+            id="player-poster-img"
+            src={`https://i.ytimg.com/vi/${firstStream.source.videoID}/hqdefault.jpg`}
+            alt={`${firstStream.title} 미리보기`}
+            loading="eager"
+          />
+          <span class="poster-scrim" aria-hidden="true"></span>
+          <span class="poster-play">
+            <span class="play-triangle" aria-hidden="true">▶</span>
+            <span>실시간 라이브 재생</span>
+          </span>
+        </button>
+      </div>
+      <div id="player-status" class="player-status" hidden>
+        <span id="player-status-text"></span>
+        <a id="player-fallback-link" href={firstStream.source.watchURL} target="_blank" rel="noopener noreferrer">
+          YouTube에서 직접 보기 ↗
+        </a>
+      </div>
+
+      <div class="station-note">
+        <div class="station-note-head">
+          <h2 id="selected-title">{firstStream.title}</h2>
+          <a
+            id="selected-youtube"
+            class="youtube-link"
+            href={firstStream.source.watchURL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            YouTube ↗
+          </a>
+        </div>
+        <p id="selected-meta" class="station-meta">{firstStream.locationName}</p>
+        <p id="selected-species" class="station-species">
+          {HABITAT_LABELS[firstStream.habitat]} · {firstStream.species.join(' · ')} · {firstStream.providerName}
+        </p>
+
+        <div class="station-controls">
+          <button id="btn-prev" type="button" class="ledger-btn" title="이전 경도 관측소 (←)">← 이전</button>
+          <button id="btn-random" type="button" class="ledger-btn ledger-btn-accent" title="무작위 야생 관측소 (R)">무작위</button>
+          <button id="btn-next" type="button" class="ledger-btn" title="다음 경도 관측소 (→)">다음 →</button>
+          <button id="btn-fav" type="button" class="ledger-btn" aria-pressed="false" title="즐겨찾기 (F)">☆ 즐겨찾기</button>
+        </div>
+      </div>
+
+      <div class="ledger-directory-head">
+        <label class="ledger-search">
+          <span class="sr-only">관측소 검색</span>
+          <input id="station-search" type="search" placeholder="동물, 지역, 서식지 검색 (/)" autocomplete="off" />
+        </label>
+        <div class="habitat-rail" role="group" aria-label="서식지 필터">
+          {HABITATS.map((h) => (
+            <button type="button" class="habitat-pill" data-filter-kind="habitat" data-filter-value={h.key} aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={h.glyphPath} />
+              </svg>
+              <span>{h.label}</span>
+            </button>
+          ))}
+        </div>
+        <p id="filter-count" class="filter-count">{STREAMS.length} / {STREAMS.length} 관측소</p>
+      </div>
+
+      <ul id="station-list" class="station-list">
+        {STREAMS.map((stream) => (
+          <li>
+            <button type="button" class="station-row" data-stream-id={stream.id} aria-current="false">
+              <span class="row-glyph" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={HABITAT_GLYPHS[stream.habitat]} />
+                </svg>
+              </span>
+              <span class="row-body">
+                <span class="row-title">{stream.title}</span>
+                <span class="row-sub">
+                  {CONTINENT_LABELS[stream.continent]} · {stream.locationName}
+                </span>
+              </span>
+              <span class="row-right">
+                <span class="phase-dot" data-phase-dot data-phase="3" aria-hidden="true"></span>
+                <span class="row-time" data-local-time>--:--</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p id="station-empty" class="station-empty" hidden>조건에 맞는 야생 관측소가 없습니다. 필터를 초기화해 보세요.</p>
+    </aside>
+  </section>
+
+  <!-- Dedicated AdSense slot in normal page flow, strictly separated from the player and globe -->
+  <div class="streams-ad-band">
+    <AdUnit adSlot="7941837952" format="auto" minHeight="250px" />
+  </div>
+
+  <!-- Original Korean editorial field notes (합니다체) -->
+  <section class="field-notes" aria-labelledby="field-notes-title">
+    <div class="field-notes-inner">
+      <header class="notes-header">
+        <p class="notes-eyebrow">FIELD JOURNAL NOTES</p>
+        <h2 id="field-notes-title">관측 노트: 지구본 위 야생 라이브 읽는 법</h2>
+        <p class="notes-lead">
+          전 세계 6대륙 25곳의 공개 야생 카메라를 한 장의 지도 위에 올렸습니다. 카메라마다 현지 시각과 태양 고도를 실시간으로 계산하여, 지금 해가 떠 있는 서식지부터 바로 찾아볼 수 있도록 구성했습니다.
+        </p>
+      </header>
+
+      <div class="notes-grid">
+        <article class="note-card">
+          <h3>태양 경계선과 황금 시간대</h3>
+          <p>
+            지구본을 가로지르는 얇은 금빛 띠는 현재 태양 고도가 0도 부근인 해돋이와 해넘이 경계선입니다. 아프리카 나미브 사막과 에토샤 물웅덩이는 현지 일출 직후와 해 질 녘에 오릭스, 코끼리, 기린이 물을 마시러 가장 자주 모여듭니다.
+          </p>
+        </article>
+
+        <article class="note-card">
+          <h3>6대륙 추천 관측 시간</h3>
+          <p>
+            한국 시각 오전에는 북아메리카와 남아메리카의 열대우림·해안 카메라가 낮 시간대에 들어옵니다. 오후에는 유럽 숲과 아프리카 사바나가 밝아지고, 저녁 무렵에는 오세아니아의 로열 알바트로스와 오아마루 펭귄 서식지를 관측하기 좋습니다.
+          </p>
+        </article>
+
+        <article class="note-card">
+          <h3>웹 기술과 출처 안내</h3>
+          <p>
+            태양 천문 계산, 3차원 구면 투영, 겹침 클러스터링, 카메라 스프링 물리 연산은 Zig로 컴파일한 WebAssembly 엔진이 처리하고, 해안선과 수심 등고선은 오프라인 서명 거리 필드 텍스처로 WebGL2 셰이더에서 직접 그립니다. 모든 영상은 각 보존 단체와 방송 주체가 공개한 공식 YouTube 라이브를 그대로 연결합니다.
+          </p>
+        </article>
+      </div>
+
+      <footer class="notes-footer">
+        <p class="shortcuts-hint">
+          단축키: <kbd>/</kbd> 검색 · <kbd>←</kbd><kbd>→</kbd> 동서 이동 · <kbd>R</kbd> 무작위 · <kbd>D</kbd> 낮 필터 · <kbd>F</kbd> 즐겨찾기 · <kbd>Esc</kbd> 정지
+        </p>
+        <div class="notes-links">
+          <a href="/streams/privacy/ko/">개인정보처리방침</a>
+          <a href="/streams/support/ko/">지원 및 출처 안내</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script id="streams-data" type="application/json" set:html={JSON.stringify(STREAMS)} />
+</BaseLayout>
+
+<script>
+  import { mountObservatory } from '../../graphics/streams/observatory';
+  void mountObservatory();
+</script>
+
+<style>
+  .observatory-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 410px;
+    height: min(calc(100dvh - 68px), 860px);
+    min-height: 620px;
+    border-top: 1px solid var(--surface-border);
+    border-bottom: 1px solid var(--surface-border);
+    background: var(--paper);
+  }
+
+  /* Dark Observation Window cut into the paper journal */
+  .globe-stage {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 46% 48%, #1e2827 0%, #141a1a 62%, #0e1313 100%);
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .globe-stage.is-dragging {
+    cursor: grabbing;
+  }
+
+  .globe-canvas-host {
+    position: absolute;
+    inset: 0;
+  }
+
+  .globe-canvas-host :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .globe-markers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .globe-markers :global(.globe-marker) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: -14px 0 0 -14px;
+    padding: 4px 8px 4px 6px;
+    min-width: 28px;
+    min-height: 28px;
+    border: 0;
+    background: transparent;
+    color: #f4efe3;
+    font: 600 0.74rem/1.1 var(--reading-font, sans-serif);
+    cursor: pointer;
+    will-change: transform;
+    transition: opacity 180ms ease;
+  }
+
+  .globe-markers :global(.globe-marker[hidden]) {
+    display: none;
+  }
+
+  .globe-markers :global(.marker-dot) {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    flex: none;
+    border: 1.5px solid #f4efe3;
+    background: transparent;
+    box-shadow: 0 0 0 2px rgb(15 20 20 / 0.55);
+    transition: transform 160ms ease, background-color 180ms ease;
+  }
+
+  .globe-markers :global(.globe-marker[data-phase="3"] .marker-dot) {
+    background: #c8e899;
+    border-color: #172318;
+  }
+
+  .globe-markers :global(.globe-marker[data-phase="2"] .marker-dot) {
+    background: #e5a94c;
+    border-color: #24190a;
+  }
+
+  .globe-markers :global(.globe-marker[data-phase="1"] .marker-dot) {
+    background: #9c7954;
+    border-color: #f4efe3;
+  }
+
+  .globe-markers :global(.globe-marker.is-selected .marker-dot) {
+    transform: scale(1.45);
+    box-shadow: 0 0 0 3px #f8f3e9, 0 0 12px rgb(200 232 153 / 0.7);
+  }
+
+  .globe-markers :global(.marker-label) {
+    display: none;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: rgb(18 24 24 / 0.84);
+    border: 1px solid rgb(233 223 201 / 0.28);
+    color: #f8f3e9;
+    white-space: nowrap;
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .globe-markers :global(.globe-marker.show-label .marker-label),
+  .globe-markers :global(.globe-marker:hover .marker-label),
+  .globe-markers :global(.globe-marker:focus-visible .marker-label) {
+    display: inline-block;
+  }
+
+  .globe-markers :global(.marker-cluster) {
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: #24486a;
+    color: #f8f3e9;
+    font: 700 0.68rem/1 var(--mono-font, monospace);
+    border: 1px solid rgb(248 243 233 / 0.5);
+  }
+
+  .globe-markers :global(.globe-marker:focus-visible) {
+    outline: 2px solid #e5a94c;
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+
+  .stage-hud-top {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    pointer-events: none;
+  }
+
+  .hud-title-block {
+    pointer-events: auto;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgb(18 24 24 / 0.72);
+    border: 1px solid rgb(233 223 201 / 0.18);
+    backdrop-filter: blur(8px);
+    color: #f8f3e9;
+  }
+
+  .hud-eyebrow {
+    margin: 0;
+    font: 600 0.68rem/1.2 var(--mono-font, monospace);
+    letter-spacing: 0.1em;
+    color: #b8ceb2;
+  }
+
+  .hud-title-block h1 {
+    margin: 2px 0 3px;
+    font: 700 clamp(1.35rem, 2.2vw, 1.75rem)/1.15 var(--journal-font);
+    color: #f8f3e9;
+  }
+
+  .hud-clock {
+    margin: 0;
+    font: 500 0.76rem/1.3 var(--mono-font, monospace);
+    font-variant-numeric: tabular-nums;
+    color: rgb(233 223 201 / 0.84);
+  }
+
+  .hud-actions {
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .hud-btn {
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgb(233 223 201 / 0.25);
+    background: rgb(18 24 24 / 0.76);
+    color: #f8f3e9;
+    font: 600 0.78rem/1 var(--reading-font, sans-serif);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+
+  .hud-btn:hover {
+    border-color: #c8e899;
+  }
+
+  .hud-btn[aria-pressed="true"] {
+    background: #24486a;
+    border-color: #b8ceb2;
+  }
+
+  .stage-hud-bottom {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 7px;
+    padding: 4px 2px;
+    scrollbar-width: none;
+  }
+
+  .stage-hud-bottom::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stage-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgb(233 223 201 / 0.24);
+    background: rgb(18 24 24 / 0.78);
+    color: #f4efe3;
+    font: 600 0.78rem/1 var(--reading-font, sans-serif);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-chip:hover {
+    border-color: rgb(200 232 153 / 0.7);
+  }
+
+  .stage-chip[aria-pressed="true"] {
+    background: #c8e899;
+    border-color: #c8e899;
+    color: #162117;
+  }
+
+  .stage-chip-reset {
+    color: #d6c9ad;
+  }
+
+  .chip-sun {
+    color: #e5a94c;
+  }
+
+  .stage-chip[aria-pressed="true"] .chip-sun {
+    color: #162117;
+  }
+
+  .webgl-fallback-note {
+    display: none;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    padding: 24px;
+    max-width: 340px;
+    height: fit-content;
+    text-align: center;
+    color: #e9dfc9;
+    font: 500 0.92rem/1.6 var(--reading-font, sans-serif);
+  }
+
+  .globe-stage.no-webgl .webgl-fallback-note {
+    display: block;
+  }
+
+  /* Warm Paper Field Ledger */
+  .field-ledger {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface-bg);
+    border-left: 1px solid var(--surface-border);
+    font-family: var(--reading-font, sans-serif);
+  }
+
+  .player-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #121717;
+    flex: none;
+    overflow: hidden;
+  }
+
+  .yt-player-host,
+  .yt-player-host :global(iframe),
+  .yt-player-host :global(.yt-player-mount) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .player-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: #121717;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .player-poster[hidden] {
+    display: none;
+  }
+
+  .player-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .poster-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(14 19 19 / 0.15), rgb(14 19 19 / 0.7));
+  }
+
+  .poster-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgb(248 243 233 / 0.94);
+    color: #17201f;
+    font: 700 0.88rem/1 var(--reading-font, sans-serif);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  }
+
+  .play-triangle {
+    font-size: 0.78rem;
+  }
+
+  .player-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #1b2221;
+    color: #f4eee1;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--surface-border);
+    flex: none;
+  }
+
+  .player-status[hidden] {
+    display: none;
+  }
+
+  .player-status a {
+    flex: none;
+    color: #c8e899;
+    font-weight: 600;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  .station-note {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--surface-border);
+    flex: none;
+  }
+
+  .station-note-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .station-note h2 {
+    margin: 0;
+    font: 700 1.28rem/1.2 var(--journal-font);
+    color: var(--ink);
+  }
+
+  .youtube-link {
+    flex: none;
+    font: 600 0.78rem/1 var(--reading-font, sans-serif);
+    color: var(--frog-green);
+    text-decoration: none;
+  }
+
+  .youtube-link:hover {
+    text-decoration: underline;
+  }
+
+  .station-meta {
+    margin: 4px 0 2px;
+    font: 500 0.78rem/1.35 var(--mono-font, monospace);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .station-species {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .station-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .ledger-btn {
+    padding: 7px 6px;
+    min-height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--surface-border);
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 0.78rem/1 var(--reading-font, sans-serif);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ledger-btn:hover {
+    border-color: var(--frog-green);
+  }
+
+  .ledger-btn-accent {
+    background: var(--frog-green);
+    border-color: var(--frog-green);
+    color: #f8f3e9;
+  }
+
+  .ledger-btn[aria-pressed="true"] {
+    background: #976821;
+    border-color: #976821;
+    color: #fff;
+  }
+
+  .ledger-directory-head {
+    padding: 10px 14px 8px;
+    border-bottom: 1px solid color-mix(in srgb, var(--surface-border) 70%, transparent);
+    flex: none;
+  }
+
+  .ledger-search input {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--surface-border);
+    background: #fffdf8;
+    color: var(--ink);
+    font: 500 0.85rem/1.2 var(--reading-font, sans-serif);
+  }
+
+  .ledger-search input:focus {
+    outline: 2px solid #ab5727;
+    outline-offset: 1px;
+  }
+
+  .habitat-rail {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 8px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .habitat-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .habitat-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--surface-border);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .habitat-pill[aria-pressed="true"] {
+    background: var(--frog-green);
+    border-color: var(--frog-green);
+    color: #f8f3e9;
+  }
+
+  .filter-count {
+    margin: 7px 0 0;
+    font: 500 0.74rem/1 var(--mono-font, monospace);
+    color: var(--muted);
+  }
+
+  .station-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .station-list li[hidden] {
+    display: none;
+  }
+
+  .station-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--surface-border) 55%, transparent);
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .station-row:hover {
+    background: rgb(36 72 106 / 0.06);
+  }
+
+  .station-row.is-active {
+    background: rgb(36 72 106 / 0.13);
+  }
+
+  .row-glyph {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--paper);
+    border: 1px solid var(--surface-border);
+    color: var(--frog-green);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .row-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .row-title {
+    font-size: 0.86rem;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .row-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .row-right {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font: 500 0.72rem/1 var(--mono-font, monospace);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .phase-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #555951;
+  }
+
+  .phase-dot[data-phase="3"] {
+    background: #4e8c45;
+  }
+
+  .phase-dot[data-phase="2"] {
+    background: #c78122;
+  }
+
+  .phase-dot[data-phase="1"] {
+    background: #8f6440;
+  }
+
+  .station-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  /* Dedicated AdSense Band — strictly outside stage, player, and interactive controls */
+  .streams-ad-band {
+    max-width: 970px;
+    margin: 48px auto 12px;
+    padding: 0 20px;
+  }
+
+  /* Original Field Journal Notes */
+  .field-notes {
+    max-width: 1080px;
+    margin: 28px auto 64px;
+    padding: 0 20px;
+    font-family: var(--reading-font, sans-serif);
+  }
+
+  .field-notes-inner {
+    padding: clamp(24px, 4vw, 44px);
+    background: var(--surface-bg);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+  }
+
+  .notes-eyebrow {
+    margin: 0 0 6px;
+    font: 600 0.72rem/1 var(--mono-font, monospace);
+    letter-spacing: 0.12em;
+    color: var(--frog-green);
+  }
+
+  .notes-header h2 {
+    margin: 0 0 10px;
+    font: 700 clamp(1.45rem, 2.5vw, 1.9rem)/1.2 var(--journal-font);
+    color: var(--ink);
+  }
+
+  .notes-lead {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 72ch;
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .note-card {
+    padding: 18px;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid color-mix(in srgb, var(--surface-border) 75%, transparent);
+  }
+
+  .note-card h3 {
+    margin: 0 0 8px;
+    font: 700 1.15rem/1.25 var(--journal-font);
+    color: var(--ink);
+  }
+
+  .note-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.68;
+    color: var(--ink);
+  }
+
+  .notes-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--surface-border);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .shortcuts-hint {
+    margin: 0;
+  }
+
+  .shortcuts-hint kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--surface-border);
+    background: var(--paper);
+    font: 600 0.74rem/1 var(--mono-font, monospace);
+    color: var(--ink);
+  }
+
+  .notes-links {
+    display: flex;
+    gap: 16px;
+  }
+
+  .notes-links a {
+    color: var(--frog-green);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .notes-links a:hover {
+    text-decoration: underline;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* Mobile responsive layout: reserved 16:9 player -> interactive 54svh globe -> ledger list */
+  @media (max-width: 1079px) {
+    .observatory-shell {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: 0;
+    }
+
+    .globe-stage {
+      order: 2;
+      height: 54svh;
+      min-height: 360px;
+      max-height: 520px;
+    }
+
+    .field-ledger {
+      order: 1;
+      border-left: 0;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .station-list {
+      max-height: 360px;
+    }
+
+    .notes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

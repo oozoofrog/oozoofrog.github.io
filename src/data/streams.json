@@ -1,0 +1,689 @@
+[
+  {
+    "id": "namib-desert-waterhole",
+    "title": "나미브 사막의 물웅덩이",
+    "subtitle": "Namib Desert Waterhole",
+    "locationName": "나미비아 나미브 사막",
+    "countryCode": "NA",
+    "continent": "africa",
+    "habitat": "desert",
+    "coordinate": {
+      "latitude": -24.28,
+      "longitude": 15.83
+    },
+    "timeZoneIdentifier": "Africa/Windhoek",
+    "species": [
+      "오릭스",
+      "타조",
+      "스프링복",
+      "점박이하이에나"
+    ],
+    "providerName": "NamibiaCam",
+    "source": {
+      "videoID": "ydYDqZQpim8",
+      "channelID": "UC9X6gGKDv2yhMoofoeS7-Gg",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=ydYDqZQpim8"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "etosha-okaukuejo-waterhole",
+    "title": "오카우쿠에요의 코끼리와 코뿔소",
+    "subtitle": "Okaukuejo Waterhole",
+    "locationName": "나미비아 에토샤 국립공원",
+    "countryCode": "NA",
+    "continent": "africa",
+    "habitat": "savanna",
+    "coordinate": {
+      "latitude": -19.18,
+      "longitude": 15.92
+    },
+    "timeZoneIdentifier": "Africa/Windhoek",
+    "species": [
+      "아프리카코끼리",
+      "검은코뿔소",
+      "기린",
+      "얼룩말"
+    ],
+    "providerName": "Namibia Wildlife Resorts",
+    "source": {
+      "videoID": "JMMoRwYo5kE",
+      "channelID": "UCfn4vrrgKXCCg3rxxLRGOvg",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=JMMoRwYo5kE"
+    },
+    "cameraDistanceMeters": 1000000
+  },
+  {
+    "id": "tarangire-conservancy",
+    "title": "타랑기레 초원의 코끼리 떼",
+    "subtitle": "Tarangire Conservancy",
+    "locationName": "탄자니아 타랑기레 보호구역",
+    "countryCode": "TZ",
+    "continent": "africa",
+    "habitat": "savanna",
+    "coordinate": {
+      "latitude": -3.83,
+      "longitude": 36.0
+    },
+    "timeZoneIdentifier": "Africa/Dar_es_Salaam",
+    "species": [
+      "아프리카코끼리",
+      "마사이기린",
+      "얼룩말",
+      "누"
+    ],
+    "providerName": "Africam",
+    "source": {
+      "videoID": "EbdnE0I_Aoo",
+      "channelID": "UCuoNAKa3P0QR1Lw9QdpmoVg",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=EbdnE0I_Aoo"
+    },
+    "cameraDistanceMeters": 1200000
+  },
+  {
+    "id": "kenya-ol-donyo-lodge",
+    "title": "올 도뇨 로지 앞 물가",
+    "subtitle": "Ol Donyo Lodge Waterhole",
+    "locationName": "케냐 치울루 구릉",
+    "countryCode": "KE",
+    "continent": "africa",
+    "habitat": "savanna",
+    "coordinate": {
+      "latitude": -2.52,
+      "longitude": 37.77
+    },
+    "timeZoneIdentifier": "Africa/Nairobi",
+    "species": [
+      "아프리카코끼리",
+      "아프리카물소",
+      "얼룩말",
+      "사자"
+    ],
+    "providerName": "Africam",
+    "source": {
+      "videoID": "XsOU8JnEpNM",
+      "channelID": "UCuoNAKa3P0QR1Lw9QdpmoVg",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=XsOU8JnEpNM"
+    },
+    "cameraDistanceMeters": 1000000
+  },
+  {
+    "id": "south-africa-djuma-waterhole",
+    "title": "주마 물가를 찾는 표범",
+    "subtitle": "Djuma Waterhole",
+    "locationName": "남아프리카공화국 사비샌드 보호구역",
+    "countryCode": "ZA",
+    "continent": "africa",
+    "habitat": "savanna",
+    "coordinate": {
+      "latitude": -24.71,
+      "longitude": 31.49
+    },
+    "timeZoneIdentifier": "Africa/Johannesburg",
+    "species": [
+      "표범",
+      "임팔라",
+      "아프리카코끼리",
+      "점박이하이에나"
+    ],
+    "providerName": "Djuma Cam",
+    "source": {
+      "videoID": "4xaPISwTpJ8",
+      "channelID": "UCWh93l9snW90iP2ybPHikAg",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=4xaPISwTpJ8"
+    },
+    "cameraDistanceMeters": 1100000
+  },
+  {
+    "id": "south-africa-black-eagle",
+    "title": "절벽 위 검은수리 둥지",
+    "subtitle": "Verreaux’s Eagle Nest",
+    "locationName": "남아프리카공화국 루드포르트",
+    "countryCode": "ZA",
+    "continent": "africa",
+    "habitat": "mountain",
+    "coordinate": {
+      "latitude": -25.85,
+      "longitude": 27.67
+    },
+    "timeZoneIdentifier": "Africa/Johannesburg",
+    "species": [
+      "검은수리",
+      "바위너구리",
+      "흰목까마귀"
+    ],
+    "providerName": "Explore.org / Africam",
+    "source": {
+      "videoID": "_xhLV-TJpd8",
+      "channelID": "UC8NnosPOvXnm0O1u5YnLQiw",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=_xhLV-TJpd8"
+    },
+    "cameraDistanceMeters": 700000
+  },
+  {
+    "id": "denmark-forest-wildlife",
+    "title": "윌란반도 숲속의 노루",
+    "subtitle": "Danish Forest Wildlife",
+    "locationName": "덴마크 윌란반도 실케보르",
+    "countryCode": "DK",
+    "continent": "europe",
+    "habitat": "forest",
+    "coordinate": {
+      "latitude": 56.16,
+      "longitude": 9.55
+    },
+    "timeZoneIdentifier": "Europe/Copenhagen",
+    "species": [
+      "유럽노루",
+      "붉은여우",
+      "유럽오소리",
+      "붉은청설모"
+    ],
+    "providerName": "Nature Live Camera",
+    "source": {
+      "videoID": "F0GOOP82094",
+      "channelID": "UCRPhYF9rd5ov7DNKj99MNIg",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=F0GOOP82094"
+    },
+    "cameraDistanceMeters": 900000
+  },
+  {
+    "id": "netherlands-forest-owls",
+    "title": "네덜란드 숲속 올빼미",
+    "subtitle": "Owls of the Dutch Forest",
+    "locationName": "네덜란드 헬데를란트주",
+    "countryCode": "NL",
+    "continent": "europe",
+    "habitat": "forest",
+    "coordinate": {
+      "latitude": 52.1,
+      "longitude": 5.83
+    },
+    "timeZoneIdentifier": "Europe/Amsterdam",
+    "species": [
+      "유럽올빼미",
+      "오색딱따구리",
+      "박새",
+      "붉은청설모"
+    ],
+    "providerName": "Hans Natuurkanaal",
+    "source": {
+      "videoID": "gf2w9H3urlw",
+      "channelID": "UCyC-ZovqS5MD-A9Iz0f8RAw",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=gf2w9H3urlw"
+    },
+    "cameraDistanceMeters": 800000
+  },
+  {
+    "id": "wolong-gengda-panda",
+    "title": "워룽 대나무숲의 판다",
+    "subtitle": "Wolong Gengda Panda Center",
+    "locationName": "중국 쓰촨성 워룽 겅다",
+    "countryCode": "CN",
+    "continent": "asia",
+    "habitat": "mountain",
+    "coordinate": {
+      "latitude": 31.08,
+      "longitude": 103.26
+    },
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "species": [
+      "자이언트판다",
+      "레서판다",
+      "황금들창코원숭이"
+    ],
+    "providerName": "Explore.org",
+    "source": {
+      "videoID": "BsZEOvS3qTM",
+      "channelID": "UCQI1rdPytw4jDAjwqXVSgfA",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=BsZEOvS3qTM"
+    },
+    "cameraDistanceMeters": 750000
+  },
+  {
+    "id": "chengdu-giant-panda",
+    "title": "청두 자이언트판다의 하루",
+    "subtitle": "Chengdu Giant Pandas",
+    "locationName": "중국 쓰촨성 청두",
+    "countryCode": "CN",
+    "continent": "asia",
+    "habitat": "forest",
+    "coordinate": {
+      "latitude": 30.73,
+      "longitude": 104.14
+    },
+    "timeZoneIdentifier": "Asia/Shanghai",
+    "species": [
+      "자이언트판다",
+      "레서판다",
+      "흑고니"
+    ],
+    "providerName": "iPanda",
+    "source": {
+      "videoID": "SUXPnIEpbn4",
+      "channelID": "UCtEgLf0_j1vJLz0aNEdO2SQ",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=SUXPnIEpbn4"
+    },
+    "cameraDistanceMeters": 600000
+  },
+  {
+    "id": "nz-royal-albatross",
+    "title": "오타고 절벽의 로열앨버트로스",
+    "subtitle": "Northern Royal Albatross",
+    "locationName": "뉴질랜드 오타고반도 타이아로아곶",
+    "countryCode": "NZ",
+    "continent": "oceania",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": -45.77,
+      "longitude": 170.73
+    },
+    "timeZoneIdentifier": "Pacific/Auckland",
+    "species": [
+      "북방왕앨버트로스",
+      "붉은부리갈매기",
+      "뉴질랜드물개"
+    ],
+    "providerName": "Cornell Lab / NZ DOC",
+    "source": {
+      "videoID": "Mm_zVDDUeNA",
+      "channelID": "UCZXZQxS3d6NpR-eH_gdDwYA",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=Mm_zVDDUeNA"
+    },
+    "cameraDistanceMeters": 650000
+  },
+  {
+    "id": "nz-oamaru-penguins",
+    "title": "해 질 녘 돌아오는 쇠푸른펭귄",
+    "subtitle": "Ōamaru Little Blue Penguins",
+    "locationName": "뉴질랜드 오아마루 항구",
+    "countryCode": "NZ",
+    "continent": "oceania",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": -45.11,
+      "longitude": 170.98
+    },
+    "timeZoneIdentifier": "Pacific/Auckland",
+    "species": [
+      "쇠푸른펭귄",
+      "뉴질랜드물개",
+      "붉은부리갈매기"
+    ],
+    "providerName": "Ōamaru Penguins",
+    "source": {
+      "videoID": "7V_7mzwjZaE",
+      "channelID": "UCSlIi8WXERrJUce_les6V6w",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=7V_7mzwjZaE"
+    },
+    "cameraDistanceMeters": 600000
+  },
+  {
+    "id": "australia-peregrine-falcon",
+    "title": "오렌지의 송골매 둥지",
+    "subtitle": "Orange Peregrine Falcons",
+    "locationName": "호주 뉴사우스웨일스주 오렌지",
+    "countryCode": "AU",
+    "continent": "oceania",
+    "habitat": "mountain",
+    "coordinate": {
+      "latitude": -33.25,
+      "longitude": 149.12
+    },
+    "timeZoneIdentifier": "Australia/Sydney",
+    "species": [
+      "송골매",
+      "찌르레기",
+      "집비둘기"
+    ],
+    "providerName": "FalconCam Project",
+    "source": {
+      "videoID": "gnF7_gRHHMQ",
+      "channelID": "UCNMulUCdUibAMPnaR1e0kEw",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=gnF7_gRHHMQ"
+    },
+    "cameraDistanceMeters": 850000
+  },
+  {
+    "id": "argentina-patagonia-penguins",
+    "title": "파타고니아의 마젤란펭귄 마을",
+    "subtitle": "Patagonia Magellanic Penguins",
+    "locationName": "아르헨티나 추부트주 파타고니아 해안",
+    "countryCode": "AR",
+    "continent": "southAmerica",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": -45.1,
+      "longitude": -66.0
+    },
+    "timeZoneIdentifier": "America/Argentina/Buenos_Aires",
+    "species": [
+      "마젤란펭귄",
+      "남방갈매기",
+      "남아메리카바다사자"
+    ],
+    "providerName": "Explore.org / Rewilding Argentina",
+    "source": {
+      "videoID": "mrJ4JF2MovU",
+      "channelID": "UCQpqwndsfuLig9BRo88AD_g",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=mrJ4JF2MovU"
+    },
+    "cameraDistanceMeters": 1600000
+  },
+  {
+    "id": "ecuador-mindo-hummingbirds",
+    "title": "민도 안개숲의 벌새",
+    "subtitle": "Mindo Cloud Forest Hummingbirds",
+    "locationName": "에콰도르 민도",
+    "countryCode": "EC",
+    "continent": "southAmerica",
+    "habitat": "forest",
+    "coordinate": {
+      "latitude": -0.02,
+      "longitude": -78.75
+    },
+    "timeZoneIdentifier": "America/Guayaquil",
+    "species": [
+      "장화신은부채꼬리벌새",
+      "흰목자코뱅벌새",
+      "녹색왕관벌새"
+    ],
+    "providerName": "Hummingbird Spot",
+    "source": {
+      "videoID": "c3KfiiBTIvA",
+      "channelID": "UCK9WO9hqKmaAccZqCgeOw4w",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=c3KfiiBTIvA"
+    },
+    "cameraDistanceMeters": 700000
+  },
+  {
+    "id": "ecuador-sangay-amazon",
+    "title": "상가이 산자락의 아마존 우림",
+    "subtitle": "Sangay Amazon Rainforest",
+    "locationName": "에콰도르 상가이 국립공원",
+    "countryCode": "EC",
+    "continent": "southAmerica",
+    "habitat": "forest",
+    "coordinate": {
+      "latitude": -2.0,
+      "longitude": -78.1
+    },
+    "timeZoneIdentifier": "America/Guayaquil",
+    "species": [
+      "안경곰",
+      "퓨마",
+      "타이라",
+      "재규어"
+    ],
+    "providerName": "afarTV",
+    "source": {
+      "videoID": "EuFOOh2VQfc",
+      "channelID": "UCaG0IHN1RMOZ4-U3wDXAkwA",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=EuFOOh2VQfc"
+    },
+    "cameraDistanceMeters": 1300000
+  },
+  {
+    "id": "panama-canopy-lodge",
+    "title": "캐노피 로지의 열대 새들",
+    "subtitle": "Panama Canopy Lodge Bird Feeder",
+    "locationName": "파나마 엘바예데안톤",
+    "countryCode": "PA",
+    "continent": "northAmerica",
+    "habitat": "forest",
+    "coordinate": {
+      "latitude": 8.61,
+      "longitude": -80.13
+    },
+    "timeZoneIdentifier": "America/Panama",
+    "species": [
+      "푸른회색풍금조",
+      "바나나꿀새",
+      "밤색머리오로펜돌라"
+    ],
+    "providerName": "Cornell Lab",
+    "source": {
+      "videoID": "WtoxxHADnGk",
+      "channelID": "UCZXZQxS3d6NpR-eH_gdDwYA",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=WtoxxHADnGk"
+    },
+    "cameraDistanceMeters": 750000
+  },
+  {
+    "id": "costa-rica-scarlet-macaws",
+    "title": "코스타리카의 붉은금강앵무",
+    "subtitle": "Costa Rica Scarlet Macaws",
+    "locationName": "코스타리카 카르타고주",
+    "countryCode": "CR",
+    "continent": "northAmerica",
+    "habitat": "forest",
+    "coordinate": {
+      "latitude": 9.9,
+      "longitude": -83.68
+    },
+    "timeZoneIdentifier": "America/Costa_Rica",
+    "species": [
+      "붉은금강앵무",
+      "용골부리왕부리새",
+      "흰목꼬리감는원숭이"
+    ],
+    "providerName": "Explore.org",
+    "source": {
+      "videoID": "4V5rtm9Nrfo",
+      "channelID": "UCUK_FVvLqWdWFFjaqGkQYuA",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=4V5rtm9Nrfo"
+    },
+    "cameraDistanceMeters": 1000000
+  },
+  {
+    "id": "honduras-caribbean-reef",
+    "title": "카리브해 산호초 속으로",
+    "subtitle": "Caribbean Coral Reef",
+    "locationName": "온두라스 우틸라섬 인근",
+    "countryCode": "HN",
+    "continent": "northAmerica",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": 16.09,
+      "longitude": -86.93
+    },
+    "timeZoneIdentifier": "America/Tegucigalpa",
+    "species": [
+      "대서양파랑쥐치",
+      "여왕천사고기",
+      "대모거북"
+    ],
+    "providerName": "Explore Oceans",
+    "source": {
+      "videoID": "1zcIUk66HX4",
+      "channelID": "UCSyg9cb3Iq-NtlbxqNB9wGw",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=1zcIUk66HX4"
+    },
+    "cameraDistanceMeters": 850000
+  },
+  {
+    "id": "canada-churchill-tundra",
+    "title": "처칠 툰드라의 북극곰",
+    "subtitle": "Churchill Tundra Polar Bears",
+    "locationName": "캐나다 매니토바주 처칠",
+    "countryCode": "CA",
+    "continent": "northAmerica",
+    "habitat": "polar",
+    "coordinate": {
+      "latitude": 58.77,
+      "longitude": -94.17
+    },
+    "timeZoneIdentifier": "America/Winnipeg",
+    "species": [
+      "북극곰",
+      "북극여우",
+      "흰올빼미",
+      "순록"
+    ],
+    "providerName": "Explore.org",
+    "source": {
+      "videoID": "Bq0jBJ4GPQQ",
+      "channelID": "UCQI1rdPytw4jDAjwqXVSgfA",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=Bq0jBJ4GPQQ"
+    },
+    "cameraDistanceMeters": 1800000
+  },
+  {
+    "id": "canada-orcalab-whales",
+    "title": "오르카랩 앞바다의 범고래",
+    "subtitle": "OrcaLab Whale Watch",
+    "locationName": "캐나다 브리티시컬럼비아주 핸슨섬",
+    "countryCode": "CA",
+    "continent": "northAmerica",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": 50.56,
+      "longitude": -126.71
+    },
+    "timeZoneIdentifier": "America/Vancouver",
+    "species": [
+      "범고래",
+      "혹등고래",
+      "흰줄박이돌고래",
+      "큰바다사자"
+    ],
+    "providerName": "Explore.org / OrcaLab",
+    "source": {
+      "videoID": "hTOmWcmr2Tc",
+      "channelID": "UC5RV1g0fRYXfrt75hqvohKw",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=hTOmWcmr2Tc"
+    },
+    "cameraDistanceMeters": 1200000
+  },
+  {
+    "id": "canada-grasslands-bison",
+    "title": "그라스랜즈 초원의 들소 떼",
+    "subtitle": "Grasslands Bison",
+    "locationName": "캐나다 서스캐처원주 그라스랜즈 국립공원",
+    "countryCode": "CA",
+    "continent": "northAmerica",
+    "habitat": "savanna",
+    "coordinate": {
+      "latitude": 49.12,
+      "longitude": -107.43
+    },
+    "timeZoneIdentifier": "America/Regina",
+    "species": [
+      "아메리카들소",
+      "검은꼬리프레리도그",
+      "가지뿔영양",
+      "코요테"
+    ],
+    "providerName": "Explore.org",
+    "source": {
+      "videoID": "h8h8tFnpLj4",
+      "channelID": "UC1qe_x9mYx1bkMC5uVlZDLQ",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=h8h8tFnpLj4"
+    },
+    "cameraDistanceMeters": 1500000
+  },
+  {
+    "id": "usa-anacapa-kelp-ocean",
+    "title": "애너캐파섬 바닷속 다시마 숲",
+    "subtitle": "Anacapa Kelp Forest",
+    "locationName": "미국 캘리포니아주 애너캐파섬",
+    "countryCode": "US",
+    "continent": "northAmerica",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": 34.01,
+      "longitude": -119.4
+    },
+    "timeZoneIdentifier": "America/Los_Angeles",
+    "species": [
+      "가리발디자리돔",
+      "캘리포니아바다사자",
+      "표범상어"
+    ],
+    "providerName": "Explore Oceans",
+    "source": {
+      "videoID": "hzt7mnCaYig",
+      "channelID": "UCSyg9cb3Iq-NtlbxqNB9wGw",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=hzt7mnCaYig"
+    },
+    "cameraDistanceMeters": 650000
+  },
+  {
+    "id": "usa-blue-spring-manatee",
+    "title": "블루스프링의 매너티",
+    "subtitle": "Blue Spring Manatees",
+    "locationName": "미국 플로리다주 블루스프링 주립공원",
+    "countryCode": "US",
+    "continent": "northAmerica",
+    "habitat": "wetland",
+    "coordinate": {
+      "latitude": 28.95,
+      "longitude": -81.34
+    },
+    "timeZoneIdentifier": "America/New_York",
+    "species": [
+      "아메리카매너티",
+      "숭어",
+      "미국앨리게이터",
+      "큰입배스"
+    ],
+    "providerName": "Explore.org",
+    "source": {
+      "videoID": "MchNXlFpYIM",
+      "channelID": "UC7q505iPfTehVJUDYEm1jWw",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=MchNXlFpYIM"
+    },
+    "cameraDistanceMeters": 800000
+  },
+  {
+    "id": "usa-catalina-bald-eagle",
+    "title": "캐털리나섬의 흰머리수리 둥지",
+    "subtitle": "Catalina Bald Eagles",
+    "locationName": "미국 캘리포니아주 산타캐털리나섬",
+    "countryCode": "US",
+    "continent": "northAmerica",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": 33.47,
+      "longitude": -118.6
+    },
+    "timeZoneIdentifier": "America/Los_Angeles",
+    "species": [
+      "흰머리수리",
+      "큰까마귀",
+      "서부갈매기"
+    ],
+    "providerName": "Explore.org",
+    "source": {
+      "videoID": "aT1adgYSfbc",
+      "channelID": "UC8NnosPOvXnm0O1u5YnLQiw",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=aT1adgYSfbc"
+    },
+    "cameraDistanceMeters": 650000
+  }
+]

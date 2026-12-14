@@ -1,7 +1,7 @@
 import { cardKeeperAppStoreUrl, cardKeeperRelease } from './cardKeeperPage';
 
 export interface ProjectScreen {
-  device: "iPhone" | "iPad" | "Apple Watch" | "Mac";
+  device: "iPhone" | "iPad" | "Apple Watch" | "Mac" | "Web";
   src: string;
   description: string;
   caption?: string;
@@ -23,6 +23,20 @@ export interface Project {
 }
 
 const catalog: Project[] = [
+  {
+    name: "Streams",
+    slug: "streams",
+    screens: [
+      { device: "Web", src: "/assets/images/projects/screens/streams-globe.webp", description: "WebGL2와 WebAssembly 3D 지구본으로 탐색하는 전 세계 실시간 야생 라이브 관측소", caption: "WebGL2 · WASM 3D 지구본" },
+    ],
+    tagline: "전 세계 실시간 야생 라이브 3D 지구본",
+    description: "Zig로 컴파일한 WebAssembly 천문·카메라 엔진과 WebGL2 지구본 위에서 6대륙 25개 야생 동물 실시간 YouTube 방송을 탐색하고 바로 시청합니다.",
+    status: "released",
+    featured: true,
+    icon: "/assets/images/projects/streams-icon.png",
+    tags: ["WebGL2", "WebAssembly", "Zig", "YouTube Live"],
+    page: "/streams/",
+  },
   {
     name: "RunnersHeart",
     slug: "runners-heart",
@@ -104,5 +118,5 @@ const catalog: Project[] = [
 ];
 
 export const projects = catalog.filter(
-  (project) => (project.status === "released" && project.appstore) || project.slug === "remotedebug",
+  (project) => (project.status === "released" && project.appstore) || project.slug === "remotedebug" || project.slug === "streams",
 );

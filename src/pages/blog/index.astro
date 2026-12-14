@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AdUnit from "../../components/AdUnit.astro";
 import { getCollection } from "astro:content";
 import { categories } from "../../data/categories";
 import { displayDate, postCategory } from "../../data/posts";
@@ -70,6 +71,7 @@ const records = posts.map((post) => ({
         </li>
       ))}
     </ul>
+    <AdUnit adSlot="7941837952" format="auto" />
   </div>
 </BaseLayout>
 <style>
