@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Streams Support"
+  description="Help with Streams on iPhone, iPad, Apple TV, Apple Vision Pro, and HomePod: native HLS playback, AirPlay 2 ambience audio, Siri shortcuts, custom .m3u8 streams, and external wildlife handoff."
+  lang="en"
+>
+  <div class="support-page">
+    <header class="page-header">
+      <nav class="locale-switch" aria-label="Language selector">
+        <a href="/streams/support/" class="locale-pill is-active" hreflang="en" lang="en">EN</a>
+        <a href="/streams/support/ko/" class="locale-pill" hreflang="ko" lang="ko">한국어</a>
+      </nav>
+      <h1>Streams Support</h1>
+      <p class="intro">Explore live nature &amp; wildlife across a 3D satellite globe on iPhone, iPad, Apple TV, and Apple Vision Pro — with AirPlay 2 audio for HomePod. If you need help, email us below.</p>
+    </header>
+
+    <section class="faq-section">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <details>
+          <summary><span class="icon">▶</span><span class="question">Which Apple devices are supported with one purchase?</span></summary>
+          <div class="answer">
+            <p>Streams is a Universal Purchase paid app. One purchase unlocks native apps for iPhone (iOS 26+), iPad (iPadOS 26+), Apple TV (tvOS 26+), and Apple Vision Pro (visionOS 26+), plus HomePod audio streaming via AirPlay 2 and Siri App Shortcuts.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">How do I play live nature audio on HomePod?</span></summary>
+          <div class="answer">
+            <ol>
+              <li>Add and open any custom HTTPS <code>.m3u8</code> stream you entered on the 3D globe (marked with the green <strong>HLS</strong> badge).</li>
+              <li>Tap the AirPlay icon in the player bar (or in full-screen cinema mode) and choose your HomePod or HomePod mini.</li>
+              <li>Live audio continues playing in the background and can be paused or resumed from Lock Screen controls or Siri.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">How do I add my own HTTPS HLS (.m3u8) camera to the globe?</span></summary>
+          <div class="answer">
+            <ol>
+              <li>Tap the <strong>+</strong> button on the globe controls or <strong>HLS 추가</strong> in the channel bar.</li>
+              <li>Enter a title, a valid <code>https://</code> HLS playlist URL (<code>.m3u8</code>), location name, continent, habitat, and latitude/longitude.</li>
+              <li>Tap Add — your custom stream is pinned directly on the 3D globe and stored only on your device.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">Why do curated wildlife YouTube channels open outside the app?</span></summary>
+          <div class="answer">
+            <p>To respect broadcaster rights and YouTube's platform terms for paid apps, Streams never embeds YouTube inside the app. You can still browse all 25 curated worldwide wildlife habitats on the 3D globe with real-time solar elevation and local daylight status, then open any YouTube stream directly in the official YouTube app or Safari.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">How does the real-time Daylight filter work?</span></summary>
+          <div class="answer">
+            <p>Streams computes the astronomical solar elevation angle for each habitat's coordinates and current UTC time on-device (no location permission required). Toggle the sun filter to see only habitats currently experiencing daylight.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">A live stream is offline or unavailable — what can I do?</span></summary>
+          <div class="answer">
+            <p>Public outdoor webcams occasionally pause for weather, solar power, or broadcaster maintenance. Tap Retry, open the broadcaster's web page if provided, or email us to report a broken channel.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <h2>Contact</h2>
+      <p class="contact-intro">For support, bug reports, or public HLS channel suggestions, email:</p>
+      <div class="contact-card">
+        <span class="label">Email</span>
+        <a href="mailto:oozoofrog@oozoofrog.dev" class="email-link">oozoofrog@oozoofrog.dev</a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <nav class="footer-links">
+        <a href="/streams/privacy/">Privacy Policy</a>
+        <span class="separator" aria-hidden="true">•</span>
+        <a href="/streams/support/ko/">한국어 지원</a>
+      </nav>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .support-page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .page-header,
+  details,
+  .contact-card {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+
+  .page-header {
+    padding: 32px 24px;
+    border-radius: 22px;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.92), rgba(255, 255, 255, 0.84));
+  }
+
+  .locale-switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .locale-pill {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #065f46;
+    border: 1px solid rgba(6, 95, 70, 0.14);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .locale-pill.is-active {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #fff;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: #0f2922;
+    margin-bottom: 10px;
+  }
+
+  .intro {
+    color: #2f4841;
+    line-height: 1.7;
+  }
+
+  .faq-section,
+  .contact-section {
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+    color: #0f2922;
+    margin-bottom: 18px;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  details {
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+
+  details[open] {
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #0f2922;
+    font-weight: 700;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .icon {
+    color: #065f46;
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .icon {
+    transform: rotate(90deg);
+  }
+
+  .question {
+    flex: 1;
+  }
+
+  .answer {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #d9ebe4;
+    color: #2f4841;
+    line-height: 1.8;
+  }
+
+  .answer p,
+  .answer ol {
+    margin: 0;
+  }
+
+  .answer ol {
+    padding-left: 1.2rem;
+  }
+
+  .answer li + li {
+    margin-top: 6px;
+  }
+
+  .contact-intro {
+    color: #2f4841;
+    margin-bottom: 12px;
+  }
+
+  .contact-card {
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .label {
+    color: #065f46;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .email-link {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f2922;
+  }
+
+  .page-footer {
+    padding-top: 10px;
+  }
+
+  .footer-links {
+    text-align: center;
+  }
+
+  .footer-links a {
+    color: #065f46;
+    display: inline-block;
+    padding: 6px 10px;
+  }
+
+  .separator {
+    margin: 0 8px;
+    color: rgba(47, 72, 65, 0.55);
+  }
+
+  @media (max-width: 640px) {
+    .page-header {
+      padding: 24px 18px;
+    }
+
+    .locale-switch {
+      justify-content: flex-start;
+    }
+  }
+</style>
