@@ -157,6 +157,7 @@ export async function mountObservatory(): Promise<void> {
   const playerPosterImg = document.getElementById('player-poster-img') as HTMLImageElement | null;
   const playerStatusEl = document.getElementById('player-status');
   const playerStatusTextEl = document.getElementById('player-status-text');
+  const switchEmbedBtn = document.getElementById('btn-switch-embed') as HTMLButtonElement | null;
   const retryPlayerBtn = document.getElementById('btn-retry-player') as HTMLButtonElement | null;
   const playerFallbackLink = document.getElementById('player-fallback-link') as HTMLAnchorElement | null;
   const selectedTitleEl = document.getElementById('selected-title');
@@ -197,12 +198,16 @@ export async function mountObservatory(): Promise<void> {
   let filteredSet = new Set<number>(filteredIndices);
   let lastTriggerEl: HTMLElement | null = null;
 
-  // YouTube persistent player
+  // YouTube persistent player with automatic Safari Error 153 fallback
   const ytPlayer = new StreamsYouTubePlayer(playerMount, {
-    onStatus(status, message) {
+    onStatus(status, message, mode) {
       if (!playerStatusEl) return;
+      if (switchEmbedBtn && mode) {
+        switchEmbedBtn.textContent = mode === 'nocookie' ? '기본 플레이어' : '대체 플레이어';
+      }
       if (status === 'idle') {
         playerStatusEl.hidden = true;
+        if (switchEmbedBtn) switchEmbedBtn.hidden = true;
         if (retryPlayerBtn) retryPlayerBtn.hidden = true;
         if (playerFallbackLink) playerFallbackLink.hidden = true;
         if (playerPosterEl) playerPosterEl.hidden = false;
@@ -210,23 +215,38 @@ export async function mountObservatory(): Promise<void> {
         if (playerPosterEl) playerPosterEl.hidden = true;
         playerStatusEl.hidden = false;
         if (playerStatusTextEl) {
-          playerStatusTextEl.textContent = '실시간 스트림을 연결하는 중입니다…';
+          playerStatusTextEl.textContent = message || '실시간 스트림을 연결하는 중입니다…';
         }
+        if (switchEmbedBtn) switchEmbedBtn.hidden = true;
         if (retryPlayerBtn) retryPlayerBtn.hidden = true;
         if (playerFallbackLink) playerFallbackLink.hidden = true;
         playerStatusEl.dataset.state = 'loading';
       } else if (status === 'playing') {
         if (playerPosterEl) playerPosterEl.hidden = true;
         playerStatusEl.hidden = true;
+        if (switchEmbedBtn) switchEmbedBtn.hidden = true;
         if (retryPlayerBtn) retryPlayerBtn.hidden = true;
         if (playerFallbackLink) playerFallbackLink.hidden = true;
         playerStatusEl.dataset.state = 'playing';
+      } else if (status === 'fallback') {
+        if (playerPosterEl) playerPosterEl.hidden = true;
+        playerStatusEl.hidden = false;
+        const text = message || '대체 플레이어(youtube-nocookie)로 전환했습니다.';
+        if (playerStatusTextEl) {
+          playerStatusTextEl.textContent = text;
+        }
+        if (switchEmbedBtn) switchEmbedBtn.hidden = false;
+        if (retryPlayerBtn) retryPlayerBtn.hidden = true;
+        if (playerFallbackLink) playerFallbackLink.hidden = false;
+        playerStatusEl.dataset.state = 'fallback';
+        announce(text);
       } else if (status === 'error') {
         playerStatusEl.hidden = false;
         const text = message || '스트림을 재생하지 못했습니다.';
         if (playerStatusTextEl) {
           playerStatusTextEl.textContent = text;
         }
+        if (switchEmbedBtn) switchEmbedBtn.hidden = false;
         if (retryPlayerBtn) retryPlayerBtn.hidden = false;
         if (playerFallbackLink) playerFallbackLink.hidden = false;
         playerStatusEl.dataset.state = 'error';
@@ -882,6 +902,13 @@ export async function mountObservatory(): Promise<void> {
     if (selectedIndex >= 0) {
       void ytPlayer.play(streams[selectedIndex]);
       announce('실시간 스트림 재연결을 시도합니다.');
+    }
+  });
+
+  switchEmbedBtn?.addEventListener('click', () => {
+    if (selectedIndex >= 0) {
+      void ytPlayer.toggleMode();
+      announce('플레이어 모드를 전환합니다.');
     }
   });
 
