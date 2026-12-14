@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="FeelingFor Privacy Policy"
+  description="How FeelingFor for iPhone, iPad, Apple TV, and Apple Vision Pro processes touch, motion, and audio strictly on-device and handles optional approximate location for Apple Weather."
+  lang="en"
+>
+  <article class="privacy-policy">
+    <nav class="locale-switch" aria-label="Language selector">
+      <a href="/feelingfor/privacy/" class="locale-pill is-active" hreflang="en" lang="en">EN</a>
+      <a href="/feelingfor/privacy/ko/" class="locale-pill" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+
+    <h1>FeelingFor Privacy Policy</h1>
+
+    <section>
+      <h2>Summary</h2>
+      <p>FeelingFor is an interactive generative audiovisual artwork for iPhone, iPad, Apple TV, and Apple Vision Pro. FeelingFor has no account system, no developer server, no analytics, and no advertising. We do not collect, store, sell, or share any personal data.</p>
+    </section>
+
+    <section>
+      <h2>On-Device Processing</h2>
+      <ul>
+        <li><strong>Touch and audio synthesis:</strong> All multi-touch tracking, physical simulation, GPU rendering, and procedural sound synthesis run strictly on your device in real time.</li>
+        <li><strong>Optional device motion (iPhone and iPad):</strong> If you enable Device Motion inside the Info sheet, tilt, shake, and stillness readings are processed solely in memory on your device and are never recorded or transmitted.</li>
+        <li><strong>Local preferences:</strong> Sound preference is stored locally in <code>UserDefaults</code> on your device. Uninstalling FeelingFor deletes it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Optional Live Sky and Apple Weather</h2>
+      <ul>
+        <li>By default, FeelingFor runs completely offline using built-in solar and lunar astronomy and a simulated sky.</li>
+        <li>If you explicitly enable <strong>Live Sky &amp; Weather</strong> inside the Info sheet, FeelingFor requests reduced-accuracy (approximate) location only.</li>
+        <li>Your approximate coordinates are used ephemerally to compute local sun and moon altitude and to request current conditions from Apple WeatherKit. Coordinates and weather responses are never stored on a developer server or shared with third parties.</li>
+        <li>Apple Weather data is provided under <a href="https://weatherkit.apple.com/legal-attribution.html" rel="noopener noreferrer">Apple Weather legal attribution terms</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What We Do Not Do</h2>
+      <ul>
+        <li>We do not collect personal information, device identifiers, behavioral telemetry, or crash profiles.</li>
+        <li>We do not embed advertising SDKs, tracking pixels, or third-party analytics frameworks.</li>
+        <li>This policy covers the FeelingFor app. This website uses its own site-wide policy described in the <a href="/privacy/">site privacy policy</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>Because FeelingFor collects no personal data from anyone, it collects no personal data from children.</p>
+    </section>
+
+    <section>
+      <h2>Changes to This Policy</h2>
+      <p>If this policy changes, we will update this page and the effective date below.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>For privacy questions, please contact <a href="mailto:oozoofrog@oozoofrog.dev">oozoofrog@oozoofrog.dev</a>.</p>
+    </section>
+
+    <section>
+      <h2>Effective Date</h2>
+      <p>December 14, 2026</p>
+    </section>
+
+    <nav class="page-nav">
+      <a href="/feelingfor/support/" class="nav-link">Support &amp; Exhibition Notes</a>
+      <a href="/feelingfor/privacy/ko/" class="nav-link">한국어 방침</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy-policy { max-width: 860px; margin: 0 auto; padding: 32px 24px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 22px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+  .locale-switch { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 18px; }
+  .locale-pill { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: #065f46; border: 1px solid rgba(6, 95, 70, 0.14); font-size: 0.9rem; font-weight: 700; }
+  .locale-pill.is-active { background: linear-gradient(135deg, #065f46, #10b981); color: #fff; }
+  h1 { font-size: clamp(2rem, 4vw, 2.8rem); color: #0f2922; margin-bottom: 30px; padding-bottom: 14px; border-bottom: 3px solid #10b981; }
+  section { margin-bottom: 32px; }
+  h2 { font-size: 1.4rem; color: #0f2922; margin-bottom: 14px; }
+  p, li { color: #2f4841; line-height: 1.8; }
+  ul { padding-left: 1.2rem; }
+  li + li { margin-top: 8px; }
+  .page-nav { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid #d9ebe4; }
+  .nav-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 18px; border-radius: 999px; background: linear-gradient(135deg, #065f46, #10b981); color: #fff; font-weight: 700; }
+  @media (max-width: 640px) { .privacy-policy { padding: 24px 18px; } .locale-switch { justify-content: flex-start; } .page-nav { flex-direction: column; } }
+</style>

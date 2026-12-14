@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="FeelingFor 개인정보처리방침"
+  description="iPhone, iPad, Apple TV, Apple Vision Pro용 FeelingFor 앱이 터치·모션·오디오를 기기 내부에서만 처리하고 선택적 실제 하늘 기능을 다루는 방식입니다."
+  lang="ko"
+>
+  <article class="privacy-policy">
+    <nav class="locale-switch" aria-label="언어 선택">
+      <a href="/feelingfor/privacy/" class="locale-pill" hreflang="en" lang="en">EN</a>
+      <a href="/feelingfor/privacy/ko/" class="locale-pill is-active" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+
+    <h1>FeelingFor 개인정보처리방침</h1>
+
+    <section>
+      <h2>요약</h2>
+      <p>FeelingFor는 iPhone, iPad, Apple TV, Apple Vision Pro를 위한 인터랙티브 생성형 시청각 예술 앱입니다. 계정 시스템, 개발자 서버, 외부 분석 도구, 광고 SDK가 없으며 어떤 개인정보도 수집·저장·판매·공유하지 않습니다.</p>
+    </section>
+
+    <section>
+      <h2>기기 내부 처리</h2>
+      <ul>
+        <li><strong>터치 및 물리 음향 합성:</strong> 멀티터치 추적, 물리 시뮬레이션, GPU 렌더링, 실시간 사운드 합성은 모두 기기 내부에서만 처리됩니다.</li>
+        <li><strong>선택적 기기 움직임(iPhone·iPad):</strong> 정보 시트에서 기기 움직임을 켠 경우 기울기·흔들기·정지 값은 기기 메모리 안에서만 실시간으로 사용되며 기록되거나 외부로 전송되지 않습니다.</li>
+        <li><strong>로컬 설정:</strong> 소리 켜기/끄기 설정만 기기의 <code>UserDefaults</code>에 저장되며 앱을 삭제하면 함께 삭제됩니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>선택적 실제 하늘 및 Apple Weather</h2>
+      <ul>
+        <li>기본 상태에서는 내장된 태양·달 천문 계산과 시뮬레이션 하늘로 완전히 오프라인 작동합니다.</li>
+        <li>정보 시트에서 <strong>실제 하늘 · 날씨</strong>를 직접 켠 경우에만 대략적인 위치(감소된 정확도) 권한을 요청합니다.</li>
+        <li>대략적인 좌표는 현재 위치의 해·달 고도 계산과 Apple WeatherKit 기상 조회에만 일시적으로 사용되며, 개발자 서버에 저장되거나 제3자에게 공유되지 않습니다.</li>
+        <li>날씨 데이터는 <a href="https://weatherkit.apple.com/legal-attribution.html" rel="noopener noreferrer">Apple Weather 법적 고지 및 데이터 출처</a>에 따라 제공됩니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>수집하지 않는 정보</h2>
+      <ul>
+        <li>개인 식별 정보, 기기 식별자, 사용 행태 로그, 광고 추적 정보를 수집하지 않습니다.</li>
+        <li>제3자 분석·광고 SDK를 포함하지 않습니다.</li>
+        <li>이 방침은 FeelingFor 앱에 적용됩니다. 웹사이트 자체의 방침은 <a href="/privacy/">사이트 개인정보처리방침</a>을 따릅니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>아동 개인정보</h2>
+      <p>FeelingFor는 누구의 개인정보도 수집하지 않으므로 아동의 개인정보도 수집하지 않습니다.</p>
+    </section>
+
+    <section>
+      <h2>방침 변경</h2>
+      <p>방침이 바뀌면 이 페이지와 아래 시행일을 함께 갱신합니다.</p>
+    </section>
+
+    <section>
+      <h2>문의</h2>
+      <p>개인정보 관련 문의는 <a href="mailto:oozoofrog@oozoofrog.dev">oozoofrog@oozoofrog.dev</a>로 보내 주십시오.</p>
+    </section>
+
+    <section>
+      <h2>시행일</h2>
+      <p>2026년 12월 14일</p>
+    </section>
+
+    <nav class="page-nav">
+      <a href="/feelingfor/support/ko/" class="nav-link">지원 및 작품 안내</a>
+      <a href="/feelingfor/privacy/" class="nav-link">English Policy</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy-policy { max-width: 860px; margin: 0 auto; padding: 32px 24px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 22px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+  .locale-switch { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 18px; }
+  .locale-pill { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: #065f46; border: 1px solid rgba(6, 95, 70, 0.14); font-size: 0.9rem; font-weight: 700; }
+  .locale-pill.is-active { background: linear-gradient(135deg, #065f46, #10b981); color: #fff; }
+  h1 { font-size: clamp(2rem, 4vw, 2.8rem); color: #0f2922; margin-bottom: 30px; padding-bottom: 14px; border-bottom: 3px solid #10b981; }
+  section { margin-bottom: 32px; }
+  h2 { font-size: 1.4rem; color: #0f2922; margin-bottom: 14px; }
+  p, li { color: #2f4841; line-height: 1.8; }
+  ul { padding-left: 1.2rem; }
+  li + li { margin-top: 8px; }
+  .page-nav { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid #d9ebe4; }
+  .nav-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 18px; border-radius: 999px; background: linear-gradient(135deg, #065f46, #10b981); color: #fff; font-weight: 700; }
+  @media (max-width: 640px) { .privacy-policy { padding: 24px 18px; } .locale-switch { justify-content: flex-start; } .page-nav { flex-direction: column; } }
+</style>

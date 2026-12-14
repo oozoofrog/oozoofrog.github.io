@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="FeelingFor Support & Exhibition Notes"
+  description="Support, sound and accessibility guidance, and classical exhibition notes for FeelingFor."
+  lang="en"
+>
+  <article class="privacy-policy">
+    <nav class="locale-switch" aria-label="Language selector">
+      <a href="/feelingfor/support/" class="locale-pill is-active" hreflang="en" lang="en">EN</a>
+      <a href="/feelingfor/support/ko/" class="locale-pill" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+
+    <h1>FeelingFor Support &amp; Exhibition Notes</h1>
+
+    <section>
+      <h2>Getting Started</h2>
+      <p>Turn the silent switch off. Touch the screen. FeelingFor presents eight generative audiovisual works that evolve slowly on their own and respond directly to touch, stillness, and time of day without permanent on-screen controls.</p>
+      <ul>
+        <li><strong>Sound:</strong> FeelingFor synthesizes six temple acoustic instruments in real time with no recorded loops. Audio respects the hardware silent switch and pauses safely if headphones disconnect; tap the small circle in the top-right corner to open Info and resume sound at any time.</li>
+        <li><strong>Live Sky &amp; Motion:</strong> Open the top-right Info circle to opt in to approximate location with Apple Weather or device motion sensing.</li>
+        <li><strong>Accessibility:</strong> Full VoiceOver descriptions, adjustable work switching, pause/resume, and Reduce Motion static framing are built in across 13 languages.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>The Eight Works</h2>
+      <ul>
+        <li><strong>鐘 Temple Bell:</strong> Cast bronze modal interference and slow acoustic beating.</li>
+        <li><strong>鼓 Dharma Drum:</strong> Stretched hide surface resonance and raking light.</li>
+        <li><strong>窓 Temple Lattice:</strong> Sun and moon shadow geometry cast through floral wood latticework.</li>
+        <li><strong>香 Incense Smoke:</strong> Rising turbulent plumes shaped by airflow and stillness.</li>
+        <li><strong>墨 Sumi Water:</strong> Reaction-diffusion ink spreading and dissolving on quiet water.</li>
+        <li><strong>沙 Sand Mandala:</strong> Procedural grain attractors forming and dispersing on dark slate.</li>
+        <li><strong>鉢 Empty Bowl:</strong> Catacaustic light and hollow resonance awakened by stillness.</li>
+        <li><strong>法 Dharmadhatu Seal:</strong> Master Uisang's 14×15 (210-character, 54-segment) <em>Hwaeom Ilseung Beopgyedo</em> labyrinth (Taishō Vol. 45 No. 1887A), tracing from central 法 to 佛.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Classical Sources</h2>
+      <p>Passages surfacing during quiet stillness draw from classical East Asian Buddhist literature across 13 languages: the <em>Blue Cliff Record</em> (碧巖錄), <em>The Gateless Gate</em> (無門關), the <em>Heart Sutra</em> (般若心經), the <em>Diamond Sutra</em> (金剛經), and Master Uisang's <em>Song of the Dharma Nature</em> (法性偈).</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Questions or bug reports: <a href="mailto:oozoofrog@oozoofrog.dev">oozoofrog@oozoofrog.dev</a>.</p>
+    </section>
+
+    <nav class="page-nav">
+      <a href="/feelingfor/privacy/" class="nav-link">Privacy Policy</a>
+      <a href="/feelingfor/support/ko/" class="nav-link">한국어 안내</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy-policy { max-width: 860px; margin: 0 auto; padding: 32px 24px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 22px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+  .locale-switch { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 18px; }
+  .locale-pill { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: #065f46; border: 1px solid rgba(6, 95, 70, 0.14); font-size: 0.9rem; font-weight: 700; }
+  .locale-pill.is-active { background: linear-gradient(135deg, #065f46, #10b981); color: #fff; }
+  h1 { font-size: clamp(2rem, 4vw, 2.8rem); color: #0f2922; margin-bottom: 30px; padding-bottom: 14px; border-bottom: 3px solid #10b981; }
+  section { margin-bottom: 32px; }
+  h2 { font-size: 1.4rem; color: #0f2922; margin-bottom: 14px; }
+  p, li { color: #2f4841; line-height: 1.8; }
+  ul { padding-left: 1.2rem; }
+  li + li { margin-top: 8px; }
+  .page-nav { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid #d9ebe4; }
+  .nav-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 18px; border-radius: 999px; background: linear-gradient(135deg, #065f46, #10b981); color: #fff; font-weight: 700; }
+  @media (max-width: 640px) { .privacy-policy { padding: 24px 18px; } .locale-switch { justify-content: flex-start; } .page-nav { flex-direction: column; } }
+</style>
