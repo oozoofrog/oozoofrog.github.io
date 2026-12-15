@@ -1,0 +1,25 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "f0c37a9056cf",
+  "strategy": "manual-commit",
+  "branch": "oozoofrog/skydive-vn-blog",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/content/blog/chatgpt-skydive-internal-architecture.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f0/c37a9056cf/0/metadata.json",
+      "transcript": "/f0/c37a9056cf/0/full.jsonl",
+      "content_hash": "/f0/c37a9056cf/0/content_hash.txt",
+      "prompt": "/f0/c37a9056cf/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 9170,
+    "cache_read_tokens": 419680,
+    "output_tokens": 3622,
+    "api_call_count": 3
+  }
+}

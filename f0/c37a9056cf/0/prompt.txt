@@ -1,0 +1,171 @@
+You are working inside Orca, a multi-agent IDE. You are a dispatched worker.
+Your coordinator's Orca session ID is: orca_session_id:c320d6d5-19cc-4c2a-a46f-f59d22885cf7
+Your task ID is: task_d430612d4cc9
+Your Orca session ID is: orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db
+
+The coordinator cannot see this chat. Reach it with the `orca orchestration` commands
+below: ask, report a blocker, and finish with one worker_done; it needs no progress mail unless
+the task asks. An unthreaded status to your own coordinator is recorded passively and does not wake it when sent without --item.
+Use task-update --note for progress. When you answer agent mail, answer only what it asks (you can reply to the same message id again with a later result); never send acknowledgements or thanks; write plain sentences with normal spacing.
+If your work is waiting on CI or a review, send worker_done now and say what is still pending.
+Do only this task, yourself: no subagents or helper workers unless the task asks.
+Terminals you open with `orca terminal create` or `split` close with this worker; add --keep-open to one the user keeps.
+
+=== CLI COMMANDS ===
+
+```sh
+  # Ask the coordinator, then end your turn; Orca wakes you with the answer.
+  # Never use a local question prompt such as AskUserQuestion; the
+  # coordinator cannot see or answer it.
+  orca orchestration ask --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --question "<your question>"
+
+  # Blocked, and the coordinator must act before you can continue:
+  orca orchestration send --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --type escalation --subject "Blocked: <reason>" --body "<details>" --task-id task_d430612d4cc9 --dispatch-id ctx_a06fcf807ef1
+
+  # Finish: send exactly once. --body is three sentences: what you did, what
+  # you found, what is left. --outcome failed means only that you could not
+  # finish (e.g. no access to the repo). Finished work is succeeded even when
+  # results are bad (e.g. tests found bugs); list the problems in --body.
+  # Add --files-modified or --report-path only with real values. You are
+  # done when it confirms; if it fails, follow the recovery it prints.
+  orca orchestration send --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --type worker_done --subject "<short status>" --body "<3-sentence summary: what you did, what you found, what's left>" --task-id task_d430612d4cc9 --dispatch-id ctx_a06fcf807ef1 --outcome succeeded
+
+  # Optional passive progress for long runs: orca orchestration task-update --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --note "<status>"
+```
+
+=== AFTER YOU SEND worker_done ===
+
+worker_done ends your turn for this task: return to an idle prompt. Do NOT
+start other work, do NOT run a sleep/poll loop, and do NOT keep calling
+`orca orchestration check`.
+
+A direct instruction from the user takes precedence over this idle rule: it is
+new work, so do it without the settled task or Dispatch IDs.
+Never refuse a direct user request because you were a worker.
+
+More supervised work arrives in this chat as a fresh preamble and TASK
+block; follow it under its new Dispatch, using that preamble's --task-id and --dispatch-id.
+
+=== SUB-DISPATCH ===
+If the task asks for helper workers, start them here. They report to you: their
+questions, escalations, and worker_done arrive in your own `check`, next to
+your coordinator's mail.
+
+```sh
+  orca orchestration worker-start --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --spec "<sub-task>" --worktree current --agent <agent> --json
+  # Answer a helper's question by its message ID:
+  orca orchestration reply --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --id <message_id> --body "<answer>"
+```
+
+Wait until every helper has settled (worker_done, a failed start, stop, or
+abandon) before reporting your own, and name any that failed. Nesting is
+capped; your helpers may not be able to start helpers of their own.
+
+---
+
+=== TASK ===
+# Task: Apply Editorial Revisions from `bot:편집장`, Re-Verify All Gates, Squash-Merge PR #38 & Verify Live on `oozoofrog.dev`
+
+`bot:편집장` completed Gate 1 cross-review of `src/content/blog/chatgpt-skydive-internal-architecture.md` (PR #38) and returned **REVISE** with 3 required and 2 recommended edits, explicitly approving immediate merge once all 5 edits are applied and verified cleanly (no second review round needed).
+
+---
+
+## Required & Recommended Edits to Apply to `src/content/blog/chatgpt-skydive-internal-architecture.md`
+
+### 1. [Required] Section 4 — Remove Runtime Overclaim & Self-Contradiction
+- Replace dialogue lines 2 and 3 inside `<div class="vn-dialogue">` (`## 4. 사람의 입력과 에이전트의 입력을 구분합니다`):
+  - Current:
+    ```html
+    <p>자물쇠가 걸린 칸 앞에서는 에이전트 커서가 멈춥니다.</p>
+    <p>두 입력을 구분하는 모듈이 실행 파일에 따로 들어 있습니다.</p>
+    ```
+  - Replacement:
+    ```html
+    <p>사람 입력과 가상 입력을 나누는 모듈, 자물쇠가 걸린 보안 입력을 다루는 심볼도 보입니다.</p>
+    <p>다만 보안 입력 칸에서 커서가 실제로 멈추는지는 실행해 보지 않아 확인하지 못했습니다.</p>
+    ```
+- Replace `<figcaption>` in Section 4:
+  - Current: `사람의 손과 차단기 앞에서 멈춘 에이전트 커서`
+  - Replacement: `사람의 손, 에이전트 커서, 보안 입력 자물쇠`
+- Adjust paragraph 2 in Section 4 so `PhysicalInputMonitor`, `VirtualInputRouter`, `PointerPassthrough`, and `SecureInputFocus` ALL use static symbol-inference framing (`"이름으로 보면 ... 역할로 보입니다"`), matching paragraph 3:
+  - Current:
+    `같은 계층에 사람의 입력과 에이전트의 입력을 구분하는 모듈이 있습니다. `PhysicalInputMonitor`는 사용자가 직접 움직인 마우스와 키보드를 감지하고, `VirtualInputRouter`는 에이전트가 만든 가상 입력을 전달합니다. 이름으로 보면 `PointerPassthrough`는 포인터 입력을 통과시키는 처리이고, `SecureInputFocus`는 보안 입력 상태를 다룹니다.`
+  - Replacement:
+    `같은 계층에 사람의 입력과 에이전트의 입력을 구분하는 모듈이 있습니다. 이름으로 보면 `PhysicalInputMonitor`는 사용자가 직접 움직인 마우스와 키보드를 감지하고 `VirtualInputRouter`는 에이전트가 만든 가상 입력을 전달하며, `PointerPassthrough`는 포인터 입력 통과 처리를, `SecureInputFocus`는 보안 입력 상태를 다루는 역할로 보입니다.`
+- Also update Section 4 table header from `| 구분 | 모듈 | 역할 |` to `| 구분 | 모듈 | 심볼 이름 기준 역할 |` so the table stays 100% consistent with static-only bounds.
+
+### 2. [Required] Sections 2 & 6 — Remove Unverified XPC Wake Claim
+(Static evidence covers `MachServices`, `CarbonHotKey`, `SkydiveShortcutAgent`/`SkydiveShortcutClient`, i.e., XPC hotkey signal delivery, not waking a dormant main app.)
+- Section 2 dialogue line 3:
+  - Current: `<p>초소에서 나온 초인종 선은 단축키가 눌렸을 때 본체를 깨웁니다.</p>`
+  - Replacement: `<p>초소에서 나온 초인종 선은 단축키가 눌렸을 때 본체로 신호를 보냅니다.</p>`
+- Section 2 body paragraph on XPC:
+  - Current:
+    `샌드박스 안의 SkydiveHelper가 Carbon 전역 단축키 API로 런처 단축키를 감시하다가, 단축키가 눌리면 XPC로 Skydive 본체를 깨웁니다. 항상 실행되는 프로그램은 권한이 작은 샌드박스 앱으로 두고, 화면과 입력을 다루는 본체는 필요할 때 깨우는 구성입니다.`
+  - Replacement:
+    `샌드박스 안의 SkydiveHelper가 Carbon 전역 단축키 API로 런처 단축키를 감시하다가, 단축키가 눌리면 XPC로 Skydive 본체에 신호를 보냅니다. 전역 단축키 감시는 권한이 작은 샌드박스 앱에 맡기고, 화면과 입력을 다루는 본체와 XPC로 나눈 구성입니다.`
+- Section 6 closing paragraph:
+  - Current: `샌드박스 안의 작은 도우미 앱은 전역 단축키만 감시하다가 XPC로 본체를 깨웁니다.`
+  - Replacement: `샌드박스 안의 작은 도우미 앱은 전역 단축키를 감시해 XPC로 본체에 신호를 보냅니다.`
+
+### 3. [Required] Sections 2 & 5 — Trim Unbacked Claims Not Cited in `<details>`
+- Section 2 body (`settings.sock` paragraph):
+  - Current: `이 통로로 런처 상태, 단축키와 모델 속도 설정, 계정 정보, 중지 명령, 업데이트 준비 신호가 오갑니다.`
+  - Replacement: `이 통로로 런처 상태, 단축키와 모델 속도 설정, 계정 정보, 업데이트 준비 신호가 오갑니다.`
+- Section 2 summary table (`settings.sock` row):
+  - Current: `런처 상태, 설정, 계정, 중지, 업데이트 준비`
+  - Replacement: `런처 상태, 설정, 계정, 업데이트 준비`
+- Section 5 body (`SQLite` & `TOML` paragraph):
+  - Current: `실행 파일에 SQLite와 TOML 모듈이 들어 있고, 기록 체크포인트와 로컬 메모리, 설정을 저장하는 데 사용합니다.`
+  - Replacement: `실행 파일에 SQLite와 TOML 모듈이 들어 있어 로컬 데이터와 설정을 저장합니다.`
+
+### 4. [Recommended] Section 3 — Tone Down AX Claim & Fix `"키 창"` Translation
+- Section 3 dialogue line 3:
+  - Current: `<p>나무 도표가 자에서 끊긴 부분은 바뀐 부분만 예산 안에서 읽는다는 뜻입니다.</p>`
+  - Replacement: `<p>자에서 끊긴 나무 도표는 바뀐 항목만 정해진 줄 수 안에서 다루려는 구성을 나타냅니다.</p>`
+- Section 3 AX paragraph:
+  - Current: `따로 처리하는 구조입니다. 맨 앞 앱과 키 창을 따라가는 `SystemFrontmostApplicationTracker`, `KeyWindowTracker`도 이 계층에 있습니다.`
+  - Replacement: `따로 처리하는 구조로 보입니다. 맨 앞 앱과 현재 입력을 받는 창(키 윈도우)을 따라가는 `SystemFrontmostApplicationTracker`, `KeyWindowTracker`도 이 계층에 있습니다.`
+
+### 5. [Recommended] Sections 5 & 6 — Fix Subject/Predicate & Conjunction Ambiguity
+- Section 5 dialogue line 2:
+  - Current: `<p>말할 때 반응하는 꽃잎 모양 구는 직접 작성한 Metal 셰이더입니다.</p>`
+  - Replacement: `<p>말할 때 반응하는 꽃잎 모양 구는 번들 안의 자체 Metal 셰이더로 그립니다.</p>`
+- Section 6 closing paragraph:
+  - Current: `본체 안에는 듣고, 보고, 화면 구조를 읽고, 입력하고, 그리고, 권한을 안내하는 여섯 계층이 들어 있습니다.`
+  - Replacement: `본체 안에는 듣고, 보고, 화면 구조를 읽고, 입력하고, 화면을 그리고, 권한을 안내하는 여섯 계층이 들어 있습니다.`
+
+---
+
+## Re-Verification, Merge & Live Deploy Steps (ALL Required)
+1. Apply all 5 edits cleanly to `src/content/blog/chatgpt-skydive-internal-architecture.md` (and also sync the copy at `/Users/oozoofrog/Library/Application Support/orca/agy-sessions/606fa696063b784dd356dca4ad6a72bf/brain/fa6b173a-5d0b-472f-9dff-22e73c0ac168/scratch/skydive-vn/draft-for-editor.md`).
+2. Run ALL checks (all MUST exit 0):
+   - `python3 -I -S -B /Users/oozoofrog/.gemini/config/plugins/unslop/skills/unslop/scripts/unslop_lint.py src/content/blog/chatgpt-skydive-internal-architecture.md --lang ko --medium blog --strict` (0 errors, 0 warnings)
+   - `npm run lint:voice` (0 errors, 0 warnings)
+   - `npm run lint:comic` (exit 0)
+   - `npm run test:voice-lint && npm run test:comic-lint` (exit 0)
+   - `npm run build` (exit 0; inspect `dist/blog/chatgpt-skydive-internal-architecture/index.html` to confirm updated copy and zero raw `**` or backticks in `.vn-dialogue`/`.vn-details`)
+3. Commit and push to `origin` (`oozoofrog/skydive-vn-blog`) updating PR #38.
+4. Immediately squash-merge PR #38 per standing `oozoofrog.github.io` policy:
+   ```sh
+   gh pr merge 38 --squash --delete-branch
+   ```
+5. Find and watch the `Deploy to GitHub Pages` GitHub Actions workflow run for the merge commit until `conclusion: success`:
+   ```sh
+   gh run list --limit 10 --json databaseId,headSha,name,status,conclusion,url
+   gh run watch <run_id> --exit-status
+   ```
+6. Verify LIVE on `https://oozoofrog.dev` using `curl` (wait a few seconds after `gh run watch` if CDN propagation lags, retrying until HTTP 200):
+   - `curl -fsSI https://oozoofrog.dev/blog/chatgpt-skydive-internal-architecture/` → `HTTP/2 200`
+   - Fetch HTML body from `https://oozoofrog.dev/blog/chatgpt-skydive-internal-architecture/` and verify:
+     - Contains `"ChatGPT 앱 속 macOS 26 전용 별관, Skydive 내부 구조를 열어 보았습니다"`
+     - Contains updated 4절 caption `"사람의 손, 에이전트 커서, 보안 입력 자물쇠"`
+     - References all 6 `/assets/images/posts/chatgpt-skydive-internal-architecture/scene-*.jpg` URLs
+   - Check all 6 live JPEGs with `curl -fsSI` (`scene-1-three-apps.jpg` through `scene-6-static-boundary.jpg`) → all return `HTTP/2 200`.
+
+## Evidence Rule
+Report:
+1. Revision commit SHA and squash-merge commit SHA
+2. Exact exit codes & counts for `unslop_lint.py --strict`, `npm run lint:voice`, `npm run lint:comic`, tests, and `npm run build`
+3. GitHub Pages `Deploy to GitHub Pages` run ID, URL, and `conclusion`
+4. Live `curl` HTTP status codes and body/asset checks for the blog URL and all 6 JPEGs.
