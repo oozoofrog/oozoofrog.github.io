@@ -55,6 +55,7 @@ Not affected: 사다 "buy" (`3,000만 원에 산다`), people living somewhere (
 - Do not use calques such as `심리스` or `확장 메모리 상한`. Use plain Korean (`끊김 없이`, the actual limit name).
 - Do not write `코드 조각` / `코드조각` ("code snippet" calque). Name what the code is: `예제 코드`, `아래 코드`/`이 코드`, `발췌 코드`, `코드 블록`, or just `코드`. Use `코드 스니펫` only for IDE template features.
 - Do not put a comma after a topic particle (`저는, …`).
+- Do not write the dramatic-trailer calque `~한 날, ~까지 ~했습니다` (Rule 5).
 
 ## Rule 4: no habitual figurative or emotional phrasing
 
@@ -80,6 +81,12 @@ Honest replacements for `함정` in body prose:
 | 이 설계가 확장의 발목을 잡습니다. | 이 설계가 확장을 제약합니다. |
 
 Not affected: `기대하다` "expect" (`기대합니다`, `기대한 결과`) and physical posture (`책상에 기대어 차를 마십니다`).
+
+## Rule 5: no `~한 날, ~까지 ~했습니다` trailer
+
+Added 2026-12-15. Do not write `~한 날, ~까지 ~했습니다`. It is a calque of English `The day I …` / `From the day … to …`. A temporal noun clause (`~한 날`) is cut off by a comma and followed by a predicate that does not match it, so the reader misreads the time relation and the sentence sounds like an AI summary. Connect the real actions and results directly with Korean verbs: `A를 하고, B를 줄인 과정까지 …했습니다`.
+
+Ordinary time phrases stay valid: `어느 날,`, `그날,`, `다음 날,`, `같은 날,`, `첫 날,`, `추운 날,`, and a day that carries a real time limit (`서버를 옮긴 날, 밤 12시까지 로그를 봤습니다.`).
 
 ## Pairs from the owner
 
@@ -111,6 +118,7 @@ Linter result: Before → `VOICE-ESSAY-TIME`, `VOICE-PARALLEL-ANTITHESIS`, `VOIC
 | `VOICE-PARALLEL-ANTITHESIS` | warning | `~에는 …고, ~는 …` in one sentence |
 | `VOICE-ESSAY-TIME` | warning | `(년/개월/달/주) 가까이 지난 지금` |
 | `VOICE-TOPIC-COMMA` | warning | `저는, `, `핵심은, ` and similar topic-particle commas |
+| `VOICE-TEMPORAL-CLAUSE` | warning | `<action clause> 날, <object>까지 …` in one sentence (Rule 5, Pair 3) |
 
 Profile `shorts` turns off `VOICE-REGISTER` and `VOICE-FIGURATIVE` and keeps the rest. Profile `sns` turns off `VOICE-FIGURATIVE` and downgrades `VOICE-REGISTER` to a warning. `VOICE-FIGURATIVE` is active in `blog`/`book` body prose only. Profile `ja` turns off every Korean-only rule (all rules above).
 
@@ -124,3 +132,18 @@ Add new pairs below Pair 1 with the owner's exact wording. When a pair shows a n
 Owner feedback: `~에 기댄 코드였다에서 기대다 하는 것은 어울리지 않습니다. 에이전트는 쉽사리 감성적인 언어나 비유적인 표현을 많이 사용하는데 그것을 자제 시켜야 합니다. 정말 필요할 때 사용하게 해야해요.`
 
 Linter result: Before → `VOICE-METAPHOR` (error). After → 0 errors, 0 warnings.
+
+### Pair 3
+
+Added 2026-12-15.
+
+- Before (AI): `같은 커밋에서 Go 코어와 에이전트 승인 기능을 함께 뺀 날, 핫스팟 iPad 60초 타임아웃 뒤 0.44초 연결 수락까지 작업 로그와 커밋으로 묶었습니다.`
+- After (Owner): `Go 코어와 에이전트 승인 기능을 한 커밋에서 빼고, 핫스팟 iPad 60초 타임아웃을 0.44초 연결 수락으로 줄인 과정까지 작업 로그와 커밋으로 정리했습니다.`
+
+What changed:
+
+1. `… 뺀 날, … 까지 … 묶었습니다` → `… 빼고, … 줄인 과정까지 … 정리했습니다`: the temporal noun clause `~한 날` is dropped. The two real actions (removing the features, shortening the timeout) are joined with Korean verbs, and `과정까지` names what the log and commits cover.
+2. `같은 커밋에서 … 함께 뺀` → `… 한 커밋에서 빼고`: the `함께` filler goes, and the commit becomes the place of the action.
+3. `묶었습니다` → `정리했습니다`: the predicate now matches the object (`작업 로그와 커밋으로 정리`).
+
+Linter result: Before → `VOICE-TEMPORAL-CLAUSE` (warning). After → 0 errors, 0 warnings. The rule fires only on an adnominal clause (final ㄴ/ㄹ) with an argument + ` 날,` + a non-time `까지` in the same sentence; `어느 날,` / `그날,` / `다음 날,` / `같은 날,` / bare `추운 날,`, time limits (`밤 12시까지`, `끝까지`) and ranges (`A에서 B까지`) pass. Wrap an intentional exception in `<!-- voice-ignore -->`.
