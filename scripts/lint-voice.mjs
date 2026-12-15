@@ -225,6 +225,35 @@ function leansOn(sentence) {
   while ((m = LEAN.exec(sentence))) if (!LEAN_PHYSICAL.test(m[1])) return m;
   return null;
 }
+// Dramatic-trailer calque ("The day I ..."): `<verb clause> 날, <object>까지 ...`. A clause ending in an adnominal
+// (ㄴ/ㄹ final: 뺀/한/하는/하던/할 ...) + 날 + comma is only flagged when a non-time 까지 follows in the same sentence.
+// Exempt: determiner-only heads (같은 날,), a bare clause with no argument before it (추운 날,), 그날/이날/어느 날/다음 날
+// (no adnominal verb), time or range 까지 (밤 12시까지, 끝까지, A에서 B까지).
+const DAY_CLAUSE = /([가-힣]+)[ \t]+날[ \t]*,[ \t]*/g;
+const DAY_DETERMINER = /^(?:같은|다른|그런|이런|저런|어떤|모든|온갖|이른|늦은)$/;
+const TIME_UNTIL = /(?:\d[\d.,]*\s*(?:시|시간|분|초|일|월|년|주|개월|분기)|끝|마지막|여기|거기|저기|지금|그때|이때|오늘|어제|내일|모레|아침|저녁|밤|새벽|낮|오전|오후|주말|월말|연말|언제|어디|여태|아직|이제|현재|최근|당일)$/;
+const RANGE_FROM = /(?:에서|부터|로부터)\s/;
+function temporalDayClause(sentence) {
+  DAY_CLAUSE.lastIndex = 0;
+  let m;
+  while ((m = DAY_CLAUSE.exec(sentence))) {
+    const head = m[1];
+    if (![4, 8].includes(jong(head[head.length - 1])) || DAY_DETERMINER.test(head)) continue;
+    const prev = sentence.slice(0, m.index).replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '').trimEnd();
+    const argument = prev.slice(prev.lastIndexOf(',') + 1).trim();
+    if (!argument) continue; // 추운 날, 쉬는 날, — the clause is a bare adjective/verb, not a described event
+    const start = m.index + m[0].length;
+    const rest = sentence.slice(start);
+    const until = /까지/g;
+    let u;
+    while ((u = until.exec(rest))) {
+      const chunk = rest.slice(0, u.index).split(',').pop();
+      if (TIME_UNTIL.test(chunk.trimEnd()) || RANGE_FROM.test(chunk)) continue;
+      return { index: m.index, text: sentence.slice(m.index, start + u.index + u[0].length) };
+    }
+  }
+  return null;
+}
 const TOPIC_COMMA = /(?:^|\s)(?:저|나|우리|이것|그것|이건|그건|결론|문제|핵심|요점)[은는],\s/;
 
 /**
@@ -242,6 +271,7 @@ export const RULES = [
   { id: 'VOICE-PARALLEL-ANTITHESIS', level: 'warning', koOnly: true },
   { id: 'VOICE-ESSAY-TIME', level: 'warning', koOnly: true },
   { id: 'VOICE-TOPIC-COMMA', level: 'warning', koOnly: true },
+  { id: 'VOICE-TEMPORAL-CLAUSE', level: 'warning', koOnly: true },
 ];
 
 function levelFor(rule, profile) {
@@ -285,6 +315,8 @@ export function lintText(source, { profile = 'blog' } = {}) {
     if (lv) add('VOICE-LIVES-IN', s.offset + lv.index, '"lives in" calque (…에 산다/살고 있다); use 놓입니다/들어 있습니다/저장됩니다/위치합니다', lv[0]);
     const ln = leansOn(s.text);
     if (ln) add('VOICE-METAPHOR', s.offset + ln.index, 'figurative "에 기댄/기대어" on a technical subject; use 의존한/전제한 (wrap in <!-- voice-ignore --> if intentional)', ln[0]);
+    const td = temporalDayClause(s.text);
+    if (td) add('VOICE-TEMPORAL-CLAUSE', s.offset + td.index, '"~한 날, ~까지 ~했습니다" trailer calque ("The day I ..."); join the actions with Korean verbs (A하고, B한 과정까지 …했습니다)', td.text);
     const checks = [
       ['VOICE-FIGURATIVE', FIGURATIVE, 'habitual figurative/emotional phrasing (녹여내다, 발목을 잡다, 숨결, 민낯, 품고 있다, 함정); use a plain engineering verb (포함한, 반영한, 제약이 된)'],
       ['VOICE-CLICHE', CLICHE, 'AI cliché phrase; say the concrete thing instead'],

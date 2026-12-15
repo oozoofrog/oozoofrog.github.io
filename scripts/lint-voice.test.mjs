@@ -368,3 +368,43 @@ test('shorts keeps LIVES-IN/CLICHE rules but drops REGISTER', () => {
 test('"함정" with voice-ignore passes under blog', () => {
   assert.deepEqual(lint('디코딩 코드에는 함정이 4개 있습니다. <!-- voice-ignore -->'), []);
 });
+
+// ---------- owner pair #3 (2026-12-15) ----------
+const PAIR3_BAD = '같은 커밋에서 Go 코어와 에이전트 승인 기능을 함께 뺀 날, 핫스팟 iPad 60초 타임아웃 뒤 0.44초 연결 수락까지 작업 로그와 커밋으로 묶었습니다.';
+const PAIR3_GOOD = 'Go 코어와 에이전트 승인 기능을 한 커밋에서 빼고, 핫스팟 iPad 60초 타임아웃을 0.44초 연결 수락으로 줄인 과정까지 작업 로그와 커밋으로 정리했습니다.';
+
+test('owner pair #3: "~한 날, ~까지 ~했습니다" Before warns VOICE-TEMPORAL-CLAUSE, After passes', () => {
+  assert.deepEqual(warnings(PAIR3_BAD), ['VOICE-TEMPORAL-CLAUSE']);
+  assert.deepEqual(errors(PAIR3_BAD), []);
+  assert.deepEqual(lint(PAIR3_GOOD), []);
+  assert.deepEqual(lint(PAIR3_GOOD, { profile: 'book' }), []);
+});
+
+test('VOICE-TEMPORAL-CLAUSE catches other verb-clause + 날, + 까지 trailers and reports the line', () => {
+  for (const s of ['서버를 옮긴 날, 로그 수집까지 끝냈습니다.', '처음 연결하던 날, 승인 화면까지 열어 봤습니다.', '앱을 올릴 날, 심사 메모까지 다시 썼습니다.', '- 서버를 옮긴 날, 로그 수집까지 끝냈습니다.'])
+    assert.ok(warnings(s).includes('VOICE-TEMPORAL-CLAUSE'), s);
+  const hit = lint(`첫 문단입니다.\n\n${PAIR3_BAD}`).find((i) => i.rule === 'VOICE-TEMPORAL-CLAUSE');
+  assert.equal(hit.line, 3);
+  assert.ok(hit.excerpt.endsWith('수락까지'), hit.excerpt);
+});
+
+test('VOICE-TEMPORAL-CLAUSE leaves ordinary Korean 날 phrases alone', () => {
+  const ok = [
+    '어느 날, 로그 수집까지 끝냈습니다.', '그날, 로그 수집까지 끝냈습니다.', '이날, 로그 수집까지 끝냈습니다.', '다음 날, 로그 수집까지 끝냈습니다.',
+    '같은 날, 로그 수집까지 끝냈습니다.', '첫 날, 로그 수집까지 끝냈습니다.', '추운 날, 로그 수집까지 끝냈습니다.', '쉬는 날, 로그 수집까지 끝냈습니다.',
+    '서버를 옮긴 날, 밤 12시까지 로그를 봤습니다.', '서버를 옮긴 날, 끝까지 로그를 봤습니다.', '서버를 옮긴 날, 서울에서 부산까지 이동했습니다.',
+    '서버를 옮긴 날, 로그를 남겼습니다.', '서버를 옮긴 날 로그 수집까지 끝냈습니다.', '서버를 옮긴 날까지 로그를 모았습니다.',
+    '12월 3일부터 12월 13일까지 서버를 옮겼습니다.', '비가 온 날 밤, 아침까지 로그를 봤습니다.',
+  ];
+  for (const s of ok) assert.ok(!has(s, 'VOICE-TEMPORAL-CLAUSE'), s);
+});
+
+test('VOICE-TEMPORAL-CLAUSE skips quotes, code, blockquotes, voice-ignore and profile ja', () => {
+  const bad = '서버를 옮긴 날, 로그 수집까지 끝냈습니다.';
+  assert.ok(!has(`그는 "${bad}"라고 적었습니다.`, 'VOICE-TEMPORAL-CLAUSE'));
+  assert.ok(!has(`\`\`\`\n${bad}\n\`\`\``, 'VOICE-TEMPORAL-CLAUSE'));
+  assert.ok(!has(`> ${bad}`, 'VOICE-TEMPORAL-CLAUSE'));
+  assert.ok(!has(`${bad} <!-- voice-ignore -->`, 'VOICE-TEMPORAL-CLAUSE'));
+  assert.ok(!has(bad, 'VOICE-TEMPORAL-CLAUSE', { profile: 'ja' }));
+  assert.ok(has(bad, 'VOICE-TEMPORAL-CLAUSE', { profile: 'sns' }));
+});
