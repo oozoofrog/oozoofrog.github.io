@@ -475,6 +475,97 @@ const jsonLd = {
     text-align: center;
   }
 
+  /* Visual-novel scene: a 16:9 illustration, then a dialogue plaque with a speaker badge.
+     Text uses --ink on --surface-bg and white on --frog-green (both above 7:1). */
+  :global(.post-content .vn-scene) {
+    margin: 2rem 0 0;
+  }
+
+  :global(.post-content .vn-scene img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    border-radius: 10px 10px 0 0;
+    border: 1px solid var(--surface-border);
+    border-bottom: 0;
+    background: #f4ead2;
+  }
+
+  :global(.post-content .vn-scene figcaption) {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--surface-bg);
+    border: 1px solid var(--surface-border);
+    border-top: 0;
+  }
+
+  :global(.post-content .vn-dialogue) {
+    position: relative;
+    margin: 0 0 1.75rem;
+    padding: 1.6rem 1.1rem 0.9rem;
+    background: var(--surface-bg);
+    color: var(--ink);
+    border: 1px solid var(--surface-border);
+    border-top: 3px solid var(--frog-green);
+    border-radius: 0 0 10px 10px;
+  }
+
+  :global(.post-content .vn-speaker) {
+    position: absolute;
+    top: -0.85rem;
+    left: 1rem;
+    padding: 0.1rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #fff;
+    background: var(--frog-green);
+    border-radius: 999px;
+  }
+
+  :global(.post-content .vn-dialogue p) {
+    margin: 0 0 0.45rem;
+    line-height: 1.75;
+  }
+
+  :global(.post-content .vn-dialogue p:last-child) {
+    margin-bottom: 0;
+  }
+
+  :global(.post-content .vn-details) {
+    margin: 1.4rem 0;
+    padding: 0.7rem 1rem;
+    background: var(--surface-bg);
+    color: var(--ink);
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    font-size: 0.93rem;
+  }
+
+  :global(.post-content .vn-details summary) {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--frog-green);
+  }
+
+  :global(.post-content .vn-details[open] summary) {
+    margin-bottom: 0.6rem;
+  }
+
+  :global(.post-content .vn-details ul) {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  :global(.post-content .vn-details li) {
+    margin: 0.25rem 0;
+    overflow-wrap: anywhere;
+  }
+
   :global(.post-content table) {
     width: 100%;
     border-collapse: collapse;
