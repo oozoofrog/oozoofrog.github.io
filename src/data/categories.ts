@@ -74,6 +74,9 @@ const categoryMap: Record<string, string> = {
   'vsc-lsp': 'tools',
   'settings': 'tools',
   'codex-routing-planning-vs-direct': 'tools',
+  'aistats-to-cydeck-stats-benchmark': 'tools',
+  'aistats-to-cydeck-stats-benchmark-en': 'tools',
+  'aistats-to-cydeck-stats-benchmark-ja': 'tools',
 
   // 유니코드 (2)
   'unicode': 'unicode',
