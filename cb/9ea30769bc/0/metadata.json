@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.5.6",
+  "checkpoint_id": "cb9ea30769bc",
+  "session_id": "c76093e4-576b-48ab-be8d-a30193e40676",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T10:30:22.777382Z",
+  "branch": "oozoofrog/skydive-vn-blog",
+  "checkpoints_count": 0,
+  "files_touched": [
+    "src/layouts/BlogPost.astro",
+    "src/content/blog/chatgpt-skydive-internal-architecture.md"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "297e19cd9e1b",
+  "token_usage": {
+    "input_tokens": 46,
+    "cache_creation_tokens": 107467,
+    "cache_read_tokens": 2322515,
+    "output_tokens": 30016,
+    "api_call_count": 23
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-15T10:30:22.74716Z",
+    "agent_lines": 334,
+    "agent_removed": 0,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 334,
+    "total_lines_changed": 334,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+You are working inside Orca, a multi-agent IDE. You are a dispatched worker.
+Your coordinator's Orca session ID is: orca_session_id:c320d6d5-19cc-4c2a-a46f-f59d22885cf7
+Your task ID is: task_83ead89ce44b
+Your Orca session ID is: orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db
+Configured model=claude-opus-5-5. If asked, quote these settings without guessing.
+
+The coordinator cannot see this chat. Reach it with the `orca orchestration` commands
+below: ask, report a blocker, and finish with one worker_done; it needs no progress mail unless
+the task asks. An unthreaded status to your own coordinator is recorded passively and does not wake it when sent without --item.
+Use task-update --note for progress. When you answer agent mail, answer only what it asks (you can reply to the same message id again with a later result); never send acknowledgements or thanks; write plain sentences with normal spacing.
+If your work is waiting on CI or a review, send worker_done now and say what is still pending.
+Do only this task, yourself: no subagents or helper workers unless the task asks.
+Terminals you open with `orca terminal create` or `split` close with this worker; add --keep-open to one the user keeps.
+
+=== CLI COMMANDS ===
+
+```sh
+  # Ask the coordinator, then end your turn; Orca wakes you with the answer.
+  # Never use a local question prompt such as AskUserQuestion; the
+  # coordinator cannot see or answer it.
+  orca orchestration ask --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --question "<your question>"
+
+  # Blocked, and the coordinator must act before you can continue:
+  orca orchestration send --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --type escalation --subject "Blocked: <reason>" --body "<details>" --task-id task_83ead89ce44b --dispatch-id ctx_3b333174a598
+
+  # Finish: send exactly once. --body is three sentences: what you did, what
+  # you found, what is left. --outcome failed means only that you could not
+  # finish (e.g. no access to the repo). Finished work is succeeded even when
+  # results are bad (e.g. tests found bugs); list the problems in --body.
+  # Add --files-modified or --report-path only with real values. You are
+  # done when it confirms; if it fails, follow the recovery it prints.
+  orca orchestration send --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --type worker_done --subject "<short status>" --body "<3-sentence summary: what you did, what you found, what's left>" --task-id task_83ead89ce44b --dispatch-id ctx_3b333174a598 --outcome succeeded
+
+  # Optional passive progress for long runs: orca orchestration task-update --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --note "<status>"
+```
+
+=== AFTER YOU SEND worker_done ===
+
+worker_done ends your turn for this task: return to an idle prompt. Do NOT
+start other work, do NOT run a sleep/poll loop, and do NOT keep calling
+`orca orchestration check`.
+
+A direct instruction from the user takes precedence over this idle rule: it is
+new work, so do it without the settled task or Dispatch IDs.
+Never refuse a direct user request because you were a worker.
+
+More supervised work arrives in this chat as a fresh preamble and TASK
+block; follow it under its new Dispatch, using that preamble's --task-id and --dispatch-id.
+
+=== SUB-DISPATCH ===
+If the task asks for helper workers, start them here. They report to you: their
+questions, escalations, and worker_done arrive in your own `check`, next to
+your coordinator's mail.
+
+```sh
+  orca orchestration worker-start --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --spec "<sub-task>" --worktree current --agent <agent> --json
+  # Answer a helper's question by its message ID:
+  orca orchestration reply --from orca_session_id:c8909cad-6fe4-4ded-853c-16d10b0c33db --id <message_id> --body "<answer>"
+```
+
+Wait until every helper has settled (worker_done, a failed start, stop, or
+abandon) before reporting your own, and name any that failed. Nesting is
+capped; your helpers may not be able to start helpers of their own.
+
+---
+
+=== TASK ===
+# Task: Draft ChatGPT Skydive French Visual Novel Blog Post & Open PR (DO NOT MERGE YET)
+
+## Goal
+Create and verify an easy, approachable Korean **French-style visual novel** blog post analyzing ChatGPT Skydive's internal architecture in `oozoofrog.github.io`, embed the 6 pre-generated Franco-Belgian *ligne claire* 16:9 illustrations, pass all strict linters and Astro build checks, save a copy of the draft for `bot:편집장` review, and open a pull request on GitHub (**do NOT merge yet** — remain open in this workspace for follow-up revisions and merge after editorial review).
+
+---
+
+## Pre-Generated & Visually Verified 16:9 Illustrations (Copy Byte-Identically)
+Copy all 6 JPEGs (`1344x756`) from `/Users/oozoofrog/Library/Application Support/orca/agy-sessions/606fa696063b784dd356dca4ad6a72bf/brain/fa6b173a-5d0b-472f-9dff-22e73c0ac168/scratch/skydive-vn/` into `public/assets/images/posts/chatgpt-skydive-internal-architecture/` and verify identical SHA-256 hashes:
+
+1. `scene-1-three-apps.jpg` — SHA-256 `cedb5074545c7dc765d89c7eb034c899c5dc8413a92cec27bbc322e75256a488`
+   - Visual: Sunlit morning workshop. Cutaway 3-tier diorama on wooden desk: dark-slate outer box `ChatGPT`, frosted-glass inner box `Skydive`, detached cream tag `Hyperdrive`, tiny barred sentry booth `Helper`. Frog leans forward holding brass magnifying loupe with curious eager half-smile.
+2. `scene-2-secret-passages.jpg` — SHA-256 `8c2d65af0f3a4023f49f5cbfc59ae0da1dece7cbc098e37c16ae5fc2edf03a8b`
+   - Visual: Schematic board on studio desk showing three pathways linking outer box, glass room, and sentry booth: warm brass bridge `sky.node`, sealed slate-blue pneumatic tube + key pictogram `settings.sock`, sage-green bell wire from keycap through barred glass pane `XPC`. Frog holds fountain pen near chin with thoughtful wry smile.
+3. `scene-3-eyes-and-ears.jpg` — SHA-256 `ac238e1af6865063371f753211b0013cc9c32985efd262b06012110b858253f2`
+   - Visual: Triple-frame cutaway blueprint stand: sound-wave antenna `WebRTC`, optical viewfinder over miniature monitor, trimmed tree diagram stopping cleanly at a horizontal brass ruler `AX`. Frog looks attentively with approving expression beside mug.
+4. `scene-4-two-hands-safety.jpg` — SHA-256 `5070a96e177ceea92090b33e4066536ef8eb5ec658c39a889be729a6389e460b`
+   - Visual: Golden afternoon desk. Frog's real olive-green hand rests calmly on slate trackpad beside compact keyboard; on monitor, separate arrow cursor pauses politely behind a striped barrier gate next to a closed padlock pictogram (zero text). Reassured knowing half-smile.
+5. `scene-5-liquid-glass-atelier.jpg` — SHA-256 `f2b8487a828cbabd11a78dd1bbb0ed9c1c252b4e105c64db091738990ace8ebc`
+   - Visual: Twilight Parisian conservatory atelier. Monitor shows Liquid Glass pill capsule, layered petal/lens refracting orb, smooth terracotta ink loop circling a minimal button, gear settings card + 3-icon permission sidecar (mic, screen frame, accessibility figure). Two upright desk tent cards read `macOS 26` and `Metal`. Frog holds cream mug with warm wonder.
+6. `scene-6-static-boundary.jpg` — SHA-256 `55473ca7f655a1606c543f654e4e08dd3a2297a455dc496a4acd24203039ee9f`
+   - Visual: Blue-hour evening atelier lit by warm brass desk lamp. Folded blueprint `Skydive`, closed notebook, steaming mug on desk. Closed frosted-glass double door with keyhole separates static desk from faint dotted live waves outside. Frog closes notebook with honest candid wry smile.
+
+---
+
+## Verified Static-Analysis Technical Dossier (2026-12-15, ONLY Ground Truth Allowed)
+All facts below were directly verified on this Mac (2026-12-15) via static inspection of `/Applications/ChatGPT.app`, `Info.plist`, `codesign -d --entitlements`, `otool -L`, Mach-O symbols/strings, `app.asar` JS bundles, and bundled `.metal` shaders. **No live runtime packet capture or dynamic execution trace was performed** — preserve this boundary faithfully.
+
+### 1. Packaging & Dual-App Topology (Electron Host + Native Swift macOS 26+ Companion)
+- **Host App**: `/Applications/ChatGPT.app`
+  - `CFBundleIdentifier`: `com.openai.codex`, version `26.1212.21740` (build `41015`), `LSMinimumSystemVersion`: `13.0`
+  - Runtime: Electron / Owl (`owl-electron-app.json`: `codex-apps/electron`), `app.asar` (29.2 MB), `webview.asar` (436.6 MB), bundled `codex-cli` (`0.178.0-alpha.5`), native N-API addon `Contents/Resources/native/sky.node` (1.4 MB, Swift module `SkyNative`)
+  - Entitlements: App Sandbox OFF, App Groups `2DC432GLL2.com.openai.codex.notifications` and `2DC432GLL2.com.openai.sky.CUAService`
+- **Nested Native Companion App**: `/Applications/ChatGPT.app/Contents/Resources/Skydive.app`
+  - Legacy codename symlink: `Contents/Resources/Hyperdrive.app -> Skydive.app` (and JS settings migration still maps `"Open Hyperdrive"` → `"Open Skydive"`, `"Stop Hyperdrive"` → `"Stop Skydive"`)
+  - `CFBundleIdentifier`: `com.openai.sky.dive`, version `26.1213.1002518`, commit `8669f6d18f21afd95f8c96c3555a3cce6f89c687`
+  - `LSMinimumSystemVersion`: **`26.0`** (macOS 26+ only, separated from the host app's macOS 13.0 floor)
+  - Single native Swift Mach-O executable: `Contents/MacOS/Skydive` (**18.2 MB**), App Sandbox **OFF**, App Group `2DC432GLL2.com.openai.sky.Skydive`, `apple-events` + `audio-input` entitlements
+  - Usage strings: `"Skydive uses your mic so you can control your Mac with your voice."`, `"Skydive looks at your screen to help you use your Mac."`
+- **Sandboxed Resident Hotkey Helper**: `Skydive.app/Contents/SharedSupport/SkydiveHelper.app`
+  - `CFBundleIdentifier`: `com.openai.sky.dive.agent`, 255 KB native Swift binary, `LSUIElement = true`, **App Sandbox ON**
+  - Registered via `Contents/Library/LaunchAgents/SkydiveHelper.plist` (`MachServices: com.openai.sky.dive.agent`, `RunAtLoad = true`, `KeepAlive` on non-clean exit)
+
+### 2. Host (`ChatGPT.app`) ↔ `Skydive.app` ↔ `SkydiveHelper.app` Bridge & Security
+- **Gating & Signed Staging** (`app.asar` `.vite/build/early-bootstrap-916-*.js`):
+  - Requires macOS `>= 26` and Statsig gate `codex-app-skydive`.
+  - When `SkydiveSupportsWorkspaceLaunch = true`, stages `Skydive.app` into `<userData>/skydive/Skydive.app`, verifies `codesign --verify --deep --strict -R=cdhash H"<cdhash>"` + Apple Team ID `2DC432GLL2`, and performs idle-safe updates (`update-if-idle` + `--retire-agent`).
+- **Native N-API Bridge (`Resources/native/sky.node`, `SkyNative`)**:
+  - Process lifecycle (`runningNativeApp`, `openNativeApp`, `reopenNativeApp`, `spawnManagedNativeApp`), menu bar (`StatusItemController`), frontmost window inspection (`CGWindow`), modifier key capture (`ModifierCaptureSession`), floating PIP (`RemoteHostedPIPContentService`, `PIPStack*`).
+- **Authenticated Unix Domain Socket IPC (`/tmp/codex-skydive-*/settings.sock`)**:
+  - `ChatGPT.app` listens on a temporary Unix domain socket and authenticates Skydive with a 32-byte random hex token (`SKYDIVE_SETTINGS_TOKEN`).
+  - NDJSON line protocol syncs launcher state (`visible`/`working`/`returning`/`closed`), settings (`launcherShortcut`, `stopShortcut`, `modelSpeed`), account handoff (`userID`, `accountID`), stop commands, and update confirmation (`agent-ready`).
+- **Global Hotkey XPC Agent (`SkydiveHelper` ↔ `Skydive`)**:
+  - Uses `NSXPCListener`/`NSXPCConnection` (`com.openai.sky.dive.agent`) + `SkydiveSupport.CarbonHotKey` (`SkydiveShortcutAgent`/`SkydiveShortcutClient`) to listen for the global launcher shortcut (`KeyboardShortcuts_toggleLauncher`) while sandboxed, waking the main `Skydive.app` on demand.
+
+### 3. Six Internal Swift Subsystem Layers inside `Skydive` (18.2 MB)
+1. **Realtime Transport & Backends** (`SkydiveTransceiver`, `LiveKitWebRTC.framework`, `SwiftProtobuf`, `Network`):
+   - `TransceiverPeer` connects via `LiveKitWebRTC` (audio/video + DataChannel) and `/realtime/sd`.
+   - Session backend enum defines 3 backends: `DRIVER`, `TRANSCEIVER_APP`, `TRANSCEIVER_NATIVE`; supports `TEXT` and `VOICE` input modes, includes `WebSocketLogWindow` (commands/notes/reasoning debug log), and embeds `CodexCLIExecutableLocator` (`codex-cli/CodexCLI.app/Contents/MacOS/codex`).
+2. **Screen Capture & Remote Desktop** (`DesktopCapture`, `RemoteDesktop`, `ScreenCaptureKit`, `VideoToolbox`, `IOSurface`):
+   - `ScreenCaptureKit` capture aligned with WebRTC frame timestamps (`webrtc_frame_timestamp_ns`).
+   - Also contains a full `RemoteDesktop` module (`RemoteDesktopConnection`, `RemoteDesktopPairing`, `RemoteDesktopPeer`, `RemoteVideo`, `RemoteDesktopWindow`).
+3. **Transactional Accessibility (AX) Tree Engine** (`AccessibilitySupport`, `ComputerUseCore`, `ApplicationServices`):
+   - `UIElementTreeTransaction`, `LMReadableElement`, `AXManualAccessibility`, `SystemFrontmostApplicationTracker`, `KeyWindowTracker`, `AccessibilityDifferenceLineBudgetExceeded` — transactional AX tree diffing with explicit line/token budgets rather than naive full-tree dumps.
+4. **Input Control & Human-vs-Agent Safety** (`DesktopControl`, `IOKit`, `ScriptingBridge`, `Carbon`):
+   - `LocalCommandExecutor` executes via `IOHIDPostEvent`, `CGEvent`, and `ScriptingBridge` (AppleEvents) with `ClickPacing`.
+   - `PhysicalInputMonitor`, `VirtualInputRouter`, `PointerPassthrough`, and `SecureInputFocus` separate user physical input from virtual agent input and handle passthrough / secure-input focus.
+5. **macOS 26 Liquid Glass UI, Custom Metal Shaders & On-Screen Ink** (`Skydive`, `SkyUI`, `Animation`, `Metal`, `MetalPerformanceShaders`):
+   - Liquid Glass UI (`GlassComposer`, `GlassDockTile`, `GlassMicrophoneWaveform`, `ActivityPlatter`, `AgentCursorView` + `CUACursor.tiff`).
+   - Direct on-screen annotation overlay: `DesktopDrawingOverlay` (`InkMotion`, `InkTracking`, `DrawingLabelLayer`, `SubmittedInk.metallib` with `Inkwash` MIT license).
+   - Custom Metal shaders: `BlossomSurface.metal` (voice-reactive lens/petal orb with optical refraction and breath scale) and `DockMotionBlur.metal` (21-tap shutter motion blur).
+6. **Permission Coaching & Local Storage** (`SkyPermissions`, `SQLite`, `SQLiteSchema`, `TOML`, `Statsig`, `CryptoKit`, `LightweightCodeRequirements`):
+   - `SystemSettingsAccessCoordinator` + `SystemSettingsAccessoryWindow` attach a guided overlay beside macOS System Settings to walk through Mic, Screen Recording, and Accessibility TCC permissions (`--skydive-after-tcc-restart`).
+   - Embedded `SQLite`/`TOML` stores history checkpoints and local memory/config.
+
+### 4. Local State Observed on This Mac
+- `defaults read com.openai.sky.dive`: `skydive.onboardingStep = complete`, `registeredAgentBundle = Skydive.app`, `skydive.launcherInput = text`, `skydive.nativeMic = 0`.
+
+### 5. Explicit Scope / Limitations to Preserve
+- Static analysis only (bundle layout, `Info.plist`, `codesign`, `otool`, Mach-O symbols/strings, `app.asar`, `.metal` shaders).
+- Live network traffic, full `/realtime/sd` Protobuf schema, LiveKit server-side model routing, and runtime CPU/memory benchmarks were **not measured**.
+
+---
+
+## Owns
+1. **Inspect existing repo conventions FIRST**:
+   - Read `package.json`, `src/content.config.ts` (or `src/content/config.ts`), `src/layouts/BlogPost.astro`, `src/styles/` CSS files, `scripts/` (especially `lint-voice`, `lint-comic`, etc.), and recent published posts in `src/content/blog/` (including `quantum-computer-30m-krw-ep1.md` and latest 2026-12-14/15 posts) so frontmatter fields, image URL paths, dark-mode theme tokens, and existing VN CSS classes match 100%.
+2. **Copy all 6 illustrations**:
+   - Copy the 6 JPEGs into `public/assets/images/posts/chatgpt-skydive-internal-architecture/` and verify SHA-256 matches the hashes above.
+3. **French Visual Novel Layout & CSS (WCAG-AAA, light + dark safe)**:
+   - Inspect whether `.vn-illustration` or `.vn-scene` styles already exist. Add clean, minimal CSS (`.vn-scene`, `.vn-dialogue`, `.vn-speaker`, `.vn-details`) ONLY if not already present (reusing existing classes where appropriate) ensuring:
+     - High contrast (`>= 7:1`) in both light and dark modes (do NOT invent colors that clash with existing site theme variables).
+     - Clean responsive framing, crisp caption, clean dialogue plaque with speaker badge (`개구리`) and zero explanatory prose clutter (`interface-first-design`).
+4. **Write `src/content/blog/chatgpt-skydive-internal-architecture.md`**:
+   - **Slug**: `chatgpt-skydive-internal-architecture`
+   - **Working Title**: `"ChatGPT 앱 속 macOS 26 전용 별관, Skydive 내부 구조를 열어 보았습니다"` (keep under natural concise Korean style; avoid forbidden title patterns like `~하기`, `~세 가지 이유`, `~살아남는 법`, `~는 왜...`).
+   - **Frontmatter**: Match the repo's schema (published post — confirm `public: true` vs omitting `draft`, `date: 2026-12-15 19:30:00 +0900`, `summary`, `categories`, `tags`, hero image if schema uses one).
+   - **Structure & Style (Easy, Approachable French-Style Visual Novel)**:
+     - **6 Scenes** matching the 6 CGs (`scene-1-three-apps.jpg` through `scene-6-static-boundary.jpg`).
+     - Each scene opens directly with its 16:9 illustration (`<figure class="vn-scene">`) + a concise **French VN dialogue box** (`<div class="vn-dialogue">`) featuring speaker badge `개구리` and 2–3 natural, approachable conversational lines in `합니다체` reacting to what is on the desk/screen.
+     - Below each dialogue box, write clear, accessible Korean explanation (`합니다체`) so readers without macOS internals expertise can follow effortlessly: explain `Electron`, `Mach-O`, `App Sandbox`, `N-API`, `Unix 도메인 소켓`, `NDJSON`, `XPC`, `WebRTC`, `접근성(AX) 트리`, `TCC 권한`, `Metal 셰이더` in plain Korean right on first mention!
+     - Include compact summary tables for quick scanning AND collapsible `<details class="vn-details">` ("정적 분석 원문 근거 보기") holding exact symbols, bundle IDs, entitlements, file sizes, commit hashes, and socket/shader identifiers so senior engineers can inspect every raw detail without cluttering the story flow.
+     - **CRITICAL HTML+Markdown rule**: Inside `<div class="vn-dialogue">` or `<details>`, write explicit valid HTML (`<p>`, `<strong>`, `<code>`, `<ul>`, `<li>`) OR guarantee proper Astro/CommonMark blank lines and zero indentation traps — NEVER leave raw `**...**` or `` `...` `` unrendered in `dist/blog/chatgpt-skydive-internal-architecture/index.html`!
+   - **Strict Korean Voice & Anti-Slop Rules (`합니다체` + `unslop` + `korean-rules.md`)**:
+     - **100% `합니다체`** across every heading, dialogue plaque, caption, table note, `<details>`, and body paragraph.
+     - **ZERO** `"코드 조각"`, `"함정"` in body prose, `"~에 산다/살고 있다"` (`lives in`), `"~에 기댄"`, `"품다"`, `"녹여내다"`, `"발목을 잡다"`.
+     - **ZERO** `"~한 날, ~까지 ~했습니다"` temporal noun-clause trailer calques.
+     - **ZERO** artificial staccato contrast pairs (`"‘A’를 뺐습니다. ‘B’는 남겼습니다."`).
+     - **ZERO** AI openers/closers (`"함께 살펴보겠습니다"`, `"우연이 아닙니다"`, `"~한 것입니다"`, `"떠올려 보셔도 좋겠습니다"`).
+     - **ZERO** self-explanatory meta-info banners (`"이 글은 ~형식으로 작성했습니다"`, `"읽는 시간"`, `"대상 독자"`).
+     - **ZERO** redundant `"약 100여 개"` or unverified `"정확히/딱"` claims; preserve EVERY fact from the Static-Analysis Technical Dossier accurately and clearly state the static-analysis boundary in Scene 6 (no live network capture, no `/realtime/sd` Protobuf schema, no server-side routing, no runtime CPU/memory benchmarks).
+5. **Run ALL Verification Checks (Every command MUST exit 0)**:
+   - `python3 -I -S -B /Users/oozoofrog/.gemini/config/plugins/unslop/skills/unslop/scripts/unslop_lint.py src/content/blog/chatgpt-skydive-internal-architecture.md --lang ko --medium blog --strict` (must report 0 errors, 0 warnings)
+   - Every `npm run lint*` script defined in `package.json` (e.g., `lint:voice`, `lint:comic`, etc.)
+   - `npm run build` (must succeed cleanly; also verify `dist/blog/chatgpt-skydive-internal-architecture/index.html` exists, all 6 images exist under `dist/assets/images/posts/chatgpt-skydive-internal-architecture/`, all `<img src>` paths match, and NO raw markdown syntax like `**` or `` ` `` appears unrendered inside `.vn-dialogue` / `.vn-details` in the built HTML).
+6. **Save Copy for Editorial Cross-Review**:
+   - Copy the exact final `src/content/blog/chatgpt-skydive-internal-architecture.md` to `/Users/oozoofrog/Library/Application Support/orca/agy-sessions/606fa696063b784dd356dca4ad6a72bf/brain/fa6b173a-5d0b-472f-9dff-22e73c0ac168/scratch/skydive-vn/draft-for-editor.md`.
+7. **Commit, Push & Open PR (DO NOT MERGE)**:
+   - Stage changes cleanly on the child branch, commit, push to `origin`, and open a PR against `main` via `gh pr create`.
+   - **STOP BEFORE MERGING** — wait for follow-up instructions after `bot:편집장` review!
+
+## Must not touch
+- Do NOT merge or squash-merge the PR yet.
+- Do NOT modify existing blog posts, comic-style specs (`comic-style/ligne-claire-calm/*`), or unrelated layouts/scripts.
+
+## Done means
+All 6 `1344x756` JPEGs copied with verified SHA-256, `chatgpt-skydive-internal-architecture.md` + minimal VN CSS cleanly integrated, `unslop_lint.py --strict` + all `npm run lint*` + `npm run build` exit 0, rendered `dist/` HTML inspected and clean, `<scratch>/draft-for-editor.md` saved, and an unmerged PR opened on GitHub.
+
+## Evidence rule
+Report:
+1. Worktree path, branch name, commit SHA, PR number & URL
+2. SHA-256 verification for all 6 copied JPEGs
+3. Exact commands and exit codes/output counts for `unslop_lint.py --strict`, all `npm run lint*`, `npm run build`, and `dist/` HTML checks
+4. Confirmation that `<scratch>/draft-for-editor.md` matches the committed post byte-for-byte.
+
+Placement: this machine (local), the user named it.
