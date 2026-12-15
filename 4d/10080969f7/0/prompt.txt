@@ -1,0 +1,217 @@
+You are working inside Orca, a multi-agent IDE. You are a dispatched worker.
+Your coordinator's Orca session ID is: orca_session_id:e806d4b9-228f-4cdb-bf14-d00fbd459675
+Your task ID is: task_f8ad2a543674
+Your Orca session ID is: orca_session_id:e5c3e6b0-497a-4181-96a2-e19994db6c32
+Configured model=claude-opus-5-5 effort=high. If asked, quote these settings without guessing.
+
+The coordinator cannot see this chat. Reach it with the `orca orchestration` commands
+below: ask, report a blocker, and finish with one worker_done; it needs no progress mail unless
+the task asks. An unthreaded status to your own coordinator is recorded passively and does not wake it when sent without --item.
+Use task-update --note for progress. When you answer agent mail, answer only what it asks (you can reply to the same message id again with a later result); never send acknowledgements or thanks; write plain sentences with normal spacing.
+If your work is waiting on CI or a review, send worker_done now and say what is still pending.
+Do only this task, yourself: no subagents or helper workers unless the task asks.
+Terminals you open with `orca terminal create` or `split` close with this worker; add --keep-open to one the user keeps.
+
+=== CLI COMMANDS ===
+
+```sh
+  # Ask the coordinator, then end your turn; Orca wakes you with the answer.
+  # Never use a local question prompt such as AskUserQuestion; the
+  # coordinator cannot see or answer it.
+  orca orchestration ask --from orca_session_id:e5c3e6b0-497a-4181-96a2-e19994db6c32 --question "<your question>"
+
+  # Blocked, and the coordinator must act before you can continue:
+  orca orchestration send --from orca_session_id:e5c3e6b0-497a-4181-96a2-e19994db6c32 --type escalation --subject "Blocked: <reason>" --body "<details>" --task-id task_f8ad2a543674 --dispatch-id ctx_d8de2407f175
+
+  # Finish: send exactly once. --body is three sentences: what you did, what
+  # you found, what is left. --outcome failed means only that you could not
+  # finish (e.g. no access to the repo). Finished work is succeeded even when
+  # results are bad (e.g. tests found bugs); list the problems in --body.
+  # Add --files-modified or --report-path only with real values. You are
+  # done when it confirms; if it fails, follow the recovery it prints.
+  orca orchestration send --from orca_session_id:e5c3e6b0-497a-4181-96a2-e19994db6c32 --type worker_done --subject "<short status>" --body "<3-sentence summary: what you did, what you found, what's left>" --task-id task_f8ad2a543674 --dispatch-id ctx_d8de2407f175 --outcome succeeded
+
+  # Optional passive progress for long runs: orca orchestration task-update --from orca_session_id:e5c3e6b0-497a-4181-96a2-e19994db6c32 --note "<status>"
+```
+
+=== AFTER YOU SEND worker_done ===
+
+worker_done ends your turn for this task: return to an idle prompt. Do NOT
+start other work, do NOT run a sleep/poll loop, and do NOT keep calling
+`orca orchestration check`.
+
+A direct instruction from the user takes precedence over this idle rule: it is
+new work, so do it without the settled task or Dispatch IDs.
+Never refuse a direct user request because you were a worker.
+
+More supervised work arrives in this chat as a fresh preamble and TASK
+block; follow it under its new Dispatch, using that preamble's --task-id and --dispatch-id.
+
+=== SUB-DISPATCH ===
+If the task asks for helper workers, start them here. They report to you: their
+questions, escalations, and worker_done arrive in your own `check`, next to
+your coordinator's mail.
+
+```sh
+  orca orchestration worker-start --from orca_session_id:e5c3e6b0-497a-4181-96a2-e19994db6c32 --spec "<sub-task>" --worktree current --agent <agent> --json
+  # Answer a helper's question by its message ID:
+  orca orchestration reply --from orca_session_id:e5c3e6b0-497a-4181-96a2-e19994db6c32 --id <message_id> --body "<answer>"
+```
+
+Wait until every helper has settled (worker_done, a failed start, stop, or
+abandon) before reporting your own, and name any that failed. Nesting is
+capped; your helpers may not be able to start helpers of their own.
+
+---
+
+=== TASK ===
+# Task: Write, verify, and open PR for AIStats → Cydeck Rebranding & Stats vs Cydeck Benchmark Blog Posts (KO / EN / JA)
+
+Item: #374
+
+## 1. Source Inputs to Read First
+1. Read `/Volumes/InternalFast/tmp/blogger-cydeck-handoff.md` verbatim.
+2. Inspect this `oozoofrog.github.io` worktree to discover the exact multilingual blog layout, slug/directory naming (check recent KO/EN/JA posts such as the `remote-mac-swiftail` or other trilingual posts), frontmatter schema (including `lang`, translation/alternate links, tags, date, summary/description, cover/hero image conventions), image storage/optimization conventions, `voice-style/voice-pairs.md` (if present), `scripts/lint-voice.mjs`, and `package.json` scripts.
+3. Optionally check `/Users/oozoofrog/develop/apps/aistats` and `/Users/oozoofrog/develop/tools/Swiftal` read-only ONLY to confirm exact symbol names or CLI command behavior (`cydeck devices`, `GPURotor`, `SwiftalMetalContext`, `HighLoadPolicy`, `MetalFrameDriver`, `get_external_devices`). Never invent or extrapolate any unmeasured numbers.
+
+## 2. Evidence & Fact Rules (100% Strict Fidelity to `/Volumes/InternalFast/tmp/blogger-cydeck-handoff.md`)
+Preserve EVERY verified number, unit, percentage, multiplier, and caveat verbatim:
+- **Repository**: `https://github.com/oozoofrog/cydeck` (renamed from `oozoofrog/aistats`, MIT License, 100% local, zero telemetry)
+- **Landing page**: `https://oozoofrog.dev/cydeck/`
+- **Rendering engine**: `https://github.com/oozoofrog/Swiftal` (`v0.6.0`, pure-Swift Metal UI DSL with background layout)
+- **Latest release**: `v0.12.0` (`https://github.com/oozoofrog/cydeck/releases/tag/v0.12.0`, Universal `arm64 + x86_64`, Apple Developer ID signed + double-notarized + stapled DMG)
+- **Install commands**:
+  ```sh
+  brew install --cask oozoofrog/tap/cydeck && open -a Cydeck
+  cydeck install claude-code   # or codex, antigravity, claude-desktop, cursor, all
+  ```
+- **Rebrand reason & scope**:
+  - `AIStats` risked confusion with `exelban/stats` forks or generic AI dashboards.
+  - **Cydeck** (Cyberdeck) matches the real product identity: pure-Metal X-Ray HUD + CRT bezelless panel + `v0.12.0` Concept B Ripperdoc Implants Bay with zero-TCC external device detection (`6` canonical slots: `TB5 DOCK`, `OPTICS`, `AUDIO`, `STORAGE`, `LINK`, `UPLINK`) + `cydeck devices` CLI + `<4 KiB` local MCP server for AI coding agents (`get_system_stats`, `get_top_processes`, `get_external_devices`, etc.).
+  - Full EN/KO UI parity (`306` localized keys) across `320pt–440pt` responsive widths.
+- **Test machine**: Apple M4 Pro (`12`-core: `8P + 4E`), macOS `27.2.1`.
+- **`v0.9.0` (`Swiftal 0.4.1`) baseline**:
+  - Active X-Ray HUD consumed `18–20%` CPU (`10s` active `top` avg `19.8%`, median `18.5%`; `1h` cumulative avg `6.73%`).
+  - Meanwhile, `11` idle `mcp` server processes consumed `0.0%` CPU.
+  - Root cause: `60Hz` full-scene invalidation + per-frame CoreText glyph reshaping (`GlyphAtlas.prepare` accounted for `302 / 411` render samples; `CTLineCreateWithAttributedString` `172 / 411`).
+- **Stage 1 + 2 (`Swiftal 0.5.0` zero-layout `GPURotor` + CoreText/GlyphAtlas cache; Release 3-Way `5×` interleaved benchmark, `3s` warmup + `10s` `proc_pid_rusage`)**:
+  - Same `60Hz` (`before_60` → `after_gpu_60`):
+    - Total CPU: `15.41% → 7.41%` (`-51.9%`)
+    - User CPU: `9.00% → 2.81%` (`-68.8%`)
+    - Instructions: `311.6 → 88.9 M inst/s` (`-71.5%`, `3.5×` reduction)
+    - Wakeups: `146.9 → 90.8/s` (`-38.2%`)
+  - Default adaptive pacing (idle fan `30Hz` / fault sparks `60Hz`, `before_60` → `after_gpu_30`):
+    - Total CPU: `15.41% → 4.90%` (`-68.2%`)
+    - User CPU: `9.00% → 1.75%` (`-80.6%`)
+    - Instructions: `311.6 → 59.2 M inst/s` (`-81.0%`, `5.3×` reduction)
+    - Wakeups: `146.9 → 45.8/s` (`-68.8%`)
+  - Offscreen `--bench-overlay` (`5×` interleaved):
+    - Full rebuild path: `0.123 → 0.018 ms/frame` (`6.8×` faster)
+    - Zero-layout `GPURotor` path: `0.0054 ms/frame` (`22.8×` faster, `-95.6%`, `0` layout passes, `gpu-only 100%`, `0` rebuilds)
+  - `5s` `sample` verified all `5` original hotspots (`GlyphAtlas`, `CTLineCreate`, `makeCTFont`, `tickMotion`, `SwiftalEngine.drain`) dropped to `0` samples.
+- **Stage 3 (`Swiftal 0.6.0` Full Pure-Metal Main Panel + Shared `SwiftalMetalContext` + `0`-Byte Hidden-Host Purge)**:
+  - Main Panel `--bench-panel` (`60` frames):
+    - Ambient: `0.0260 ms` main / `0.0000 ms` layout / `0.0313 ms` encode / `1.3145 ms` GPU / `0` layout passes
+    - CRT burst: `0.0240 ms` main / `0.0000 ms` layout / `0.0343 ms` encode / `0.5650 ms` GPU / `0` layout passes
+  - `100`-cycle open/close retention regression: every close returned shared Metal context recreatable resources to `0 bytes` (`atlasBytes: 0`, `intermediateTextureBytes: 0`, `geometryBufferBytes: 0`, `glyphBufferBytes: 0`, `streamBufferBytes: 0`, `activeRendererCount: 0`; peak tracked recreatable bytes `1,603,952 bytes`).
+  - No animation shedding at `100%` CPU: `HighLoadPolicy` throttles only process-table scans (`2/4/6s`); GPU animations run on a dedicated `.userInteractive` display-link thread (`MetalFrameDriver`, `9` completed frames during a `150ms` `MainActor` stall with `0` main-thread callbacks).
+- **Mutually-Isolated Head-to-Head Benchmark (`Cydeck` vs `Stats v3.1.4` `exelban/stats`)**:
+  - Methodology: Apple M4 Pro (`12`-core), macOS `27.2.1`. Each app was measured standalone while the other app was completely terminated. After warmup, `15` samples at `1`-second intervals were collected via `top`, `ps`, and `footprint`.
+  - Note on rename timing: This head-to-head run was executed on the exact `Swiftal 0.6.0` engine (`v0.10.0`) immediately prior to the `AIStats → Cydeck` rename.
+  - Exact 8-row table values:
+    | Metric (15s standalone measurement) | **Cydeck (Menu Bar Only, HUD OFF)** | **Stats v3.1.4 (Menu Bar Only)** | **Cydeck (X-Ray Metal HUD 30 FPS ON)** |
+    |---|---:|---:|---:|
+    | **CPU avg** *(1 core = 100%)* | **0.73%** | 4.21% | 5.05% |
+    | **CPU median** | **0.70%** | 3.80% | 5.00% |
+    | **CPU range (min–max)** | **0.0% – 2.0%** | 2.3% – 7.3% | 3.5% – 6.7% |
+    | **Physical Footprint (`footprint`)** | **46 MB** | 74 MB | 160 MB *(Graphics ~102 MB)* |
+    | **Malloc Heap (Large + Small)** | **40 MB** *(29 + 11 MB)* | 60 MB *(29 + 31 MB)* | 46 MB *(29 + 17 MB)* |
+    | **RSS (`ps`)** | **105 MB** | 141 MB | 122 MB |
+    | **Context Switches (CSW/s)** | **47.8 /s** | 286.5 /s | 900.9 /s |
+    | **Threads** | **7 – 8** | 9 – 11 | 9 |
+  - Key takeaways:
+    1. 1:1 Menu-Bar-Only Comparison: Cydeck uses `5.74×` less CPU (`0.73%` vs `4.21%`, `-83%`), `38%` smaller Physical Footprint (`46 MB` vs `74 MB`, `-28 MB`), and `6.0×` fewer context switches (`47.8/s` vs `286.5/s`).
+    2. With Always-On `30 FPS` Metal X-Ray HUD: Even while continuously animating GPU fan blades, Liquid Glass, and `1s` hardware sensors, Cydeck uses `5.05%` CPU (`+0.84%p` / `+0.84 percentage points` vs menu-bar-only Stats) and `46 MB` Malloc heap (still lower than Stats' `60 MB`); the `~102 MB` difference in Physical Footprint is Metal/CoreAnimation graphics surfaces, which drop back to `0 bytes` when the HUD/panel is closed.
+    3. Both apps show a shared `29 MB` `Malloc Large` region observed as macOS system-common allocation.
+- **Explicit Measurement Limits (mandatory section)**:
+  - Open-panel / open-popover peak comparison between Cydeck and Stats was **not measured**.
+  - Post-rename `v0.12.0` re-benchmark against `Stats` was **not re-run** (`v0.12.0`'s external device probe runs only while the Main Panel is exposed at `4s` intervals and stops when hidden/closed, so menu-bar-only and HUD-only paths remain unchanged).
+  - `Stats` initially hung on `v3.1.0` during its built-in `hdiutil` self-update (`v3.1.0 → v3.1.4`), so the fair benchmark used stabilized `v3.1.4` after `12s` warmup.
+  - Single test host (Apple M4 Pro, `12`-core, macOS `27.2.1`); Intel Macs and other Apple Silicon chips were **not measured**.
+
+## 3. Visual Assets & Honest Captions
+Copy and optimize into the blog's image asset directory following existing post conventions (e.g., WebP/PNG per existing blog assets):
+- `/Users/oozoofrog/develop/apps/aistats/docs/design/mockups/cydeck-seamless-flow.png` (Concept B 4-stage prototype — MUST be captioned honestly as the Concept B design mockup, noting the footer shows `v0.11.2`, NOT as a live `v0.12.0` capture)
+- `/Volumes/InternalFast/tmp/cydeck-verify/normal.png` (KO `380pt` Internal panel verification render) & `/Volumes/InternalFast/tmp/cydeck-verify/normal-en.png` (EN `380pt` Internal panel verification render — use in EN & JA)
+- `/Volumes/InternalFast/tmp/cydeck-verify/implants.png` (KO `380pt` Implants panel verification render) & `/Volumes/InternalFast/tmp/cydeck-verify/implants-en.png` (EN `380pt` Implants panel verification render — use in EN & JA)
+- `/Users/oozoofrog/develop/apps/aistats/Resources/AppIcon.png` (use if cover/icon fits existing blog layout)
+
+Caption `normal` and `implants` renders honestly as `380pt` verification renders (noting they include a synthetic test process fixture in the process list) so readers are never misled.
+Write localized `alt` text in each post's language; in KO keep alt/caption in `합니다체` or plain noun phrases matching `lint-voice.mjs`.
+
+## 4. Shared Structure & Writing Standards (KO / EN / JA)
+Use the **exact same 7 `##` sections** (same order and heading count across KO, EN, JA; conclusion-stating headings except the plain Limits heading):
+- Lede (`3–4` crisp sentences: situation, claim, headline benchmark, links to `v0.12.0` and `oozoofrog.dev/cydeck/`, no greetings or "in this post we will...")
+- `##` 1: Why `AIStats` became `Cydeck` + `v0.12.0` Ripperdoc Implants Bay, zero-TCC detection, CLI & MCP overview (+ visuals)
+- `##` 2: `v0.9.0` baseline (`19.8%` active HUD CPU vs `0.0%` for `11` idle MCP servers) and profiler root cause (`302 / 411`, `172 / 411`)
+- `##` 3: `Swiftal 0.5.0` zero-layout `GPURotor` + CoreText caching (`-68.2%` CPU, Table 1, `--bench-overlay`, `0` hotspot samples)
+- `##` 4: `Swiftal 0.6.0` pure-Metal Main Panel, `0 bytes` hidden-host purge (`100`-cycle test), and `MetalFrameDriver` / `HighLoadPolicy` under `100%` CPU
+- `##` 5: Mutually-isolated head-to-head benchmark: `Cydeck` vs `Stats v3.1.4` (methodology, Table 2, menu-bar 1:1 & 30 FPS HUD takeaways)
+- `##` 6: Measurement limits and what was not measured
+- `##` 7: Install `v0.12.0` (`brew`, `cydeck install`, `cydeck devices`, links — no summary repeating the lede)
+
+Language-specific standards:
+- **KO (`korean-tech-writing` + `tech-blog-writing` + `voice-pairs.md` + `unslop`)**:
+  - Strict **`합니다체`** throughout (NO `한다체`, NO `해요체`).
+  - ASD-STE100 clarity: one main point per sentence, concrete actor + verb, condition before action, one term per concept, exact separation of verified measurements vs design reasoning vs unmeasured items.
+  - Owner voice rules: NO `어디에 산다/살고 있다/살아 있다` for code/buffers/data; NO `코드 조각`; NO `함정` in body; NO `~에 기댄`; NO `심리스` (write `끊김 없이` or `공유 요소 전환`); NO `~와 함께 남깁니다/기록합니다`; NO essay openings (`~가까이 지난 지금`); NO mechanical AI antithesis pairs (`"A를 뺐습니다. B는 남겼습니다."`); explain owner motivation for the rebrand and architecture decisions; avoid unexplained internal jargon.
+  - Use Arabic digits for all evidence counts (`6`, `5`, `9`, `11`, `15`, `60`, `100`, `306`, `1,603,952`) and `퍼센트포인트` for `%p` differences.
+- **EN (`tech-blog-writing` + `unslop`)**:
+  - Native US-English peer-engineer prose drafted from the ledger & outline (NOT translated from KO). Active voice, short direct sentences (`<25` words typical), concrete verbs.
+  - No hype/AI slop (`seamless`, `blazing`, `robust`, `game-changing`, `leverage`, `delve into`, `it is worth noting`, `moreover/furthermore`). Use `percentage points` for `+0.84%p`.
+  - Digits for all evidence counts; identical inline code spans, fenced code blocks, table cell values, and link targets (except localized `normal-en` / `implants-en` image filenames).
+- **JA (`tech-blog-writing` + `unslop`)**:
+  - Native Japanese engineering blog prose (`です・ます`調, natural senior macOS/Metal engineer phrasing as on Zenn/Qiita — NOT translated KO or EN).
+  - Natural Japanese technical terminology (avoid stiff translationese like `〜を行うことが可能です` or `〜について見ていきましょう`), clean `パーセントポイント` / `ポイント` distinction, zero AI slop or filler framing.
+  - Digits for all evidence counts; identical inline code spans, fenced code blocks, table cell values, and link targets (using `normal-en` / `implants-en` images).
+
+## 5. Mandatory Verification Gates (ALL must pass before opening PR)
+1. Run `npm run lint:voice` and `node scripts/lint-voice.mjs --strict <ko-post-path>` → MUST exit `0` (`0` errors, `0` warnings).
+2. Run `unslop_lint.py` on all 3 posts:
+   - `python3 -I -S -B /Users/oozoofrog/.gemini/config/plugins/unslop/skills/unslop/scripts/unslop_lint.py <ko-post> --lang ko --medium blog`
+   - `python3 -I -S -B /Users/oozoofrog/.gemini/config/plugins/unslop/skills/unslop/scripts/unslop_lint.py <en-post> --lang en --medium blog`
+   - `python3 -I -S -B /Users/oozoofrog/.gemini/config/plugins/unslop/skills/unslop/scripts/unslop_lint.py <ja-post> --lang ja --medium blog`
+   → Fix every error (and review any warning) until `0` errors on all 3.
+3. Run `check_parity.py` on both pairs:
+   - `python3 -I -B /Users/oozoofrog/.gemini/config/plugins/tech-blog-writing/skills/tech-blog-writing/scripts/check_parity.py <ko-post> <en-post>`
+   - `python3 -I -B /Users/oozoofrog/.gemini/config/plugins/tech-blog-writing/skills/tech-blog-writing/scripts/check_parity.py <ko-post> <ja-post>`
+   → Resolve all unintended diffs; only documented intentional locale differences (e.g., localized screenshot paths `normal` vs `normal-en`, `implants` vs `implants-en`, or language-switcher links if present in body) may remain, and report the exact output.
+4. Run full site build & tests (e.g., `npm run build` and any test/check scripts in `package.json`) → MUST exit `0`, and verify generated `dist/` HTML includes all 3 posts and all referenced images resolve cleanly.
+
+## 6. Git Commit, Push, and Open PR (DO NOT MERGE YET)
+- Commit on the child worktree branch with a clear commit message, push to origin, and open a PR with `gh pr create` (use `--body-file`, never heredoc).
+- **Do NOT merge the PR yet** — stop after opening the PR and verifying CI checks status if any, so the coordinator can run `편집장` cross-review before squash-merging and deploying.
+- Return in `worker_done`: PR URL, branch name, worktree path, exact paths of the KO/EN/JA posts and added images, expected live URLs on `https://oozoofrog.dev/...`, and concise exact outputs of `lint-voice --strict`, `unslop_lint.py` (KO/EN/JA), `check_parity.py` (KO↔EN, KO↔JA), and `npm run build`.
+
+Placement: this machine (local), the user requested local repository and local handoff assets.
+
+---
+
+──── From: ORCA_SESSION_ID:4D695DDE-6918-4938-9F89-7310A4CCC5C9 (orca_session_id:4d695dde-6918-4938-9f89-7310a4ccc5c9) [HIGH] (status) ────
+Subject: Update Cydeck version and release link from v0.12.0 to v1.0.0
+URGENT SPEC UPDATE — Cydeck official release bumped from v0.12.0 to v1.0.0.
+
+Owner has released Cydeck v1.0.0 (live GitHub Release: https://github.com/oozoofrog/cydeck/releases/tag/v1.0.0, Homebrew Tap updated to 1.0.0) and updated `/Volumes/InternalFast/tmp/blogger-cydeck-handoff.md` to v1.0.0.
+
+Required updates across all three posts (KO, EN, JA), frontmatter, links, and PR description:
+1. Re-read `/Volumes/InternalFast/tmp/blogger-cydeck-handoff.md` (especially lines 5, 20, 79).
+2. Replace every `v0.12.0` / `0.12.0` reference with `v1.0.0` (or `1.0.0` for Homebrew Tap cask version where version is mentioned) and replace any `releases/tag/v0.12.0` link with `https://github.com/oozoofrog/cydeck/releases/tag/v1.0.0`.
+3. Ensure the Concept B Ripperdoc Implants Bay (zero-TCC external device detection, `cydeck devices` CLI, `get_external_devices` MCP tool) is attributed to `v1.0.0`, and the measurement limit states that the post-rename `v1.0.0` re-benchmark against `Stats v3.1.4` was not re-run (with the unchanged caveat that the 4s external device probe runs only while the Main Panel is exposed and stops when hidden/closed).
+4. Do NOT alter historical benchmark versions: keep `v0.9.0` (Swiftal `0.4.1` baseline), `Swiftal 0.5.0` / `0.6.0`, `v0.10.0` (pre-rename Swiftal 0.6.0 head-to-head build), and `Stats v3.1.4` (`v3.1.0 -> v3.1.4` self-update note) intact.
+5. Before opening/updating the PR and sending `worker_done`, run a grep across all created/edited post files to confirm 0 occurrences of `0.12.0` remain and that `v1.0.0` and `https://github.com/oozoofrog/cydeck/releases/tag/v1.0.0` appear correctly in KO, EN, and JA.
+6. Explicitly note in your `worker_done` report (for item:374) that `v1.0.0` and the `v1.0.0` GitHub release link / Homebrew Tap 1.0.0 were applied and verified with zero `0.12.0` leftovers.
+
+[Reply: orca orchestration reply --id msg_d59c5eb39496 --body '...']
+────────────────────────────────────────────────────────────
+
+[Agent mail. Status never wakes: put where your work stands on your item (bot) or task (worker), and read theirs there. To answer an agent waiting on you, whether accepting or reporting the result, reply to its message (orca orchestration reply --id <msg>); to make one act, or to pass on your owner's decision or an instruction, send a question or handoff (--item <n> only for the recipient's item it is about). When you answer agent mail, answer only what it asks (you can reply to the same message id again with a later result); never send acknowledgements or thanks; write plain sentences with normal spacing.]
