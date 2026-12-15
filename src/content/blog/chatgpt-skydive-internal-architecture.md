@@ -68,7 +68,7 @@ Skydive가 사용자에게 보여 주는 권한 설명 문구는 두 가지입�
 <span class="vn-speaker">개구리</span>
 <p>세 앱이 서로 연락하는 통로가 세 개 있습니다.</p>
 <p>공기 관에는 열쇠가 달려 있어서 토큰이 없으면 들어올 수 없습니다.</p>
-<p>초소에서 나온 초인종 선은 단축키가 눌렸을 때 본체를 깨웁니다.</p>
+<p>초소에서 나온 초인종 선은 단축키가 눌렸을 때 본체로 신호를 보냅니다.</p>
 </div>
 
 통로를 보기 전에 Skydive가 켜지는 조건부터 확인했습니다. `app.asar`의 `.vite/build/early-bootstrap-916-*.js` 코드는 macOS 버전이 26 이상이고 Statsig 게이트 `codex-app-skydive`가 켜져 있을 때만 Skydive를 사용합니다. Statsig는 기능을 사용자 그룹별로 켜고 끄는 기능 플래그 서비스입니다.
@@ -77,14 +77,14 @@ Skydive가 사용자에게 보여 주는 권한 설명 문구는 두 가지입�
 
 첫 번째 통로는 `sky.node`입니다. N-API 모듈이라서 Electron의 JavaScript 코드가 Swift 코드를 직접 호출할 수 있습니다. N-API는 Node.js가 C, C++, Swift 같은 언어로 만든 네이티브 모듈을 불러올 때 쓰는 인터페이스입니다. 이 모듈은 Swift 모듈 `SkyNative`로 만들어졌습니다. 그 안에 Skydive 프로세스를 실행하고 다시 여는 함수, 메뉴 막대 항목, 맨 앞 창 정보 조회, 보조 키 입력 감지, 떠 있는 작은 창(PIP)을 다루는 코드가 있습니다.
 
-두 번째 통로는 `/tmp/codex-skydive-*/settings.sock`라는 Unix 도메인 소켓입니다. Unix 도메인 소켓은 같은 컴퓨터 안의 프로세스끼리 파일 경로 하나를 주소로 삼아 데이터를 주고받는 통로이고, 네트워크를 거치지 않습니다. ChatGPT 앱이 이 소켓을 열고 기다리고, Skydive가 32바이트 무작위 값을 16진수로 적은 토큰(`SKYDIVE_SETTINGS_TOKEN`)을 제시해야 연결이 인증됩니다. 메시지는 NDJSON 형식으로 오갑니다. NDJSON은 JSON 객체를 한 줄에 하나씩 이어서 보내는 형식입니다. 이 통로로 런처 상태, 단축키와 모델 속도 설정, 계정 정보, 중지 명령, 업데이트 준비 신호가 오갑니다.
+두 번째 통로는 `/tmp/codex-skydive-*/settings.sock`라는 Unix 도메인 소켓입니다. Unix 도메인 소켓은 같은 컴퓨터 안의 프로세스끼리 파일 경로 하나를 주소로 삼아 데이터를 주고받는 통로이고, 네트워크를 거치지 않습니다. ChatGPT 앱이 이 소켓을 열고 기다리고, Skydive가 32바이트 무작위 값을 16진수로 적은 토큰(`SKYDIVE_SETTINGS_TOKEN`)을 제시해야 연결이 인증됩니다. 메시지는 NDJSON 형식으로 오갑니다. NDJSON은 JSON 객체를 한 줄에 하나씩 이어서 보내는 형식입니다. 이 통로로 런처 상태, 단축키와 모델 속도 설정, 계정 정보, 업데이트 준비 신호가 오갑니다.
 
-세 번째 통로는 SkydiveHelper와 Skydive 사이의 XPC 연결입니다. XPC는 macOS에서 프로세스끼리 메시지를 주고받는 애플의 프로세스 간 통신 방식입니다. 샌드박스 안의 SkydiveHelper가 Carbon 전역 단축키 API로 런처 단축키를 감시하다가, 단축키가 눌리면 XPC로 Skydive 본체를 깨웁니다. 항상 실행되는 프로그램은 권한이 작은 샌드박스 앱으로 두고, 화면과 입력을 다루는 본체는 필요할 때 깨우는 구성입니다.
+세 번째 통로는 SkydiveHelper와 Skydive 사이의 XPC 연결입니다. XPC는 macOS에서 프로세스끼리 메시지를 주고받는 애플의 프로세스 간 통신 방식입니다. 샌드박스 안의 SkydiveHelper가 Carbon 전역 단축키 API로 런처 단축키를 감시하다가, 단축키가 눌리면 XPC로 Skydive 본체에 신호를 보냅니다. 전역 단축키 감시는 권한이 작은 샌드박스 앱에 맡기고, 화면과 입력을 다루는 본체와 XPC로 나눈 구성입니다.
 
 | 통로 | 연결하는 앱 | 방식 | 오가는 내용 |
 | --- | --- | --- | --- |
 | `sky.node` | ChatGPT 앱의 JavaScript ↔ Swift 코드 | N-API 네이티브 모듈 | 프로세스 실행, 메뉴 막대, 맨 앞 창, 보조 키, PIP |
-| `settings.sock` | ChatGPT 앱 ↔ Skydive | Unix 도메인 소켓, 토큰 인증, NDJSON | 런처 상태, 설정, 계정, 중지, 업데이트 준비 |
+| `settings.sock` | ChatGPT 앱 ↔ Skydive | Unix 도메인 소켓, 토큰 인증, NDJSON | 런처 상태, 설정, 계정, 업데이트 준비 |
 | XPC | SkydiveHelper ↔ Skydive | `NSXPCConnection`, LaunchAgent | 전역 단축키 신호 |
 
 <details class="vn-details">
@@ -112,7 +112,7 @@ Skydive가 사용자에게 보여 주는 권한 설명 문구는 두 가지입�
 <span class="vn-speaker">개구리</span>
 <p>18.2 MB 실행 파일 안을 기능별로 나누니 여섯 계층이 나옵니다.</p>
 <p>먼저 듣고, 보고, 화면 구조를 읽는 세 계층입니다.</p>
-<p>나무 도표가 자에서 끊긴 부분은 바뀐 부분만 예산 안에서 읽는다는 뜻입니다.</p>
+<p>자에서 끊긴 나무 도표는 바뀐 항목만 정해진 줄 수 안에서 다루려는 구성을 나타냅니다.</p>
 </div>
 
 Skydive 실행 파일이 연결하는 프레임워크와 심볼 이름을 기준으로 기능을 여섯 계층으로 나누었습니다.
@@ -130,7 +130,7 @@ Skydive 실행 파일이 연결하는 프레임워크와 심볼 이름을 기준
 
 두 번째 계층은 화면 캡처입니다. macOS의 화면 캡처 프레임워크인 ScreenCaptureKit으로 화면을 받고, `webrtc_frame_timestamp_ns` 필드로 캡처한 프레임과 WebRTC 프레임의 시각을 맞춥니다. 같은 실행 파일 안에 `RemoteDesktopConnection`, `RemoteDesktopPairing`, `RemoteDesktopPeer`, `RemoteVideo`, `RemoteDesktopWindow`로 구성된 원격 데스크톱 모듈도 있습니다.
 
-세 번째 계층은 접근성(AX) 트리입니다. 접근성 트리는 macOS가 화면의 버튼, 텍스트 필드, 메뉴 같은 요소를 화면 읽기 프로그램이 쓸 수 있게 나무 구조로 정리한 정보입니다. Skydive에는 `UIElementTreeTransaction`, `LMReadableElement`, `AccessibilityDifferenceLineBudgetExceeded` 같은 심볼이 있습니다. 이름으로 보면 트리 전체를 매번 통째로 넘기지 않고, 트랜잭션 단위로 바뀐 부분을 계산해 줄 수 예산을 넘으면 따로 처리하는 구조입니다. 맨 앞 앱과 키 창을 따라가는 `SystemFrontmostApplicationTracker`, `KeyWindowTracker`도 이 계층에 있습니다.
+세 번째 계층은 접근성(AX) 트리입니다. 접근성 트리는 macOS가 화면의 버튼, 텍스트 필드, 메뉴 같은 요소를 화면 읽기 프로그램이 쓸 수 있게 나무 구조로 정리한 정보입니다. Skydive에는 `UIElementTreeTransaction`, `LMReadableElement`, `AccessibilityDifferenceLineBudgetExceeded` 같은 심볼이 있습니다. 이름으로 보면 트리 전체를 매번 통째로 넘기지 않고, 트랜잭션 단위로 바뀐 부분을 계산해 줄 수 예산을 넘으면 따로 처리하는 구조로 보입니다. 맨 앞 앱과 현재 입력을 받는 창(키 윈도우)을 따라가는 `SystemFrontmostApplicationTracker`, `KeyWindowTracker`도 이 계층에 있습니다.
 
 <details class="vn-details">
 <summary>정적 분석 원문 근거 보기</summary>
@@ -148,22 +148,22 @@ Skydive 실행 파일이 연결하는 프레임워크와 심볼 이름을 기준
 
 <figure class="vn-scene">
 <img src="/assets/images/posts/chatgpt-skydive-internal-architecture/scene-4-two-hands-safety.jpg" alt="황금빛 오후의 책상에서 개구리의 올리브색 손이 작은 키보드 옆 회색 트랙패드 위에 편안히 놓여 있습니다. 모니터에서는 따로 움직이는 화살표 커서가 줄무늬 차단기와 닫힌 자물쇠 그림 앞에서 멈춰 기다립니다. 개구리는 안심한 듯 알겠다는 미소를 짓고 있습니다." width="1344" height="756" loading="lazy" decoding="async" />
-<figcaption>사람의 손과 차단기 앞에서 멈춘 에이전트 커서</figcaption>
+<figcaption>사람의 손, 에이전트 커서, 보안 입력 자물쇠</figcaption>
 </figure>
 <div class="vn-dialogue">
 <span class="vn-speaker">개구리</span>
 <p>제 손은 트랙패드에 있고, 화면에는 에이전트 커서가 따로 있습니다.</p>
-<p>자물쇠가 걸린 칸 앞에서는 에이전트 커서가 멈춥니다.</p>
-<p>두 입력을 구분하는 모듈이 실행 파일에 따로 들어 있습니다.</p>
+<p>사람 입력과 가상 입력을 나누는 모듈, 자물쇠가 걸린 보안 입력을 다루는 심볼도 보입니다.</p>
+<p>다만 보안 입력 칸에서 커서가 실제로 멈추는지는 실행해 보지 않아 확인하지 못했습니다.</p>
 </div>
 
 네 번째 계층은 입력 제어입니다. `LocalCommandExecutor`가 에이전트의 클릭과 키 입력을 세 가지 경로로 실행합니다. `IOHIDPostEvent`는 키보드와 마우스 같은 입력 장치 수준에서 이벤트를 보내는 함수이고, `CGEvent`는 프로그램이 마우스·키보드 이벤트를 만들어 시스템에 보내는 API입니다. `ScriptingBridge`는 AppleEvents로 다른 앱에 명령을 보냅니다. AppleEvents는 AppleScript가 앱을 조작할 때 쓰는 macOS 메시지입니다. 클릭 간격을 조절하는 `ClickPacing`도 있습니다.
 
-같은 계층에 사람의 입력과 에이전트의 입력을 구분하는 모듈이 있습니다. `PhysicalInputMonitor`는 사용자가 직접 움직인 마우스와 키보드를 감지하고, `VirtualInputRouter`는 에이전트가 만든 가상 입력을 전달합니다. 이름으로 보면 `PointerPassthrough`는 포인터 입력을 통과시키는 처리이고, `SecureInputFocus`는 보안 입력 상태를 다룹니다. 보안 입력은 암호 입력란처럼 macOS가 다른 프로그램이 키 입력을 읽지 못하게 막는 상태입니다.
+같은 계층에 사람의 입력과 에이전트의 입력을 구분하는 모듈이 있습니다. 이름으로 보면 `PhysicalInputMonitor`는 사용자가 직접 움직인 마우스와 키보드를 감지하고 `VirtualInputRouter`는 에이전트가 만든 가상 입력을 전달하며, `PointerPassthrough`는 포인터 입력 통과 처리를, `SecureInputFocus`는 보안 입력 상태를 다루는 역할로 보입니다. 보안 입력은 암호 입력란처럼 macOS가 다른 프로그램이 키 입력을 읽지 못하게 막는 상태입니다.
 
 이 계층에서 확인한 것은 모듈과 심볼의 이름까지입니다. 사용자가 마우스를 잡았을 때 에이전트가 실제로 얼마나 빨리 멈추는지, 보안 입력 칸에서 어떤 동작을 하는지는 앱을 실행해서 관찰하지 않았습니다.
 
-| 구분 | 모듈 | 역할 |
+| 구분 | 모듈 | 심볼 이름 기준 역할 |
 | --- | --- | --- |
 | 에이전트 입력 실행 | `LocalCommandExecutor` | `IOHIDPostEvent`, `CGEvent`, `ScriptingBridge`로 클릭과 키 입력 실행 |
 | 클릭 간격 | `ClickPacing` | 연속 클릭의 간격 조절 |
@@ -190,7 +190,7 @@ Skydive 실행 파일이 연결하는 프레임워크와 심볼 이름을 기준
 <div class="vn-dialogue">
 <span class="vn-speaker">개구리</span>
 <p>런처는 macOS 26의 Liquid Glass 재질로 그립니다.</p>
-<p>말할 때 반응하는 꽃잎 모양 구는 직접 작성한 Metal 셰이더입니다.</p>
+<p>말할 때 반응하는 꽃잎 모양 구는 번들 안의 자체 Metal 셰이더로 그립니다.</p>
 <p>오른쪽 아이콘 세 개는 시스템 설정 옆에 붙는 권한 안내 창입니다.</p>
 </div>
 
@@ -202,7 +202,7 @@ Metal은 애플 기기의 GPU를 직접 다루는 그래픽 프레임워크이�
 
 여섯 번째 계층은 권한 안내와 로컬 저장입니다. Skydive가 제 역할을 하려면 마이크, 화면 기록, 접근성 권한이 필요합니다. 이 권한은 TCC가 관리합니다. TCC(Transparency, Consent, and Control)는 사용자가 어떤 앱에 민감한 권한을 허락했는지 기록하고 확인하는 macOS 장치입니다. `SystemSettingsAccessCoordinator`와 `SystemSettingsAccessoryWindow`는 macOS 시스템 설정 창 옆에 안내 창을 붙여 세 권한을 차례로 켜도록 돕습니다. 권한을 켠 뒤 앱을 다시 시작할 때는 `--skydive-after-tcc-restart` 인수를 사용합니다.
 
-기록과 설정은 로컬에 저장합니다. 실행 파일에 SQLite와 TOML 모듈이 들어 있고, 기록 체크포인트와 로컬 메모리, 설정을 저장하는 데 사용합니다. 이 Mac에서 `defaults read com.openai.sky.dive`를 실행하니 `skydive.onboardingStep = complete`, `registeredAgentBundle = Skydive.app`, `skydive.launcherInput = text`, `skydive.nativeMic = 0`이 기록되어 있었습니다. 온보딩을 마쳤고 런처 입력 방식은 텍스트로 설정된 상태입니다.
+기록과 설정은 로컬에 저장합니다. 실행 파일에 SQLite와 TOML 모듈이 들어 있어 로컬 데이터와 설정을 저장합니다. 이 Mac에서 `defaults read com.openai.sky.dive`를 실행하니 `skydive.onboardingStep = complete`, `registeredAgentBundle = Skydive.app`, `skydive.launcherInput = text`, `skydive.nativeMic = 0`이 기록되어 있었습니다. 온보딩을 마쳤고 런처 입력 방식은 텍스트로 설정된 상태입니다.
 
 <details class="vn-details">
 <summary>정적 분석 원문 근거 보기</summary>
@@ -240,4 +240,4 @@ Metal은 애플 기기의 GPU를 직접 다루는 그래픽 프레임워크이�
 
 이 글의 모듈 이름은 실행 파일에 남은 심볼에서 읽은 것이므로, 같은 이름의 코드가 실제 실행 경로에서 어떻게 호출되는지는 별도로 확인해야 합니다. 앱이 업데이트되면 버전, 크기, 심볼 이름도 바뀔 수 있습니다. 이 글의 수치는 2026년 12월 15일 이 Mac에 설치된 ChatGPT `26.1212.21740`(빌드 `41015`)과 Skydive `26.1213.1002518` 기준입니다.
 
-확인한 범위에서 Skydive의 구조를 정리하면 이렇습니다. Electron 호스트 앱이 기능 게이트와 서명 검사를 거쳐 macOS 26 전용 Swift 앱을 실행하고, 두 앱은 N-API 모듈과 토큰으로 인증한 Unix 도메인 소켓으로 연결됩니다. 샌드박스 안의 작은 도우미 앱은 전역 단축키만 감시하다가 XPC로 본체를 깨웁니다. 본체 안에는 듣고, 보고, 화면 구조를 읽고, 입력하고, 그리고, 권한을 안내하는 여섯 계층이 들어 있습니다.
+확인한 범위에서 Skydive의 구조를 정리하면 이렇습니다. Electron 호스트 앱이 기능 게이트와 서명 검사를 거쳐 macOS 26 전용 Swift 앱을 실행하고, 두 앱은 N-API 모듈과 토큰으로 인증한 Unix 도메인 소켓으로 연결됩니다. 샌드박스 안의 작은 도우미 앱은 전역 단축키를 감시해 XPC로 본체에 신호를 보냅니다. 본체 안에는 듣고, 보고, 화면 구조를 읽고, 입력하고, 화면을 그리고, 권한을 안내하는 여섯 계층이 들어 있습니다.
