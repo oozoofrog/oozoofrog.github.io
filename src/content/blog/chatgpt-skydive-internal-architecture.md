@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT 앱 속 macOS 26 전용 별관, Skydive 내부 구조를 열어 보았습니다"
-summary: "Mac용 ChatGPT 앱 번들 안에는 macOS 26 이상에서만 실행되는 네이티브 Swift 앱 Skydive가 들어 있습니다. 설치된 파일을 정적으로 분석해 세 앱을 잇는 통로, Mac 화면을 실시간 H.264 영상과 Opus 음성으로 보내는 WebRTC 경로, 연결 예약·하드웨어 인코딩·명령 묶음처럼 앱이 직접 줄이는 지연, 입력 구분, Liquid Glass UI와 권한 안내를 여덟 장면으로 정리했습니다. 쉬고 있는 Skydive의 네트워크 소켓은 0개였고, 암호화된 트래픽 내용과 단계별 지연 시간은 측정하지 않았습니다."
+summary: "Mac용 ChatGPT 앱 번들 안에는 macOS 26 이상에서만 실행되는 네이티브 Swift 앱 Skydive가 들어 있습니다. 설치된 파일을 정적으로 분석해 세 앱을 잇는 통로, Mac 화면을 실시간 H.264 영상과 Opus 음성으로 보내는 WebRTC 경로, 연결 예약·하드웨어 인코딩·명령 묶음으로 대기 시간을 줄이는 구조, 입력 구분, Liquid Glass UI와 권한 안내를 여덟 장면으로 정리했습니다. 쉬고 있는 Skydive의 네트워크 소켓은 0개였고, 암호화된 트래픽 내용은 해독하지 않았으며 단계별 지연 시간도 측정하지 않았습니다."
 date: 2026-12-15 19:30:00 +0900
 public: true
 categories: [macOS, AI]
@@ -158,19 +158,19 @@ Skydive가 모델에게 화면을 어떻게 보여 주는지 확인하려고 실
 
 모델이 이 영상을 직접 받는다는 근거는 설정 문구와 계측 항목에 있습니다. 영상 품질 설정에는 `"Video sent to the engine…"`, 커서 합성 설정에는 `"Draw an arrow at the Mac pointer position in the video sent to the model."`라고 적혀 있습니다. 프레임마다 입력 토큰 수를 세는 `frame_token_totals`와 입력 임베딩 개수를 세는 `n_input_embeddings` 필드도 있습니다. 임베딩은 모델이 입력을 계산할 수 있도록 숫자 벡터로 바꾼 값입니다. 모델이 영상보다 너무 늦어지면 `"The model has fallen too far behind the video. Disconnect and reconnect."`라는 오류로 연결을 끊고 다시 맺도록 안내합니다.
 
-스크린샷처럼 보이는 흔적도 있어서 따로 구분했습니다. 화면 인코더의 코덱 선택지에는 `H.264`, `H.265`, `JPEG`가 있습니다. JPEG는 인코더 모드 값이 `2`일 때만 쓰는 선택지이고 기본 경로가 아닙니다. 이 모드에서는 하드웨어 압축 세션을 만들지 않고 CoreImage로 JPEG를 만듭니다. `"Submit sent screenshot"`, `"Decode sent screenshot"` 같은 문구는 이미 보낸 영상 프레임을 다시 그림으로 풀어 그리기 진단 기록에 남기는 로컬 디코더에 속합니다. 이 진단 기록은 64 MB에 이르면 멈춥니다. H.265(HEVC) 관련 문자열은 다른 Mac의 화면을 받아 오는 `RemoteDesktop` 쪽에 모여 있고, 모델과 연결하는 Transceiver WebRTC는 Opus와 H.264만 협상합니다.
+스크린샷처럼 보이는 흔적도 있어서 따로 구분했습니다. 화면 인코더의 코덱 선택지에는 `H.264`, `H.265`, `JPEG`가 있습니다. JPEG는 인코더 모드 값이 `2`일 때만 쓰는 선택지이고 기본 경로가 아닙니다. 이 모드에서는 하드웨어 압축 세션을 만들지 않고 CoreImage로 JPEG를 만듭니다. `"Submit sent screenshot"`, `"Decode sent screenshot"` 같은 문구는 이미 보낸 영상 프레임을 다시 이미지로 복원해 화면 그리기 진단 로그에 남기는 로컬 디코더에 속합니다. 이 진단 기록은 64 MB에 이르면 멈춥니다. H.265(HEVC) 관련 문자열은 다른 Mac의 화면을 받아 오는 `RemoteDesktop` 쪽에 모여 있고, 모델과 연결하는 Transceiver WebRTC는 Opus와 H.264만 협상합니다.
 
 영상과 음성이 아닌 메시지는 데이터 채널 `SkydiveDataChannel`로 오갑니다. 데이터 채널은 WebRTC 연결 안에서 일반 데이터를 주고받는 통로입니다. 이벤트 하나는 65,536바이트를 넘을 수 없고, 사용자가 입력한 텍스트(`input.text.append`)는 1~8,192바이트로 제한됩니다. 이벤트 이름을 보면 서버는 클릭과 키 입력 명령 묶음(`computer.commands`)을 내려보내고, 앱은 실행 결과(`computer.command.results`)와 입력 거부(`computer.input.nack`)를 돌려보냅니다. 도구 실행 결과(`tool.result.submit`), 계측 보고(`telemetry.report`), 안전 검사 구간(`computer.safety.*`), 작업 상태(`task.*`)도 같은 통로를 씁니다. 방향은 이벤트 이름과 주변 문자열에서 추정했습니다.
 
-WebRTC 밖으로는 HTTPS 요청을 보냅니다. `/realtime/sd`는 연결을 시작할 때 SDP 제안을 보내고 답을 받는 주소입니다. SDP는 어떤 코덱과 암호화 방식으로 연결할지 적은 연결 명세입니다. `/backend-api/tbo/primary`는 작업 상태를 맞추는 요청으로 보이고, `/backend-api/wham/usage`는 사용량과 요청 한도를 조회합니다. 피드백을 보내는 주소도 있는데, 앱 문구에 `"No video or audio is attached to the feedback."`라고 적혀 있어 피드백에는 영상과 음성이 붙지 않습니다.
+WebRTC 밖으로는 HTTPS 요청을 보냅니다. `/realtime/sd`는 연결을 시작할 때 SDP 제안을 보내고 답을 받는 주소입니다. SDP는 어떤 코덱과 암호화 방식으로 연결할지 적은 연결 명세입니다. `/backend-api/tbo/primary`는 작업 상태를 맞추는 요청으로 보이고, `/backend-api/wham/usage`는 사용량과 요청 한도를 조회합니다. 피드백을 보내는 주소도 있는데, 앱 문구에 `"No video or audio is attached to the feedback."`라고 적혀 있어, 피드백에는 영상과 음성을 붙이지 않는다고 안내합니다.
 
 화면을 보내는 앱이라 무엇을 빼는지도 확인했습니다. Skydive는 ScreenCaptureKit 필터를 만들 때 기본적으로 자기 창을 영상에서 뺍니다. 설정 항목 `"Let the model see Skydive's UI"`가 이 동작을 바꾸는 스위치로 보입니다. 에이전트가 조작하면 안 되는 앱 목록도 있습니다. 숨은 설정 `ComputerUseAllowForbiddenTargets`가 켜져 있지 않으면, 터미널 앱 11개, Codex 번들 ID 6개, ChatGPT 번들 ID 5개, 시스템 인증 화면 3개(`SecurityAgent`, `LocalAuthenticationRemoteService`, `UserNotificationCenter`)를 금지 대상으로 판정합니다. 이 판정은 입력 대상을 고르는 코드 옆에 있고, 이 목록이 화면 캡처 필터에 들어간다는 근거는 찾지 못했습니다.
 
 이와 별도로 비밀번호 관리 앱과 iPhone 미러링(`com.apple.ScreenContinuity`)을 묶은 11개짜리 배열, 35개 안팎 언어로 적은 비공개 브라우징 창 제목 표시(`PrivateBrowsingIndicators`, 예: `"(시크릿 모드)"`, `"InPrivate"`)가 정적 배열로 들어 있습니다. 이 두 목록을 실행 중 어느 코드가 읽는지, 일치하면 입력을 막는지 화면을 가리는지는 정적 분석으로 밝히지 못했습니다.
 
-실행 중인 Skydive도 한 번 확인했습니다. 2026년 12월 15일 19시 58분에 이 Mac에서 쉬고 있던 Skydive(PID 14110)에 `lsof -nP -a -p 14110 -i`를 실행하니 열린 IPv4·IPv6 네트워크 소켓은 0개였습니다. 미리 실행되어 있어도 쉬는 동안에는 서버 연결을 열어 두지 않습니다. 실제 대화 중 오간 내용은 풀어 보지 않았습니다. DTLS 1.3은 UDP 위에서 쓰는 TLS 계열 암호화 규약이고, SRTP는 실시간 음성·영상 패킷을 암호화하는 규약입니다. 영상과 음성은 DTLS 1.3 핸드셰이크로 만든 키로 SRTP 암호화를 하고, 데이터 채널은 같은 DTLS 연결 위로 다니며, 나머지 요청은 HTTPS(TLS)를 씁니다. 그래서 위 메시지 목록은 실행 파일에 남은 문자열에서 읽었고, 네트워크에서 잡은 바이트를 해독한 결과는 아닙니다.
+실행 중인 Skydive도 한 번 확인했습니다. 2026년 12월 15일 19시 58분에 이 Mac에서 쉬고 있던 Skydive(PID 14110)에 `lsof -nP -a -p 14110 -i`를 실행하니 열린 IPv4·IPv6 네트워크 소켓은 0개였습니다. 적어도 관찰한 시점에는 백그라운드로 떠 있어도 서버 연결을 열어 두지 않은 상태였습니다. 실제 대화 중 오간 내용은 풀어 보지 않았습니다. DTLS 1.3은 UDP 위에서 쓰는 TLS 계열 암호화 규약이고, SRTP는 실시간 음성·영상 패킷을 암호화하는 규약입니다. 영상과 음성은 DTLS 1.3 핸드셰이크로 만든 키로 SRTP 암호화를 하고, 데이터 채널은 같은 DTLS 연결 위로 다니며, 나머지 요청은 HTTPS(TLS)를 씁니다. 그래서 위 메시지 목록은 실행 파일에 남은 문자열에서 읽었고, 네트워크에서 잡은 바이트를 해독한 결과는 아닙니다.
 
-| 보내는 것 | 형식 | 통로 | 근거 |
+| 항목 | 형식·대상 | 통로·판정 | 근거 |
 | --- | --- | --- | --- |
 | Mac 화면 | H.264 영상(VideoToolbox, `ExternalScreenEncoder`) | WebRTC 영상 트랙, SRTP | `Cannot negotiate Opus and H.264.` |
 | 마이크 소리 | Opus 48 kHz 스테레오 | WebRTC 음성 트랙, SRTP | `Skydive audio requires 48 kHz stereo PCM.` |
@@ -200,7 +200,7 @@ WebRTC 밖으로는 HTTPS 요청을 보냅니다. `/realtime/sd`는 연결을 �
 </ul>
 </details>
 
-## 5. 빠른 이유는 모델만이 아닙니다: 앱 자체가 아끼는 밀리초들
+## 5. 모델 속도만이 아니라, 앱과 연결 구조에서도 대기 시간을 줄입니다
 
 <figure class="vn-scene">
 <img src="/assets/images/posts/chatgpt-skydive-internal-architecture/scene-5b-speed-engineering.jpg" alt="햇살이 드는 작업실 책상 옆 도면 보드에 급행 선로가 그려져 있습니다. 선로는 Electron이라고 적힌 무거운 화물 상자가 놓인 곁길을 비켜 가고, RTC라고 적힌 놋쇠 승차권, VideoToolbox라고 적힌 톱니바퀴와 필름 릴, 매끄러운 점선 곡선 화살표가 있는 세 정거장을 곧장 지납니다. 개구리가 커피 머그잔 옆 놋쇠 스톱워치에 손끝을 올리고 즐겁게 웃고 있습니다." width="1344" height="756" loading="lazy" decoding="async" />
@@ -218,23 +218,23 @@ Skydive의 응답 속도는 모델 속도만으로 정해지지 않습니다. �
 
 ChatGPT 앱이 켜질 때 온보딩을 마친 상태이고 `skydive.startWithChatGPT` 설정이 꺼져 있지 않으면, ChatGPT 앱은 Skydive를 백그라운드 모드로 실행합니다(`SkydiveSupportsBackgroundLaunch`, `SKYDIVE_BACKGROUND_LAUNCH`). 단축키를 눌렀을 때 앱을 처음부터 띄우는 시간을 아끼는 설정입니다.
 
-WebRTC 연결을 맺으려면 원래 SDP 제안을 HTTPS로 보내고 서버의 답을 받아야 합니다. 문자열과 필드 이름으로 보면 Skydive는 서버에서 받은 답을 DTLS 인증서, 세션 ID, 만료 시각과 묶어 암호화한 뒤 SQLite 표 `rtc_reservation`에 저장합니다. 다음 연결에서 이 예약을 쓰면 `"Used the reserved WebRTC answer."`를 남기고 HTTPS 왕복을 건너뜁니다. 서버가 예약을 받아 주지 않으면 새 제안으로 다시 연결합니다. 예약을 만드는 시점은 정적 분석으로 알아내지 못했습니다. ICE 후보도 미리 모아 둡니다(`setIceCandidatePoolSize`). ICE는 두 기기가 서로 닿을 수 있는 네트워크 경로를 찾는 절차입니다.
+WebRTC 연결을 맺으려면 원래 SDP 제안을 HTTPS로 보내고 서버의 답을 받아야 합니다. 문자열과 필드 이름으로 보면 Skydive는 서버에서 받은 답을 DTLS 인증서, 세션 ID, 만료 시각과 묶어 암호화한 뒤 SQLite 테이블 `rtc_reservation`에 저장합니다. 다음 연결에서 이 예약을 쓰면 `"Used the reserved WebRTC answer."`를 남기고 HTTPS 왕복을 건너뜁니다. 서버가 예약을 받아 주지 않으면 새 제안으로 다시 연결합니다. 예약을 만드는 시점은 정적 분석으로 알아내지 못했습니다. ICE 후보도 미리 모아 둡니다(`setIceCandidatePoolSize`). ICE는 두 기기가 서로 닿을 수 있는 네트워크 경로를 찾는 절차입니다.
 
-연결 절차 자체도 짧게 설정했습니다. WebRTC 실험 설정 문자열에 `WebRTC-ForceDtls13/Enabled`, `WebRTC-IceHandshakeDtls/Enabled`, `WebRTC-Sctp-Snap/Enabled`가 들어 있습니다. DTLS 1.3은 1.2보다 핸드셰이크 왕복이 한 번 적습니다. DTLS-in-STUN은 암호화 핸드셰이크 메시지를 경로 확인 메시지(STUN)에 실어 보내서 두 절차를 겹쳐 진행합니다. SCTP SNAP과 미리 협상한 데이터 채널(`setIsNegotiated`)은 데이터 채널을 여는 왕복을 없앱니다.
+연결 절차 자체도 짧게 설정했습니다. WebRTC 실험 설정 문자열에 `WebRTC-ForceDtls13/Enabled`, `WebRTC-IceHandshakeDtls/Enabled`, `WebRTC-Sctp-Snap/Enabled`가 들어 있습니다. DTLS 1.3은 1.2보다 핸드셰이크 왕복이 한 번 적습니다. DTLS-in-STUN(`WebRTC-IceHandshakeDtls`)은 암호화 핸드셰이크 메시지를 경로 확인 메시지(STUN)에 실어 보내서 두 절차를 겹쳐 진행합니다. SCTP SNAP과 미리 협상한 데이터 채널(`setIsNegotiated`)은 데이터 채널을 여는 왕복을 없앱니다.
 
-첫 화면이 흐리게 시작하지 않도록 시작 비트레이트를 정해 두고(`setStartBitrate`), 화면 공유용 대역폭 추정(BWE) 탐색 값도 따로 지정합니다. BWE는 지금 네트워크로 초당 몇 비트까지 보낼 수 있는지 추정하는 기능입니다. H.264 인코더에는 첫 프레임 전에 준비용 그림(`WarmupPicture`)을 넣어 미리 한 번 돌립니다(`PreparedScreenEncoder`, `Skydive.PrepareH264`). 이름으로 보면 첫 화면이 인코더 초기화를 기다리지 않게 하는 구성입니다. 세션이 다 준비되기 전에 입력한 글자는 대기열에 쌓아 두는 기능(`instantTypingAllowed`, `"Input queued for the next picture."`)도 있습니다.
+첫 화면이 흐리게 시작하지 않도록 시작 비트레이트를 정해 두고(`setStartBitrate`), 화면 공유용 대역폭 추정(BWE) 탐색 값도 따로 지정합니다. BWE는 지금 네트워크로 초당 몇 비트까지 보낼 수 있는지 추정하는 기능입니다. H.264 인코더에는 첫 프레임 전에 준비용 그림(`WarmupPicture`)을 넣어 미리 한 번 돌립니다(`PreparedScreenEncoder`, `Skydive.PrepareH264`). 이름으로 보면 첫 화면이 인코더 초기화를 기다리지 않게 하는 구성입니다. 세션이 다 준비되기 전에 입력한 글자를 대기열에 쌓아 두는 기능(`instantTypingAllowed`, `"Input queued for the next picture."`)도 있습니다.
 
 ### 화면은 하드웨어로 한 번만 압축합니다
 
-Skydive는 차례마다 스크린샷을 찍어 올리고 답을 기다리지 않고, 화면을 영상으로 계속 보냅니다. ScreenCaptureKit에서 화면을 받을 때부터 영상 인코더가 바로 쓰는 YUV 형식(`420f`/`420v`)으로 받고, 대기열 깊이는 8, 최소 프레임 간격은 `0.5/fps`초로 둡니다. YUV는 밝기와 색 차이를 나눠 저장하는 영상용 색 형식이라, 화면 색 형식을 다시 바꾸는 단계를 건너뛸 수 있습니다. 화면 버퍼는 `IOSurface` 풀에서 꺼내 씁니다. IOSurface는 CPU, GPU, 영상 인코더가 복사하지 않고 같이 쓰는 macOS의 공유 그래픽 메모리입니다. 실행 중에 YUV 분기를 실제로 타는지는 확인하지 않았습니다.
+Skydive는 차례마다 스크린샷을 찍어 올리고 답을 기다리지 않고, 화면을 영상으로 계속 보냅니다. ScreenCaptureKit 설정 코드에는 영상 인코더가 바로 쓰는 YUV 형식(`420f`/`420v`) 분기가 들어 있습니다. 대기열 깊이는 8, 최소 프레임 간격은 `0.5/fps`초로 둡니다. YUV는 밝기와 색 차이를 나눠 저장하는 영상용 색 형식이라, 화면 색 형식을 다시 바꾸는 단계를 건너뛸 수 있습니다. 화면 버퍼는 `IOSurface` 풀에서 꺼내 씁니다. IOSurface는 CPU, GPU, 영상 인코더가 복사하지 않고 같이 쓰는 macOS의 공유 그래픽 메모리입니다. 실행 중에 YUV 분기를 실제로 타는지는 확인하지 않았습니다.
 
 VideoToolbox 압축 세션은 하드웨어 인코더를 요청하고, 저지연 비트레이트 제어(`EnableLowLatencyRateControl`)와 `RealTime = true`를 켭니다. `AllowFrameReordering = false`로 B-프레임도 껐습니다. B-프레임은 앞뒤 프레임을 함께 참고해 압축률을 높이는 프레임인데, 뒤 프레임이 들어올 때까지 기다려야 해서 지연이 생깁니다. 키프레임은 2초마다 넣고, `VTCompressionSessionPrepareToEncodeFrames`로 인코더를 미리 준비합니다.
 
-압축한 영상은 `ExternalScreenEncoder`가 WebRTC에 그대로 넘깁니다. WebRTC는 보통 내장 인코더로 영상을 압축하는데, 이 경로에서는 VideoToolbox가 만든 H.264를 RTP 패킷으로 나누기만 합니다. RTP는 실시간 음성·영상을 패킷으로 나눠 보내는 규약입니다. 소프트웨어로 한 번 더 압축하는 단계가 빠집니다.
+압축한 영상은 `ExternalScreenEncoder`가 WebRTC에 그대로 넘깁니다. WebRTC는 보통 내장 인코더로 영상을 압축하는데, 이 경로에서는 VideoToolbox가 만든 H.264를 RTP 패킷으로 나누기만 합니다. RTP는 실시간 음성·영상을 패킷으로 나눠 보내는 규약입니다. WebRTC 안에서 한 번 더 압축하는 이중 인코딩 단계가 빠집니다.
 
 ### 명령은 묶어서 받고, 화면 구조는 줄여서 보냅니다
 
-모델은 클릭 하나마다 왕복하지 않고, 짧은 텍스트 명령 여러 개를 `computer.commands` 한 묶음(최대 8,192바이트)으로 보냅니다. 앱은 실행 결과를 ack로 돌려주고, 받지 못한 입력은 nack로 알립니다. 직선 드래그는 도착점과 시간만 받고 중간 경로는 앱이 직접 채우므로, 프레임마다 서버에 다음 위치를 묻지 않습니다. 이동 속도를 `fast`로 지정하면 커서가 바로 이동합니다.
+모델은 클릭 하나마다 왕복하지 않고, 짧은 텍스트 명령 여러 개를 `computer.commands` 한 묶음(최대 8,192바이트)으로 보냅니다. 앱은 실행 결과를 ack로 돌려주고, 실행하지 못하거나 거부한 입력은 nack로 알립니다. 직선 드래그는 도착점과 시간만 받고 중간 경로는 앱이 직접 채우므로, 프레임마다 서버에 다음 위치를 묻지 않습니다. 이동 속도를 `fast`로 지정하면 커서가 바로 이동합니다.
 
 텍스트 입력은 `CGEventKeyboardSetUnicodeString`으로 문자열을 이벤트에 직접 넣고, 키 이벤트 사이 기본 지연은 0.25 ms입니다. `CGEventPostToPid`는 사용자의 포인터를 옮기지 않고 특정 프로세스에 이벤트를 보냅니다. 모델은 `wait TIMESTAMP` 명령으로 단조 시계 기준 시각에 동작을 예약할 수 있습니다. 단조 시계는 시스템 시간을 바꿔도 거꾸로 가지 않는 시계입니다. 프롬프트에는 왕복 시간(RTT)과 프레임 시각이 들어가서, 모델이 네트워크 지연을 계산에 넣을 수 있습니다.
 
@@ -246,7 +246,7 @@ VideoToolbox 압축 세션은 하드웨어 인코더를 요청하고, 저지연 
 
 436.6 MB짜리 `webview.asar`가 들어 있는 Electron 앱은 설정 소켓(`settings.sock`)으로 설정과 런처 상태만 주고받습니다. 화면 캡처, 인코딩, WebRTC 전송, 접근성 읽기, 입력 실행은 모두 Skydive 프로세스 안에서 처리하고 JavaScript를 거치지 않습니다.
 
-기다리는 느낌을 줄이는 화면 반응도 있습니다. `BlossomSurface.metal`은 마이크 음량을 받아 음절마다 꽃잎 구의 모양을 바꿉니다. 모델이 답하기 전에도 말이 들리고 있다는 표시가 바로 나타납니다. 화면 주사율에 맞춘 `CADisplayLink` 물리 애니메이션, 단축키를 누르면 바로 나타나는 입력창 애니메이션 `ComposerFlight`, 에이전트 커서 `AgentCursorView`, 진행 상태 판 `ActivityPlatter`, 화면 위 잉크 표시도 같은 역할을 합니다.
+기다리는 느낌을 줄이는 화면 반응도 있습니다. `BlossomSurface.metal`은 마이크 음량을 받아 음절에 따라 꽃잎 구의 명암 대비를 바꿉니다. 모델이 답하기 전에도 말이 들리고 있다는 표시가 바로 나타납니다. 화면 주사율에 맞춘 `CADisplayLink` 물리 애니메이션, 단축키를 누르면 바로 나타나는 입력창 애니메이션 `ComposerFlight`, 에이전트 커서 `AgentCursorView`, 진행 상태 판 `ActivityPlatter`, 화면 위 잉크 표시도 같은 역할을 합니다.
 
 ### 모델과 서버가 맡는 부분은 따로 있습니다
 
@@ -371,7 +371,7 @@ Metal은 애플 기기의 GPU를 직접 다루는 그래픽 프레임워크이�
 <p>유리문 밖에서 실제로 오가는 신호는 아직 보지 않았습니다.</p>
 </div>
 
-이번 분석은 번들 구조, `Info.plist`, `codesign`, `otool`, 실행 파일의 심볼·문자열·역어셈블, `app.asar`, `.metal` 셰이더 소스를 읽은 정적 분석입니다. 실행 중인 앱에서는 쉬고 있는 Skydive의 네트워크 소켓 수와 `defaults read`로 본 로컬 설정만 확인했습니다. 확인한 것과 확인하지 못한 것을 나누면 다음과 같습니다.
+이번 분석은 번들 구조, `Info.plist`, `codesign`, `otool`, 실행 파일의 심볼·문자열·역어셈블, `app.asar`, `.metal` 셰이더 소스를 읽은 정적 분석입니다. 실행 중인 상태에서는 쉬고 있는 Skydive의 네트워크 소켓 수만 확인했고, 로컬 설정은 `defaults read`로 읽었습니다. 확인한 것과 확인하지 못한 것을 나누면 다음과 같습니다.
 
 | 항목 | 상태 |
 | --- | --- |
