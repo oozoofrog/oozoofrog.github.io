@@ -18,13 +18,13 @@ AIStats is a macOS menu bar app that shows hardware state and serves the same da
 
 The rename was about confusion. The name `AIStats` invited people to read it as a fork of [`exelban/stats`](https://github.com/exelban/stats) or as one more AI dashboard. The app is neither. It is a hardware monitor with an X-Ray HUD and a bezelless CRT panel, both drawn in pure Metal. **Cydeck**, short for cyberdeck, fits that. The repository moved from `oozoofrog/aistats` to [`oozoofrog/cydeck`](https://github.com/oozoofrog/cydeck). It is MIT licensed, processes everything locally, and sends no telemetry.
 
-`v1.0.0` includes the Ripperdoc Implants Bay from the Concept B design. The Implants tab in the main panel sorts external devices into 6 slots: `TB5 DOCK`, `OPTICS`, `AUDIO`, `STORAGE`, `LINK`, and `UPLINK`. Detection uses only IOKit, CoreGraphics, CoreAudio, and FileManager, so it never triggers a TCC permission prompt. The same list is available in a terminal through `cydeck devices`. AI coding agents get it through the local MCP tool `get_external_devices`. That MCP server also exposes tools such as `get_system_stats` and `get_top_processes`, and it caps every response at `4 KiB` to keep agent token use down.
+`v1.0.0` adds the Ripperdoc Implants Bay to the main panel. The Implants tab in the main panel sorts external devices into 6 slots: `TB5 DOCK`, `OPTICS`, `AUDIO`, `STORAGE`, `LINK`, and `UPLINK`. Detection uses only IOKit, CoreGraphics, CoreAudio, and FileManager, so it never triggers a macOS privacy (TCC) permission prompt. The same list is available in a terminal through `cydeck devices`. AI coding agents get it through the local MCP tool `get_external_devices`. That MCP server also exposes tools such as `get_system_stats` and `get_top_processes`, and it caps every response at `4 KiB` to keep agent token use down.
 
 The UI ships in English and Korean. There are 306 localized keys, and both languages keep the same layout across panel widths from 320pt to 440pt.
 
 <figure class="screen-figure">
-  <img src="/assets/images/posts/aistats-to-cydeck/concept-b-flow-mockup.webp" alt="Concept B design mockup. From left to right, 4 stages grow while sharing the same CPU, GPU, and MEM tiles: a thin Minimal Strip, an X-Ray HUD with a fan drawing, the main panel on the Internal tab, and the Ripperdoc Bay on the Implants tab. The panel footers read Cydeck v0.11.2." width="1520" height="920" loading="lazy" decoding="async" />
-  <figcaption>The Concept B design mockup, made while designing the 4-stage shared-element transition from the HUD to the main panel. Its footer shows <code>v0.11.2</code>. It is not a capture of <code>v1.0.0</code> running.</figcaption>
+  <img src="/assets/images/posts/aistats-to-cydeck/concept-b-flow-mockup.webp" alt="Design mockup from the internal draft Concept B, showing the 4-stage transition from the HUD to the main panel. From left to right, 4 stages grow while sharing the same CPU, GPU, and MEM tiles: a thin Minimal Strip, an X-Ray HUD with a fan drawing, the main panel on the Internal tab, and the Ripperdoc Bay on the Implants tab. The panel footers read Cydeck v0.11.2." width="1520" height="920" loading="lazy" decoding="async" />
+  <figcaption>Design mockup (internal draft Concept B) made while designing the 4-stage shared-element transition from the HUD to the main panel. Its footer shows <code>v0.11.2</code>. It is not a capture of <code>v1.0.0</code> running.</figcaption>
 </figure>
 
 <figure class="screen-figure">
@@ -96,7 +96,7 @@ This run used `v0.10.0`, the last build before the rename. It runs the same Swif
 | **Context switches (CSW/s)** | **47.8 /s** | 286.5 /s | 900.9 /s |
 | **Threads** | **7 – 8** | 9 – 11 | 9 |
 
-In the 1:1 menu-bar-only comparison, Cydeck averaged 0.73% CPU and Stats 4.21%. That is 5.74 times less CPU, an 83% difference. Physical Footprint was 46 MB against 74 MB, 28 MB or 38% smaller. Context switches were 47.8 per second against 286.5, 6.0 times fewer.
+In the 1:1 menu-bar-only comparison, Cydeck averaged 0.73% CPU and Stats 4.21%. That is 5.74 times less CPU (computed from unrounded 15-sample averages), an 83% difference. Physical Footprint was 46 MB against 74 MB, 28 MB or 38% smaller. Context switches were 47.8 per second against 286.5, 6.0 times fewer.
 
 With the X-Ray HUD on at 30 FPS, Cydeck keeps animating the GPU fan blades and Liquid Glass and refreshes hardware sensors every 1 second. In that state it averaged 5.05% CPU, 0.84 percentage points above menu-bar-only Stats. Its Malloc heap stayed at 46 MB, still below Stats' 60 MB. Physical Footprint grew to 160 MB, of which about 102 MB is Graphics. That region holds Metal and CoreAnimation graphics surfaces, and it is released when the HUD and the panel close. The return to 0 bytes in the shared Metal context after closing comes from the 100-cycle open/close test above.
 

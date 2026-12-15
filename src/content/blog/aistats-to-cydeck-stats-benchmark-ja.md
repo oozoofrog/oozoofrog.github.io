@@ -18,13 +18,13 @@ AIStats は、Mac のハードウェアの状態をメニューバーに表示�
 
 改名の理由は、名前による誤解です。`AIStats` という名前だと、[`exelban/stats`](https://github.com/exelban/stats) のフォークや、よくある AI ダッシュボードだと受け取られるおそれがありました。実際のアプリは、純 Metal で描く X-Ray HUD とベゼルレスの CRT パネルを持つハードウェアモニターです。そこでサイバーデッキ（Cyberdeck）から取った **Cydeck** を新しい名前にしました。リポジトリも `oozoofrog/aistats` から [`oozoofrog/cydeck`](https://github.com/oozoofrog/cydeck) に移しています。ライセンスは MIT で、データはすべてローカルで処理し、テレメトリは一切送信しません。
 
-`v1.0.0` には、Concept B デザインの Ripperdoc Implants Bay が入っています。メインパネルのインプラントタブで、外部デバイスを6つの枠に分けて表示します。枠の名前は `TB5 DOCK`、`OPTICS`、`AUDIO`、`STORAGE`、`LINK`、`UPLINK` です。デバイスの検出には IOKit、CoreGraphics、CoreAudio、FileManager しか使わないので、TCC の許可ダイアログは出ません。ターミナルからは `cydeck devices` で同じ一覧を確認できます。AI コーディングエージェントは、ローカル MCP ツールの `get_external_devices` で同じ情報を受け取ります。この MCP サーバーには `get_system_stats` や `get_top_processes` などのツールもあり、レスポンスを1件あたり `4 KiB` 以内に抑えてエージェントのトークン消費を減らしています。
+`v1.0.0` には、外部デバイスを一覧できる Ripperdoc Implants Bay が入っています。メインパネルのインプラントタブで、外部デバイスを6つの枠に分けて表示します。枠の名前は `TB5 DOCK`、`OPTICS`、`AUDIO`、`STORAGE`、`LINK`、`UPLINK` です。デバイスの検出には IOKit、CoreGraphics、CoreAudio、FileManager しか使わないので、macOS のプライバシー権限（TCC）の許可ダイアログは出ません。ターミナルからは `cydeck devices` で同じ一覧を確認できます。AI コーディングエージェントは、ローカル MCP ツールの `get_external_devices` で同じ情報を受け取ります。この MCP サーバーには `get_system_stats` や `get_top_processes` などのツールもあり、レスポンスを1件あたり `4 KiB` 以内に抑えてエージェントのトークン消費を減らしています。
 
 UI は英語と韓国語に対応しています。ローカライズキーは306個で、パネル幅320pt〜440ptのどの幅でも両言語のレイアウトがそろっています。
 
 <figure class="screen-figure">
-  <img src="/assets/images/posts/aistats-to-cydeck/concept-b-flow-mockup.webp" alt="Concept B のデザインモックアップ。左から、細いバー状の Minimal Strip、ファンの絵が入った X-Ray HUD、Internal タブのメインパネル、Implants タブの Ripperdoc Bay の4段階が、同じ CPU・GPU・MEM のタイルを共有しながら大きくなっていきます。パネル下部には Cydeck v0.11.2 と表示されています。" width="1520" height="920" loading="lazy" decoding="async" />
-  <figcaption>Concept B のデザインモックアップです。HUD からメインパネルへ同じ要素を共有したまま移る、4段階の遷移を設計したときに作りました。フッターのバージョンは <code>v0.11.2</code> で、<code>v1.0.0</code> の実行画面をキャプチャしたものではありません。</figcaption>
+  <img src="/assets/images/posts/aistats-to-cydeck/concept-b-flow-mockup.webp" alt="内部案 Concept B のデザインモックアップで、HUD からメインパネルへの4段階の遷移を示しています。左から、細いバー状の Minimal Strip、ファンの絵が入った X-Ray HUD、Internal タブのメインパネル、Implants タブの Ripperdoc Bay の4段階が、同じ CPU・GPU・MEM のタイルを共有しながら大きくなっていきます。パネル下部には Cydeck v0.11.2 と表示されています。" width="1520" height="920" loading="lazy" decoding="async" />
+  <figcaption>HUD からメインパネルへ同じ要素を共有したまま移る4段階の遷移を設計したときのデザインモックアップ（内部案 Concept B）です。フッターのバージョンは <code>v0.11.2</code> で、<code>v1.0.0</code> の実行画面をキャプチャしたものではありません。</figcaption>
 </figure>
 
 <figure class="screen-figure">
@@ -96,7 +96,7 @@ CPU 使用率が100%の状態でも、アニメーションは止まりません
 | **コンテキストスイッチ (CSW/s)** | **47.8 /s** | 286.5 /s | 900.9 /s |
 | **スレッド** | **7 – 8** | 9 – 11 | 9 |
 
-メニューバーのみの状態を1:1で比べると、CPU 平均は Cydeck が0.73%、Stats が4.21%です。Cydeck の CPU 使用量は5.74分の1で、差は83%です。Physical Footprint は46 MBと74 MBで、28 MB、38%小さくなりました。コンテキストスイッチは毎秒47.8回と286.5回で、6.0分の1です。
+メニューバーのみの状態を1:1で比べると、CPU 平均は Cydeck が0.73%、Stats が4.21%です。Cydeck の CPU 使用量は5.74分の1（表の丸め前の15サンプル平均基準）で、差は83%です。Physical Footprint は46 MBと74 MBで、28 MB、38%小さくなりました。コンテキストスイッチは毎秒47.8回と286.5回で、6.0分の1です。
 
 X-Ray HUD を30 FPSで表示し続けると、Cydeck は GPU のファンの羽根と Liquid Glass を描き続け、1秒間隔でハードウェアセンサーを更新します。この状態の CPU 平均は5.05%で、メニューバーのみの Stats より0.84パーセントポイント高い値です。Malloc ヒープは46 MBで、Stats の60 MBより小さいままです。Physical Footprint は160 MBまで増え、そのうち約102 MBが Graphics です。この領域は Metal と CoreAnimation のグラフィックサーフェスで、HUD とパネルを閉じると解放されます。閉じた後に共有 Metal コンテキストが0 bytesに戻ることは、先ほどの100回開閉テストで確認しています。
 
