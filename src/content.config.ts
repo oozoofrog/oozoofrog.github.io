@@ -24,6 +24,7 @@ const blog = defineCollection({
     comments: z.boolean().nullable().optional(),
     category: z.union([z.string(), z.array(z.string())]).nullable().optional(),
     evolution: z.string().nullable().optional(),
+    ogImage: z.string().nullable().optional(),
   }),
 });
 

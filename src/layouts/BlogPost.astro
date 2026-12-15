@@ -475,7 +475,8 @@ const jsonLd = {
     text-align: center;
   }
 
-  /* Visual-novel scene: a 16:9 illustration, then a dialogue plaque with a speaker badge.
+  /* Visual-novel scene: a 16:9 illustration joined directly to a dialogue plaque.
+     No caption sits between them; the speaker badge rests on the seam.
      Text uses --ink on --surface-bg and white on --frog-green (both above 7:1). */
   :global(.post-content .vn-scene) {
     margin: 2rem 0 0;
@@ -491,16 +492,6 @@ const jsonLd = {
     border: 1px solid var(--surface-border);
     border-bottom: 0;
     background: #f4ead2;
-  }
-
-  :global(.post-content .vn-scene figcaption) {
-    padding: 0.45rem 0.9rem;
-    font-size: 0.88rem;
-    line-height: 1.6;
-    color: var(--ink);
-    background: var(--surface-bg);
-    border: 1px solid var(--surface-border);
-    border-top: 0;
   }
 
   :global(.post-content .vn-dialogue) {

@@ -14,6 +14,10 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const wordCount = post.body?.split(/\s+/).filter(Boolean).length ?? 0;
 const shouldNoindex = wordCount < 150;
+// Optional per-post social image; a site-relative path resolves against the site URL.
+const ogImage = post.data.ogImage
+  ? new URL(post.data.ogImage, Astro.site ?? 'https://oozoofrog.dev').toString()
+  : undefined;
 ---
 
 <BlogPost
@@ -23,6 +27,7 @@ const shouldNoindex = wordCount < 150;
   categories={post.data.categories}
   description={post.data.summary ?? `${post.data.title} | 우주개구리 블로그`}
   noindex={shouldNoindex}
+  image={ogImage}
 >
   <Content />
 </BlogPost>
