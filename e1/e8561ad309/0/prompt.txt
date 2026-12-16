@@ -1,0 +1,61 @@
+You are the **Right Brain (Macro Design-from-Scratch & WebGL2 + WebAssembly Architecture Designer)** in a Dual-Brain review for `/Users/oozoofrog/develop/web/oozoofrog.github.io`.
+
+**User request:**
+"webgl, webassembly를 활용한 빠르고 퍼포먼스 좋은 지구본 전세계 무료 야생 유튜브 스트리밍 제공 페이지를 추가해주세요. 디자인도 0부터 재검토 해주세요. 이번 기회에 제 블로그에서 구글 광고가 나타나지 않은 이슈까지 함께 해결해주세요."
+
+**Owns (Read-Only):**
+- Inspect `oozoofrog.github.io`: `package.json` (`astro 5.17.1`, `three 0.187.0`), `src/layouts/BaseLayout.astro`, `src/styles/global.css`, `public/assets/journal.css`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/LunarIllustration.astro`, `src/components/AdSense.astro`, `src/components/AdUnit.astro`, and `src/data/projects.ts`.
+- Inspect the 25 verified live wildlife streams at `/Users/oozoofrog/develop/apps/streams/Streams/Resources/streams.json` (all 25 verified live & `embeddable=True` via YouTube Data API v3!).
+- Design from **ZERO** (do NOT recycle an iOS sheet clone or generic dark AI dashboard!) an extraordinary, fast, tactile **WebGL2 + WebAssembly (`zig 0.17.0` -> `wasm32-freestanding`) 3D Earth Wildlife Live Observatory** at `https://oozoofrog.dev/streams/`.
+
+**Must not touch:**
+- Strictly READ-ONLY. Do NOT edit files, build, commit, push, or launch subagents.
+
+**Design & Engineering Requirements:**
+1. **Aesthetic from scratch**: Study `oozoofrog.dev`'s existing editorial aesthetic (`journal.css`, typography, restrained craft) AND decide how `/streams/` should feel: an atmospheric, museum-grade **Live Naturalist Earth Observatory** that belongs on `oozoofrog.dev` yet feels like a standalone flagship web experience (desktop widescreen + mobile touch). Zero AI slop (no purple neon gradients, no cluttered badge soup, no generic cards).
+2. **Genuine WebAssembly (`zig 0.17.0` -> `wasm32-freestanding`, `< 15KB`) + WebGL2 (`three` `^0.187.0`) split**:
+   - Define the exact zero-GC linear-memory ABI between JS/WebGL2 and `globe-engine.wasm` (USNO solar ephemeris + subsolar point + daylight phase for all 25 habitats + 3D spherical projection / horizon culling / screen-space declustering + critically-damped spherical camera flight spring).
+   - Define the WebGL2 / Three.js 3D Earth rendering pipeline (real-time solar day/night terminator GLSL shader, atmospheric Rayleigh rim glow, crisp offline/self-contained continent texture or procedural bathymetry + TopoJSON/GeoJSON vector coastlines baked locally so there are ZERO broken external texture CDNs!, starfield, 60-120fps, `prefers-reduced-motion`).
+3. **25 Live Streams & Seamless Playback UX**:
+   - Official YouTube IFrame Player (`https://www.youtube.com/embed/{videoID}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=https://oozoofrog.dev`), deep-linkable `?cam=<id>`, daylight filter (`낮 N`), continent/habitat filters, search, favorites (`localStorage`), random dive, prev/next orbital hop, keyboard shortcuts.
+4. **AdSense Placement Policy & UX**:
+   - Clean, high-visibility, policy-compliant AdSense placement (`AdUnit` slot `7941837952`, `ca-pub-3564426383519521`) that NEVER overlaps the YouTube player or traps clicks, works cleanly on both desktop and mobile.
+
+**Done means:**
+Return a concise, concrete English design & architecture blueprint covering:
+1. Visual concept, layout wireframes (Desktop + Mobile), typography/color palette, and motion grammar.
+2. Exact WASM linear-memory ABI & exported Zig functions + WebGL2 shader/geometry architecture.
+3. Exact file map in `oozoofrog.github.io` (including `src/data/projects.ts` entry and `/streams/` integration).
+4. AdSense placement rules & UX invariants.
+
+**Evidence rule:** Cite exact repo-relative `path:line` for every claim about `oozoofrog.github.io` or `streams.json`. Mark anything unverified as `not measured`.
+
+<paseo-message kind="agent-message" message-id="72c0a31a-52dc-44fa-bc7a-86c9e1ce8391" source-agent-id="5c37a21a-f681-491d-b6c9-841190c15de2" source-agent-title="Streams 아이폰/아이패드 앱 생성. 전세계의 무료 야생 스트리밍 채널을 지구본위에서 보여주는 앱 구현." length="3782"/>
+
+---
+
+천문 실시간 스트리밍도 있을까요?
+
+---
+
+다 조사해서 다 검증
+
+---
+
+저 대신 만들어주세요
+
+---
+
+규칙 추가해주세요
+
+---
+
+배포해주세요
+
+---
+
+그리고 일일한도가 뭐에요?
+
+---
+
+응답은 한국어로
