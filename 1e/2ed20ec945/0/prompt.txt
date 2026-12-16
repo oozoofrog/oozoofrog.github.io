@@ -1,0 +1,15 @@
+<task-notification>
+<task-id>bnucevmkz</task-id>
+<tool-use-id>toolu_01HYpX3YRK3JUGwfE3rTxMYt</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-oozoofrog-develop-web-oozoofrog-github-io/3f788540-ddee-46fb-8b28-fe0c66d2fa8c/tasks/bnucevmkz.output</output-file>
+<status>failed</status>
+<summary>Background command "Serve built site locally for checking" failed with exit code 144</summary>
+</task-notification>
+
+---
+
+앱은 영원히 없어요
+
+---
+
+네
