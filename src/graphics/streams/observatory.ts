@@ -6,6 +6,9 @@ import {
   type ContinentKey,
   type HabitatKey,
   type WildlifeStream,
+  type StreamKind,
+  streamCategoryLabel,
+  streamKind,
 } from '../../data/streams';
 import { loadGlobeEngine, type GlobeEngine } from './engine';
 import { StreamsYouTubePlayer } from './player';
@@ -23,6 +26,7 @@ interface FilterState {
   favoritesOnly: boolean;
   continent: ContinentKey | null;
   habitat: HabitatKey | null;
+  kind: StreamKind | null;
   query: string;
 }
 
@@ -189,6 +193,7 @@ export async function mountObservatory(): Promise<void> {
     favoritesOnly: false,
     continent: null,
     habitat: null,
+    kind: null,
     query: '',
   };
 
@@ -259,7 +264,7 @@ export async function mountObservatory(): Promise<void> {
   const markerButtons: HTMLButtonElement[] = streams.map((stream, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'globe-marker';
+    btn.className = streamKind(stream) === 'sky' ? 'globe-marker is-sky' : 'globe-marker';
     btn.dataset.index = String(idx);
     btn.setAttribute('aria-label', `${stream.title} (${stream.locationName})`);
     btn.innerHTML =
@@ -463,6 +468,7 @@ export async function mountObservatory(): Promise<void> {
       if (filter.favoritesOnly && !favorites.has(s.id)) continue;
       if (filter.continent && s.continent !== filter.continent) continue;
       if (filter.habitat && s.habitat !== filter.habitat) continue;
+      if (filter.kind && streamKind(s) !== filter.kind) continue;
       if (q) {
         const hay = [
           s.title,
@@ -470,6 +476,7 @@ export async function mountObservatory(): Promise<void> {
           s.locationName,
           CONTINENT_LABELS[s.continent],
           HABITAT_LABELS[s.habitat],
+          streamCategoryLabel(s),
           ...s.species,
         ]
           .join(' ')
@@ -485,6 +492,7 @@ export async function mountObservatory(): Promise<void> {
       (filter.favoritesOnly ? 1 : 0) +
       (filter.continent ? 1 : 0) +
       (filter.habitat ? 1 : 0) +
+      (filter.kind ? 1 : 0) +
       (q ? 1 : 0);
 
     if (filterCountEl) {
@@ -639,7 +647,7 @@ export async function mountObservatory(): Promise<void> {
       )}`;
     }
     if (selectedSpeciesEl) {
-      selectedSpeciesEl.textContent = `${HABITAT_LABELS[stream.habitat]} · ${stream.species.join(' · ')} · ${stream.providerName}`;
+      selectedSpeciesEl.textContent = `${streamCategoryLabel(stream)} · ${stream.species.join(' · ')} · ${stream.providerName}`;
     }
     if (selectedYouTubeEl) {
       selectedYouTubeEl.href = stream.source.watchURL;
@@ -1014,8 +1022,15 @@ export async function mountObservatory(): Promise<void> {
         document.querySelectorAll<HTMLButtonElement>('[data-filter-kind="habitat"]').forEach((b) => {
           b.setAttribute('aria-pressed', String(b.dataset.filterValue === next));
         });
+      } else if (kind === 'kind') {
+        const next = filter.kind === value ? null : (value as StreamKind);
+        filter.kind = next;
+        document.querySelectorAll<HTMLButtonElement>('[data-filter-kind="kind"]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.filterValue === next));
+        });
       } else if (kind === 'reset') {
         filter.daylightOnly = false;
+        filter.kind = null;
         filter.favoritesOnly = false;
         filter.continent = null;
         filter.habitat = null;

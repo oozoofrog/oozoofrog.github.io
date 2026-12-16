@@ -5,30 +5,34 @@ import {
   CONTINENTS,
   CONTINENT_LABELS,
   HABITATS,
-  HABITAT_GLYPHS,
-  HABITAT_LABELS,
+  KINDS,
   STREAMS,
+  streamCategoryLabel,
+  streamGlyph,
+  streamKind,
 } from '../../data/streams';
 
 const firstStream = STREAMS[0];
+const skyCount = STREAMS.filter((s) => streamKind(s) === 'sky').length;
+const wildlifeCount = STREAMS.length - skyCount;
 ---
 
 <BaseLayout
   fullWidth
   immersive
-  title="Streams · 실시간 야생 관측소 · 우주개구리"
-  description="WebGL2와 WebAssembly로 구현한 3D 지구본 위에서 전 세계 6대륙 25곳의 무료 야생 라이브 카메라를 실시간 태양광과 현지 시각과 함께 관측합니다."
+  title="Streams · 실시간 야생·밤하늘 관측소 · 우주개구리"
+  description={`WebGL2와 WebAssembly로 구현한 3D 지구본 위에서 전 세계 야생 라이브 카메라 ${wildlifeCount}곳과 밤하늘·오로라 카메라 ${skyCount}곳을 실시간 태양광과 현지 시각과 함께 관측합니다.`}
 >
   <Fragment slot="head">
     <link rel="preload" href="/streams/globe-engine.wasm?v=1" as="fetch" crossorigin />
     <link rel="preload" href="/streams/earth-sdf-2048.webp" as="image" />
   </Fragment>
 
-  <section class="observatory-shell" aria-label="실시간 야생 관측소">
+  <section class="observatory-shell" aria-label="실시간 야생·밤하늘 관측소">
     <!-- Full-bleed 3D Globe Observatory Stage -->
     <div id="globe-stage" class="globe-stage" aria-label="3D 야생 관측 지구본">
       <div id="globe-canvas-host" class="globe-canvas-host" aria-hidden="true"></div>
-      <div id="globe-markers" class="globe-markers" role="group" aria-label="전 세계 야생 관측소 핀"></div>
+      <div id="globe-markers" class="globe-markers" role="group" aria-label="전 세계 야생·밤하늘 관측소 핀"></div>
 
       <!-- Top Bar: Compact Telemetry (left) + Globe Instruments (right) -->
       <div class="stage-hud-top">
@@ -36,7 +40,7 @@ const firstStream = STREAMS[0];
           <p class="hud-eyebrow">
             LIVE FIELD OBSERVATORY · <span id="engine-badge">WebGL2 · WASM</span>
           </p>
-          <h1>실시간 야생 관측소</h1>
+          <h1>실시간 야생·밤하늘 관측소</h1>
           <p class="hud-telemetry">
             <span id="hud-clock">UTC 계산 중…</span>
             <span class="telemetry-sep" aria-hidden="true">·</span>
@@ -109,6 +113,18 @@ const firstStream = STREAMS[0];
           <span class="chip-check" aria-hidden="true">✓</span>
           ★ 즐겨찾기 <strong id="fav-count">0</strong>
         </button>
+        {KINDS.map((k) => (
+          <button
+            type="button"
+            class="stage-chip"
+            data-filter-kind="kind"
+            data-filter-value={k.key}
+            aria-pressed="false"
+          >
+            <span class="chip-check" aria-hidden="true">✓</span>
+            {k.key === 'sky' ? '✦ ' : ''}{k.label}
+          </button>
+        ))}
         {CONTINENTS.map((c) => (
           <button
             type="button"
@@ -254,7 +270,7 @@ const firstStream = STREAMS[0];
       <div class="watch-card-body">
         <p id="selected-meta" class="station-meta">{firstStream.locationName}</p>
         <p id="selected-species" class="station-species">
-          {HABITAT_LABELS[firstStream.habitat]} · {firstStream.species.join(' · ')} · {firstStream.providerName}
+          {streamCategoryLabel(firstStream)} · {firstStream.species.join(' · ')} · {firstStream.providerName}
         </p>
 
         <div class="station-controls">
@@ -280,7 +296,7 @@ const firstStream = STREAMS[0];
       </div>
     </aside>
 
-    <!-- Slide-Over Field Directory Drawer (on-demand search, habitat filter, and full 25-station index) -->
+    <!-- Slide-Over Field Directory Drawer (on-demand search, habitat filter, and full station index) -->
     <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
     <aside
       id="directory-drawer"
@@ -349,7 +365,7 @@ const firstStream = STREAMS[0];
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d={HABITAT_GLYPHS[stream.habitat]} />
+                  <path d={streamGlyph(stream)} />
                 </svg>
               </span>
               <span class="row-body">
@@ -389,7 +405,7 @@ const firstStream = STREAMS[0];
         <kbd>F</kbd> 즐겨찾기 · <kbd>+</kbd><kbd>−</kbd> 확대·축소 · <kbd>Esc</kbd> 닫기
       </p>
       <div class="footer-meta">
-        <span>공식 YouTube 라이브 25곳 · Natural Earth 110m · Zig WASM</span>
+        <span>공식 YouTube 라이브 {STREAMS.length}곳 (야생 {wildlifeCount} · 밤하늘 {skyCount}) · Natural Earth 110m · Zig WASM</span>
         <a href="/streams/privacy/ko/">개인정보처리방침</a>
         <a href="/streams/support/ko/">지원 및 출처</a>
       </div>
@@ -493,6 +509,12 @@ const firstStream = STREAMS[0];
     box-shadow: 0 0 0 2px rgb(13 18 18 / 0.62);
   }
 
+  /* Sky cameras: diamond instead of circle, so kind reads without color */
+  .globe-markers :global(.globe-marker.is-sky .marker-dot) {
+    border-radius: 2px;
+    transform: rotate(45deg) scale(0.92);
+  }
+
   /* Day = solid filled circle */
   .globe-markers :global(.globe-marker[data-phase="3"] .marker-dot),
   .legend-dot[data-phase="3"] {
@@ -520,6 +542,10 @@ const firstStream = STREAMS[0];
   .globe-markers :global(.globe-marker.is-selected .marker-dot) {
     transform: scale(1.45);
     box-shadow: 0 0 0 2.5px #141a1a, 0 0 0 4.5px #f8f3e9, 0 0 14px rgb(200 232 153 / 0.78);
+  }
+
+  .globe-markers :global(.globe-marker.is-sky.is-selected .marker-dot) {
+    transform: rotate(45deg) scale(1.35);
   }
 
   .globe-markers :global(.marker-label) {

@@ -1,4 +1,5 @@
 import rawStreams from './streams.json';
+import rawSkyStreams from './sky-streams.json';
 
 export type ContinentKey =
   | 'africa'
@@ -17,8 +18,12 @@ export type HabitatKey =
   | 'polar'
   | 'wetland';
 
+export type StreamKind = 'wildlife' | 'sky';
+
 export interface WildlifeStream {
   id: string;
+  /** Absent in the app-synced wildlife data; `sky` marks night-sky, aurora, and observatory cameras. */
+  kind?: StreamKind;
   title: string;
   subtitle: string;
   locationName: string;
@@ -100,7 +105,31 @@ export const HABITAT_GLYPHS: Record<HabitatKey, string> = Object.fromEntries(
   HABITATS.map((h) => [h.key, h.glyphPath]),
 ) as Record<HabitatKey, string>;
 
-/** All 25 curated live wildlife stations, sorted east-to-west by longitude for smooth orbital hops. */
-export const STREAMS: WildlifeStream[] = [...(rawStreams as WildlifeStream[])].sort(
+export const KINDS: { key: StreamKind; label: string }[] = [
+  { key: 'wildlife', label: '야생' },
+  { key: 'sky', label: '밤하늘' },
+];
+
+/** Four-point star used for sky cameras in place of a habitat glyph. */
+export const SKY_GLYPH = 'M8 1.5 9.4 6.6 14.5 8 9.4 9.4 8 14.5 6.6 9.4 1.5 8 6.6 6.6Z';
+
+export function streamKind(stream: WildlifeStream): StreamKind {
+  return stream.kind ?? 'wildlife';
+}
+
+/** Habitat label for wildlife, "밤하늘" for sky cameras. */
+export function streamCategoryLabel(stream: WildlifeStream): string {
+  return streamKind(stream) === 'sky' ? '밤하늘' : HABITAT_LABELS[stream.habitat];
+}
+
+export function streamGlyph(stream: WildlifeStream): string {
+  return streamKind(stream) === 'sky' ? SKY_GLYPH : HABITAT_GLYPHS[stream.habitat];
+}
+
+/** Curated wildlife and night-sky live stations, sorted east-to-west by longitude for smooth orbital hops. */
+export const STREAMS: WildlifeStream[] = [
+  ...(rawStreams as WildlifeStream[]),
+  ...(rawSkyStreams as WildlifeStream[]),
+].sort(
   (a, b) => a.coordinate.longitude - b.coordinate.longitude,
 );

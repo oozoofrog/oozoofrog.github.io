@@ -1,0 +1,458 @@
+[
+  {
+    "id": "maunakea-subaru-east",
+    "kind": "sky",
+    "title": "마우나케아 동쪽 밤하늘",
+    "subtitle": "Maunakea East · Subaru Telescope",
+    "locationName": "미국 하와이 마우나케아 스바루 망원경",
+    "countryCode": "US",
+    "continent": "oceania",
+    "habitat": "mountain",
+    "coordinate": {
+      "latitude": 19.8255,
+      "longitude": -155.4761
+    },
+    "timeZoneIdentifier": "Pacific/Honolulu",
+    "species": [
+      "은하수",
+      "유성",
+      "인공위성"
+    ],
+    "providerName": "Asahi Astro LIVE · NAOJ",
+    "source": {
+      "videoID": "OVcVOJYXUsc",
+      "channelID": "UCiN7OwV8g8dMm_E0xphBVig",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=OVcVOJYXUsc"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "maunakea-cfht-west",
+    "kind": "sky",
+    "title": "마우나케아 서쪽 밤하늘",
+    "subtitle": "Maunakea West · CFHT",
+    "locationName": "미국 하와이 마우나케아 CFHT 망원경",
+    "countryCode": "US",
+    "continent": "oceania",
+    "habitat": "mountain",
+    "coordinate": {
+      "latitude": 19.8253,
+      "longitude": -155.4689
+    },
+    "timeZoneIdentifier": "Pacific/Honolulu",
+    "species": [
+      "은하수",
+      "유성",
+      "황도광"
+    ],
+    "providerName": "Asahi Astro LIVE · CFHT",
+    "source": {
+      "videoID": "Q3UhCgsWDw8",
+      "channelID": "UCiN7OwV8g8dMm_E0xphBVig",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=Q3UhCgsWDw8"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "chile-alma-starry-sky",
+    "kind": "sky",
+    "title": "알마 전파망원경 위의 남쪽 하늘",
+    "subtitle": "ALMA · Atacama",
+    "locationName": "칠레 아타카마 차흐난토르 고원",
+    "countryCode": "CL",
+    "continent": "southAmerica",
+    "habitat": "desert",
+    "coordinate": {
+      "latitude": -23.0293,
+      "longitude": -67.7549
+    },
+    "timeZoneIdentifier": "America/Santiago",
+    "species": [
+      "은하수",
+      "마젤란은하",
+      "유성"
+    ],
+    "providerName": "Asahi Astro LIVE · ALMA",
+    "source": {
+      "videoID": "BVKRAzTSnB0",
+      "channelID": "UCiN7OwV8g8dMm_E0xphBVig",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=BVKRAzTSnB0"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "japan-kiso-observatory",
+    "kind": "sky",
+    "title": "기소 관측소의 밤하늘",
+    "subtitle": "Kiso Observatory · U-Tokyo",
+    "locationName": "일본 나가노 도쿄대 기소 관측소",
+    "countryCode": "JP",
+    "continent": "asia",
+    "habitat": "mountain",
+    "coordinate": {
+      "latitude": 35.7975,
+      "longitude": 137.6253
+    },
+    "timeZoneIdentifier": "Asia/Tokyo",
+    "species": [
+      "유성",
+      "별자리"
+    ],
+    "providerName": "Asahi Astro LIVE · U-Tokyo",
+    "source": {
+      "videoID": "_HZDjlfTuvQ",
+      "channelID": "UCiN7OwV8g8dMm_E0xphBVig",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=_HZDjlfTuvQ"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "japan-kozushima-dark-sky",
+    "kind": "sky",
+    "title": "고즈시마 별빛 보호구역",
+    "subtitle": "Kozushima Dark Sky Island",
+    "locationName": "일본 도쿄도 이즈 제도 고즈시마",
+    "countryCode": "JP",
+    "continent": "asia",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": 34.21,
+      "longitude": 139.14
+    },
+    "timeZoneIdentifier": "Asia/Tokyo",
+    "species": [
+      "은하수",
+      "유성"
+    ],
+    "providerName": "Asahi Astro LIVE",
+    "source": {
+      "videoID": "K00ZtM98fHs",
+      "channelID": "UCiN7OwV8g8dMm_E0xphBVig",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=K00ZtM98fHs"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "japan-achi-heavens-sonohara",
+    "kind": "sky",
+    "title": "아치 마을 하늘정원",
+    "subtitle": "Achi · Heavens Sonohara",
+    "locationName": "일본 나가노 아치 마을",
+    "countryCode": "JP",
+    "continent": "asia",
+    "habitat": "mountain",
+    "coordinate": {
+      "latitude": 35.45,
+      "longitude": 137.72
+    },
+    "timeZoneIdentifier": "Asia/Tokyo",
+    "species": [
+      "은하수",
+      "운해"
+    ],
+    "providerName": "Star Village Achi",
+    "source": {
+      "videoID": "pA-GxRjjr8g",
+      "channelID": "UCHJeBfnqnxCMbmReo_cxKKg",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=pA-GxRjjr8g"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "taiwan-kinmen-all-sky",
+    "kind": "sky",
+    "title": "진먼섬 전천 카메라",
+    "subtitle": "Kinmen All-Sky · Taipei Astronomical Museum",
+    "locationName": "대만 진먼 진먼고등학교",
+    "countryCode": "TW",
+    "continent": "asia",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": 24.43,
+      "longitude": 118.32
+    },
+    "timeZoneIdentifier": "Asia/Taipei",
+    "species": [
+      "별자리",
+      "유성"
+    ],
+    "providerName": "Taipei Astronomical Museum",
+    "source": {
+      "videoID": "fK4hNlLobaA",
+      "channelID": "UCEdZXvctNcZNikVP26UYucA",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=fK4hNlLobaA"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "finland-utsjoki-aurora",
+    "kind": "sky",
+    "title": "우츠요키의 오로라",
+    "subtitle": "Aurora Borealis LIVE · Utsjoki",
+    "locationName": "핀란드 라플란드 우츠요키",
+    "countryCode": "FI",
+    "continent": "europe",
+    "habitat": "polar",
+    "coordinate": {
+      "latitude": 69.908,
+      "longitude": 27.027
+    },
+    "timeZoneIdentifier": "Europe/Helsinki",
+    "species": [
+      "오로라"
+    ],
+    "providerName": "Aurora Service Tours",
+    "source": {
+      "videoID": "Iw5VhekzbxE",
+      "channelID": "UCrEfDv09Q2suoiSDt1hZIlg",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=Iw5VhekzbxE"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "finland-kilpisjarvi-aurora",
+    "kind": "sky",
+    "title": "킬피스야르비의 오로라",
+    "subtitle": "Kilpisjärvi · North view",
+    "locationName": "핀란드 라플란드 킬피스야르비",
+    "countryCode": "FI",
+    "continent": "europe",
+    "habitat": "polar",
+    "coordinate": {
+      "latitude": 69.05,
+      "longitude": 20.79
+    },
+    "timeZoneIdentifier": "Europe/Helsinki",
+    "species": [
+      "오로라"
+    ],
+    "providerName": "Starlapland",
+    "source": {
+      "videoID": "ccTVAhJU5lg",
+      "channelID": "UC-whuqv4HIi1O9hh9CHpPJg",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=ccTVAhJU5lg"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "norway-lyngen-aurora",
+    "kind": "sky",
+    "title": "링엔 피오르의 오로라",
+    "subtitle": "Lyngen North",
+    "locationName": "노르웨이 트롬스 링엔 스포케네스",
+    "countryCode": "NO",
+    "continent": "europe",
+    "habitat": "polar",
+    "coordinate": {
+      "latitude": 69.57,
+      "longitude": 20.43
+    },
+    "timeZoneIdentifier": "Europe/Oslo",
+    "species": [
+      "오로라"
+    ],
+    "providerName": "Lyngen North",
+    "source": {
+      "videoID": "S4i6OAVc5H4",
+      "channelID": "UCou65n58xvgd6BBkrbluObQ",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=S4i6OAVc5H4"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "iceland-reykjavik-aurora",
+    "kind": "sky",
+    "title": "레이캬비크의 오로라",
+    "subtitle": "Aurora Reykjavík",
+    "locationName": "아이슬란드 레이캬비크",
+    "countryCode": "IS",
+    "continent": "europe",
+    "habitat": "polar",
+    "coordinate": {
+      "latitude": 64.15,
+      "longitude": -21.94
+    },
+    "timeZoneIdentifier": "Atlantic/Reykjavik",
+    "species": [
+      "오로라"
+    ],
+    "providerName": "Aurora Reykjavík",
+    "source": {
+      "videoID": "exshoGpNXZk",
+      "channelID": "UC6OWqjtFTsdtHAAuGWv1kPw",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=exshoGpNXZk"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "uk-northumberland-aurora",
+    "kind": "sky",
+    "title": "노섬벌랜드 해안의 북쪽 하늘",
+    "subtitle": "Northumberland Aurora Cam · Cresswell",
+    "locationName": "영국 노섬벌랜드 크레스웰",
+    "countryCode": "GB",
+    "continent": "europe",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": 55.23,
+      "longitude": -1.53
+    },
+    "timeZoneIdentifier": "Europe/London",
+    "species": [
+      "오로라",
+      "유성"
+    ],
+    "providerName": "Northumberland Astro",
+    "source": {
+      "videoID": "MYeOK93smBw",
+      "channelID": "UCiW5HaKJU6kwrs3G_LG0Geg",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=MYeOK93smBw"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "greenland-nuuk-aurora",
+    "kind": "sky",
+    "title": "누크 피오르의 오로라",
+    "subtitle": "Aurora Nuuk Fjord West",
+    "locationName": "그린란드 누크",
+    "countryCode": "GL",
+    "continent": "northAmerica",
+    "habitat": "polar",
+    "coordinate": {
+      "latitude": 64.18,
+      "longitude": -51.72
+    },
+    "timeZoneIdentifier": "America/Nuuk",
+    "species": [
+      "오로라"
+    ],
+    "providerName": "Malik Hansen",
+    "source": {
+      "videoID": "wN5qtfbWd0Y",
+      "channelID": "UCiV8wAYxgRIydtvsGfsfVgw",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=wN5qtfbWd0Y"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "alaska-fairbanks-aurora",
+    "kind": "sky",
+    "title": "페어뱅크스의 오로라",
+    "subtitle": "Fairbanks Aurora Camera",
+    "locationName": "미국 알래스카 페어뱅크스",
+    "countryCode": "US",
+    "continent": "northAmerica",
+    "habitat": "polar",
+    "coordinate": {
+      "latitude": 64.84,
+      "longitude": -147.72
+    },
+    "timeZoneIdentifier": "America/Anchorage",
+    "species": [
+      "오로라"
+    ],
+    "providerName": "explore.org",
+    "source": {
+      "videoID": "O52zDyxg5QI",
+      "channelID": "UCUtGnX65osNPQ98Y3-SSgpg",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=O52zDyxg5QI"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "canada-churchill-aurora",
+    "kind": "sky",
+    "title": "처칠 하늘의 오로라",
+    "subtitle": "Northern Lights · Churchill",
+    "locationName": "캐나다 매니토바 처칠 북극연구센터",
+    "countryCode": "CA",
+    "continent": "northAmerica",
+    "habitat": "polar",
+    "coordinate": {
+      "latitude": 58.73,
+      "longitude": -93.82
+    },
+    "timeZoneIdentifier": "America/Winnipeg",
+    "species": [
+      "오로라"
+    ],
+    "providerName": "explore.org · Churchill Northern Studies Centre",
+    "source": {
+      "videoID": "a0i1Kg6fROg",
+      "channelID": "UCUtGnX65osNPQ98Y3-SSgpg",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=a0i1Kg6fROg"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "canada-banff-aurora",
+    "kind": "sky",
+    "title": "밴프 선샤인 빌리지의 밤하늘",
+    "subtitle": "Banff Sunshine Village Aurora Cam",
+    "locationName": "캐나다 앨버타 밴프 선샤인 빌리지",
+    "countryCode": "CA",
+    "continent": "northAmerica",
+    "habitat": "mountain",
+    "coordinate": {
+      "latitude": 51.08,
+      "longitude": -115.76
+    },
+    "timeZoneIdentifier": "America/Edmonton",
+    "species": [
+      "오로라",
+      "별자리"
+    ],
+    "providerName": "Banff Sunshine Village",
+    "source": {
+      "videoID": "JjV6H58JjN0",
+      "channelID": "UC0muoxLiFjQJVPF36pxf-1A",
+      "channelHasSingleLive": false,
+      "watchURL": "https://www.youtube.com/watch?v=JjV6H58JjN0"
+    },
+    "cameraDistanceMeters": 1400000
+  },
+  {
+    "id": "nz-nelson-tasman-sky",
+    "kind": "sky",
+    "title": "넬슨·태즈먼의 남쪽 하늘",
+    "subtitle": "Nelson/Tasman Stargazing",
+    "locationName": "뉴질랜드 넬슨·태즈먼",
+    "countryCode": "NZ",
+    "continent": "oceania",
+    "habitat": "ocean",
+    "coordinate": {
+      "latitude": -41.27,
+      "longitude": 173.28
+    },
+    "timeZoneIdentifier": "Pacific/Auckland",
+    "species": [
+      "남극광",
+      "은하수",
+      "유성"
+    ],
+    "providerName": "WISP Tasman",
+    "source": {
+      "videoID": "gfJ4wIhnULQ",
+      "channelID": "UCu8iqjezmCQJC0K2csGS7Yg",
+      "channelHasSingleLive": true,
+      "watchURL": "https://www.youtube.com/watch?v=gfJ4wIhnULQ"
+    },
+    "cameraDistanceMeters": 1400000
+  }
+]
