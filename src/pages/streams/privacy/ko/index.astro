@@ -4,8 +4,12 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Streams 개인정보 처리방침"
-  description="iPhone, iPad용 Streams 앱이 개인정보를 수집하지 않고 즐겨찾기와 커스텀 HLS 주소만 기기 내에 보관하는 방식을 안내합니다."
+  description="oozoofrog.dev/streams/ 관측소가 브라우저에 저장하는 정보와 연결되는 외부 서비스(YouTube, Google Analytics, Google AdSense)를 안내합니다."
   lang="ko"
+  alternates={[
+    { hreflang: 'en', href: 'https://oozoofrog.dev/streams/privacy/' },
+    { hreflang: 'ko', href: 'https://oozoofrog.dev/streams/privacy/ko/' },
+  ]}
 >
   <article class="privacy-policy">
     <nav class="locale-switch" aria-label="언어 선택">
@@ -17,65 +21,71 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 
     <section>
       <h2>요약</h2>
-      <p>Streams는 iPhone과 iPad를 지원하는 유료 앱(HomePod AirPlay 2 지원)입니다. 회원가입, 개발자 서버, 분석 도구, 광고가 없습니다. 개발자는 사용자의 개인정보를 수집, 저장, 판매 또는 공유하지 않습니다.</p>
+      <p>Streams는 <a href="/streams/">oozoofrog.dev/streams/</a>에서 동작하는 웹 페이지입니다. 회원가입과 로그인이 없고, 개발자 서버로 개인정보를 보내지 않습니다. 영상은 YouTube 공식 플레이어로 재생하며, 이 사이트 전체에는 Google Analytics와 Google AdSense가 있습니다. 분석과 광고 쿠키는 쿠키 동의에서 고른 대로만 사용합니다.</p>
     </section>
 
     <section>
-      <h2>기기에만 저장되는 정보</h2>
+      <h2>브라우저에만 저장되는 정보</h2>
       <ul>
-        <li><strong>즐겨찾기 채널:</strong> 사용자가 별표로 표시한 채널 ID는 기기 내 <code>UserDefaults</code>에만 저장됩니다.</li>
-        <li><strong>커스텀 HLS 채널:</strong> 사용자가 직접 입력한 HTTPS <code>.m3u8</code> 주소, 제목, 좌표는 기기 내 <code>UserDefaults</code>에만 저장됩니다.</li>
-        <li>위 정보는 개발자 서버나 제3자 분석 서비스로 전송되지 않습니다.</li>
+        <li><strong>즐겨찾기:</strong> 별표로 표시한 카메라 ID 목록을 브라우저 <code>localStorage</code>의 <code>streams:favorites:v1</code> 항목에 저장합니다.</li>
+        <li><strong>쿠키 동의 선택:</strong> 분석·광고 동의 여부를 <code>localStorage</code>의 <code>cookie-consent</code> 항목에 저장합니다.</li>
+        <li><strong>주소의 <code>?cam=</code>:</strong> 지금 보고 있는 카메라 ID가 주소에 들어갑니다. 주소를 공유하면 이 ID도 함께 전달됩니다.</li>
+        <li>위 정보는 개발자 서버로 보내지 않습니다.</li>
       </ul>
     </section>
 
     <section>
-      <h2>직접 연결되는 외부 서비스</h2>
+      <h2>브라우저 안에서 하는 계산</h2>
+      <p>태양 위치, 각 카메라의 낮·밤 판정, 지구본 위 핀 위치는 브라우저 안의 WebAssembly 엔진이 현재 시각과 카메라 좌표로 계산합니다. 방문자의 위치 정보는 요청하지 않습니다. 엔진과 지구본 지형 이미지는 oozoofrog.dev에서 직접 제공합니다.</p>
+    </section>
+
+    <section>
+      <h2>연결되는 외부 서비스</h2>
       <ul>
-        <li><strong>Apple MapKit:</strong> 3D 위성 지구본 지도는 Apple MapKit을 통해 직접 로드되며 Apple의 개인정보 처리방침이 적용됩니다.</li>
-        <li><strong>네이티브 HLS 라이브 스트림:</strong> 사용자가 직접 입력한 HTTPS <code>.m3u8</code> 주소는 Apple의 네이티브 <code>AVPlayer</code>에서 해당 서버로 직접 연결됩니다. Streams는 제3자 HLS 스트림을 검색·인덱싱하거나 자체 호스팅하지 않습니다.</li>
-        <li><strong>AirPlay 2 및 HomePod:</strong> HomePod 및 AirPlay 2 스피커로의 오디오 전송은 Apple 시스템 프레임워크를 통해 로컬 네트워크에서만 동작합니다.</li>
-        <li><strong>외부 YouTube 링크:</strong> 큐레이션된 야생 YouTube 라이브 채널은 앱 안에 임베드하지 않습니다. 'YouTube에서 라이브 보기'를 누르면 앱 외부의 공식 YouTube 앱 또는 Safari로 이동하며, 이때 Google의 개인정보 처리방침이 적용됩니다.</li>
+        <li><strong>YouTube:</strong> 카메라를 골라 재생하면 YouTube 퍼가기 플레이어(<code>www.youtube.com</code>)를 불러옵니다. 재생에 실패하면 개인정보 보호 강화 모드(<code>www.youtube-nocookie.com</code>)로 바꿉니다. 미리보기 이미지는 <code>i.ytimg.com</code>에서 가져옵니다. 이때 브라우저가 Google 서버에 직접 연결하며 <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google 개인정보처리방침</a>이 적용됩니다.</li>
+        <li><strong>Google Analytics:</strong> 쿠키 동의에서 '분석'을 고른 경우에만 분석 쿠키를 사용합니다. 기본값은 거부입니다.</li>
+        <li><strong>Google AdSense:</strong> 광고 스크립트는 페이지와 함께 불러오지만, 광고는 쿠키 동의에서 '광고'를 고른 경우에만 표시합니다. 광고는 영상 플레이어와 겹치지 않는 페이지 아래쪽에 있습니다.</li>
+        <li>사이트 전체의 쿠키와 광고 정책은 <a href="/privacy/">사이트 개인정보 처리방침</a>에서 안내합니다.</li>
       </ul>
     </section>
 
     <section>
       <h2>하지 않는 일</h2>
       <ul>
-        <li>개인정보, 기기 식별자, 위치 정보, 사용 기록을 수집하지 않습니다.</li>
-        <li>광고 SDK, 추적 픽셀, 제3자 분석 도구를 포함하지 않습니다.</li>
-        <li>제3자 영상을 다운로드, 녹화 또는 재배포하지 않습니다.</li>
-        <li>이 방침은 Streams 앱에 적용됩니다. 이 웹 사이트 자체의 방침은 <a href="/privacy/">사이트 개인정보 처리방침</a>에서 안내합니다.</li>
+        <li>계정을 만들거나 로그인을 요구하지 않습니다.</li>
+        <li>위치 권한, 카메라, 마이크 권한을 요청하지 않습니다.</li>
+        <li>방송 영상을 내려받거나 녹화하거나 다시 배포하지 않습니다. 모든 영상은 각 방송사가 YouTube에 공개한 생방송을 공식 플레이어로 보여 줍니다.</li>
       </ul>
     </section>
 
     <section>
-      <h2>데이터 삭제</h2>
-      <p>앱 안에서 커스텀 HLS 채널을 삭제하거나 즐겨찾기를 해제할 수 있으며, 앱을 삭제하면 기기에 저장된 모든 <code>UserDefaults</code> 데이터가 함께 삭제됩니다.</p>
+      <h2>정보 삭제</h2>
+      <p>즐겨찾기는 별표를 다시 눌러 해제할 수 있습니다. 브라우저 설정에서 oozoofrog.dev의 사이트 데이터를 지우면 즐겨찾기와 쿠키 동의 선택이 모두 삭제됩니다. 동의 내용은 페이지 아래쪽의 '쿠키 설정'에서 언제든 바꿀 수 있습니다.</p>
     </section>
 
     <section>
       <h2>아동의 개인정보</h2>
-      <p>Streams는 누구의 개인정보도 수집하지 않으므로 아동의 개인정보도 수집하지 않습니다.</p>
+      <p>Streams는 아동을 대상으로 만든 서비스가 아니며, 개발자는 누구의 개인정보도 수집하지 않습니다.</p>
     </section>
 
     <section>
       <h2>방침 변경</h2>
-      <p>이 방침이 변경되면 이 페이지와 아래 시행일을 갱신합니다.</p>
+      <p>이 방침이 바뀌면 이 페이지와 아래 시행일을 고칩니다.</p>
     </section>
 
     <section>
       <h2>문의</h2>
-      <p>개인정보 처리와 관련한 문의는 <a href="mailto:oozoofrog@oozoofrog.dev">oozoofrog@oozoofrog.dev</a>로 보내 주세요.</p>
+      <p>개인정보 처리에 관한 문의는 <a href="mailto:oozoofrog@oozoofrog.dev">oozoofrog@oozoofrog.dev</a>로 보내 주세요.</p>
     </section>
 
     <section>
       <h2>시행일</h2>
-      <p>2026년 12월 14일</p>
+      <p>2026년 12월 16일</p>
     </section>
 
     <nav class="page-nav">
-      <a href="/streams/support/ko/" class="nav-link">고객 지원</a>
+      <a href="/streams/" class="nav-link">관측소로 돌아가기</a>
+      <a href="/streams/support/ko/" class="nav-link">이용 안내</a>
       <a href="/streams/privacy/" class="nav-link">English Policy</a>
     </nav>
   </article>

@@ -3,9 +3,13 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Streams 고객 지원"
-  description="iPhone, iPad, HomePod용 Streams 앱 도움말: 네이티브 HLS 재생, AirPlay 2 백그라운드 자연음, Siri 단축어, 커스텀 .m3u8 채널 추가."
+  title="Streams 이용 안내"
+  description="oozoofrog.dev/streams/ 관측소 이용 안내: 야생 카메라 25곳과 밤하늘·오로라 카메라 17곳, 낮 필터, 단축키, 재생 문제 해결."
   lang="ko"
+  alternates={[
+    { hreflang: 'en', href: 'https://oozoofrog.dev/streams/support/' },
+    { hreflang: 'ko', href: 'https://oozoofrog.dev/streams/support/ko/' },
+  ]}
 >
   <div class="support-page">
     <header class="page-header">
@@ -13,55 +17,59 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
         <a href="/streams/support/" class="locale-pill" hreflang="en" lang="en">EN</a>
         <a href="/streams/support/ko/" class="locale-pill is-active" hreflang="ko" lang="ko">한국어</a>
       </nav>
-      <h1>Streams 고객 지원</h1>
-      <p class="intro">3D 위성 지구본 위에서 전 세계 자연과 야생 라이브를 탐색하는 Streams의 사용 안내입니다. 궁금한 점은 아래 이메일로 문의해 주세요.</p>
+      <h1>Streams 이용 안내</h1>
+      <p class="intro">3D 지구본 위에서 전 세계 야생 동물 카메라와 밤하늘·오로라 카메라의 YouTube 생방송을 찾아보는 <a href="/streams/">웹 관측소</a>의 사용 안내입니다.</p>
     </header>
 
     <section class="faq-section">
       <h2>자주 묻는 질문</h2>
       <div class="faq-list">
         <details>
-          <summary><span class="icon">▶</span><span class="question">한 번 구매하면 어떤 기기에서 쓸 수 있나요?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">어떤 기기에서 볼 수 있나요?</span></summary>
           <div class="answer">
-            <p>한 번 구매로 iPhone(iOS 26+)과 iPad(iPadOS 26+)에서 모두 사용할 수 있으며, AirPlay 2와 Siri 단축어를 통해 HomePod으로 자연음을 보낼 수 있습니다.</p>
+            <p>WebGL2를 지원하는 최신 브라우저라면 데스크톱, iPhone, iPad, Android 어디서나 설치나 가입 없이 볼 수 있습니다. WebGL2를 쓸 수 없는 브라우저에서는 지구본 대신 관측소 목록에서 카메라를 고를 수 있습니다.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">HomePod으로 실시간 자연음을 듣는 방법은?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">어떤 카메라가 있나요?</span></summary>
           <div class="answer">
-            <ol>
-              <li>직접 추가한 HTTPS <code>.m3u8</code> 채널(초록색 <strong>HLS</strong> 배지 표시)을 엽니다.</li>
-              <li>플레이어 하단 또는 전체 화면 컨트롤의 AirPlay 버튼을 눌러 HomePod 또는 HomePod mini를 선택합니다.</li>
-              <li>화면을 잠그거나 다른 앱으로 전환해도 백그라운드 오디오로 재생이 이어지며, 잠금 화면이나 Siri로 제어할 수 있습니다.</li>
-            </ol>
+            <p>야생 동물 카메라 25곳과 밤하늘·오로라 카메라 17곳이 있습니다. 모두 각 방송사가 YouTube에 공개한 공식 생방송입니다. 아래쪽 필터의 '야생'과 '✦ 밤하늘'로 나눠 볼 수 있고, 지구본에서 밤하늘 카메라는 마름모 모양 핀으로 표시합니다.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">내 HTTPS HLS(.m3u8) 채널은 어떻게 추가하나요?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">밤하늘 카메라는 언제 보면 좋나요?</span></summary>
           <div class="answer">
-            <ol>
-              <li>지구본 우측 상단의 <strong>+</strong> 버튼 또는 채널 필터 바의 <strong>HLS 추가</strong> 버튼을 누릅니다.</li>
-              <li>채널 이름, <code>https://</code>로 시작하는 공개 HLS(<code>.m3u8</code>) 주소, 위치, 대륙, 서식지, 위도·경도를 입력합니다.</li>
-              <li>추가를 누르면 3D 지구본 위에 핀이 바로 표시되며, 데이터는 내 기기에만 저장됩니다.</li>
-            </ol>
+            <p>그 카메라가 있는 곳이 밤일 때 봐야 별과 오로라가 보입니다. 핀과 목록의 범례에서 '밤'으로 표시된 곳을 고르세요. 오로라는 북유럽, 알래스카, 캐나다처럼 위도가 높은 곳의 겨울밤에 잘 보이며, 태양 활동이 활발한 날에 더 자주 나타납니다.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">야생 YouTube 채널은 왜 앱 밖에서 열리나요?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">'낮' 필터는 어떻게 계산하나요?</span></summary>
           <div class="answer">
-            <p>유료 앱에서의 YouTube 이용약관과 각 방송사의 권리를 준수하기 위해 Streams는 앱 내부에 YouTube 웹 플레이어를 내장하지 않습니다. 25개 야생 서식지의 실시간 태양 고도·현지 시각·대륙/서식지 탐색은 3D 지구본에서 그대로 이용하고, 영상 시청은 공식 YouTube 앱 또는 Safari로 바로 이어집니다.</p>
+            <p>브라우저 안의 WebAssembly 엔진이 현재 시각과 각 카메라의 위도·경도로 태양 고도를 계산합니다. 해가 지평선 위에 걸친 곳(태양 고도 −0.833° 이상)을 낮으로 셉니다. 방문자의 위치 정보는 쓰지 않습니다.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">'지금 낮인 곳' 필터는 어떻게 계산되나요?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">소리가 나지 않아요.</span></summary>
           <div class="answer">
-            <p>Streams는 현재 UTC 시각과 각 서식지의 위도·경도를 바탕으로 천문 태양 고도각을 기기 내에서 직접 계산합니다. 위치 권한을 요구하지 않습니다.</p>
+            <p>브라우저의 자동 재생 규칙 때문에 영상은 음소거 상태로 시작합니다. 플레이어의 음소거 버튼을 눌러 소리를 켜 주세요.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">일부 라이브가 재생되지 않을 때는 어떻게 하나요?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">단축키가 있나요?</span></summary>
           <div class="answer">
-            <p>야외 공개 카메라는 기상 악화, 태양광 전원 점검, 방송사 정비로 일시 중단될 수 있습니다. '다시 시도'를 누르거나 방송사 웹 페이지를 확인해 보시고, 장기 중단 채널은 아래 이메일로 알려 주세요.</p>
+            <p><kbd>/</kbd> 검색, <kbd>←</kbd> <kbd>→</kbd> 동서로 이웃한 카메라로 이동, <kbd>R</kbd> 무작위 카메라, <kbd>D</kbd> 낮인 곳만 보기, <kbd>F</kbd> 즐겨찾기, <kbd>+</kbd> <kbd>−</kbd> 확대·축소, <kbd>Esc</kbd> 닫기입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">즐겨찾기와 공유는 어떻게 하나요?</span></summary>
+          <div class="answer">
+            <p>플레이어의 별표를 누르면 즐겨찾기에 추가되고, 이 브라우저에만 저장됩니다. 주소창의 주소에는 <code>?cam=</code>으로 지금 보는 카메라가 들어 있어, 그대로 공유하면 같은 카메라가 열립니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">일부 라이브가 재생되지 않아요.</span></summary>
+          <div class="answer">
+            <p>야외 카메라는 날씨, 전원 점검, 방송사 사정으로 잠시 멈출 수 있습니다. 방송을 다시 시작하면 영상 주소가 바뀌는 채널도 있습니다. 재생에 실패하면 플레이어가 개인정보 보호 강화 모드로 다시 시도하고, 'YouTube ↗' 링크로 원본을 열 수도 있습니다. 오래 멈춘 카메라는 아래 이메일로 알려 주세요.</p>
           </div>
         </details>
       </div>
@@ -69,7 +77,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 
     <section class="contact-section">
       <h2>문의하기</h2>
-      <p class="contact-intro">버그 제보, 사용 문의, 공개 HLS 채널 추천은 아래 이메일로 보내 주세요.</p>
+      <p class="contact-intro">버그 제보, 사용 문의, 카메라 추천은 아래 이메일로 보내 주세요.</p>
       <div class="contact-card">
         <span class="label">이메일</span>
         <a href="mailto:oozoofrog@oozoofrog.dev" class="email-link">oozoofrog@oozoofrog.dev</a>
@@ -78,9 +86,11 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 
     <footer class="page-footer">
       <nav class="footer-links">
+        <a href="/streams/">관측소로 돌아가기</a>
+        <span class="separator" aria-hidden="true">•</span>
         <a href="/streams/privacy/ko/">개인정보 처리방침</a>
         <span class="separator" aria-hidden="true">•</span>
-        <a href="/streams/support/">English Support</a>
+        <a href="/streams/support/">English Help</a>
       </nav>
     </footer>
   </div>

@@ -4,8 +4,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Streams Privacy Policy"
-  description="How Streams for iPhone and iPad keeps favorites and custom HLS streams strictly on-device and collects zero personal data."
+  description="What the oozoofrog.dev/streams/ observatory keeps in your browser, and the outside services it connects to (YouTube, Google Analytics, Google AdSense)."
   lang="en"
+  alternates={[
+    { hreflang: 'en', href: 'https://oozoofrog.dev/streams/privacy/' },
+    { hreflang: 'ko', href: 'https://oozoofrog.dev/streams/privacy/ko/' },
+  ]}
 >
   <article class="privacy-policy">
     <nav class="locale-switch" aria-label="Language selector">
@@ -17,65 +21,71 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
     <section>
       <h2>Summary</h2>
-      <p>Streams is a paid app for iPhone and iPad with HomePod AirPlay 2 support. Streams has no account system, no developer server, no analytics, and no advertising. We do not collect, store, sell, or share any personal data.</p>
+      <p>Streams is a web page at <a href="/streams/">oozoofrog.dev/streams/</a>. There is no sign-up or login, and nothing personal is sent to the developer's servers. Video plays through YouTube's official player, and this whole site uses Google Analytics and Google AdSense. Analytics and ad cookies are used only as you choose in the cookie consent banner.</p>
     </section>
 
     <section>
-      <h2>What Streams Stores on Your Device</h2>
+      <h2>What stays in your browser</h2>
       <ul>
-        <li><strong>Favorite channels:</strong> The channel identifiers you star are saved locally in <code>UserDefaults</code> on your device.</li>
-        <li><strong>Custom HLS streams:</strong> Any HTTPS <code>.m3u8</code> stream addresses, titles, and coordinates you add manually are saved locally in <code>UserDefaults</code> on your device.</li>
-        <li>Neither list is transmitted to the developer or to any third-party analytics service.</li>
+        <li><strong>Favorites:</strong> the IDs of cameras you star, stored in your browser's <code>localStorage</code> under <code>streams:favorites:v1</code>.</li>
+        <li><strong>Cookie consent:</strong> your analytics and ads choices, stored in <code>localStorage</code> under <code>cookie-consent</code>.</li>
+        <li><strong><code>?cam=</code> in the address:</strong> the ID of the camera you are watching. If you share the link, the ID goes with it.</li>
+        <li>None of this is sent to the developer's servers.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Direct Network Connections</h2>
+      <h2>What your browser computes</h2>
+      <p>A WebAssembly engine running in your browser works out the sun's position, whether each camera is in daylight or night, and where each pin sits on the globe, from the current time and the camera coordinates. Streams never asks for your location. The engine and the globe terrain image are served from oozoofrog.dev.</p>
+    </section>
+
+    <section>
+      <h2>Outside services</h2>
       <ul>
-        <li><strong>Apple MapKit:</strong> The 3D realistic satellite globe loads map imagery directly through Apple MapKit according to Apple's privacy terms.</li>
-        <li><strong>Native HLS live streams:</strong> Custom HTTPS <code>.m3u8</code> URLs you explicitly enter connect directly from Apple's native <code>AVPlayer</code> to the server you specified. Streams does not search, index, or host third-party HLS streams.</li>
-        <li><strong>AirPlay 2 &amp; HomePod:</strong> Audio routing to HomePod or AirPlay 2 speakers runs over your local network via Apple system frameworks.</li>
-        <li><strong>External YouTube links:</strong> Curated wildlife YouTube channels are never embedded inside the app. Tapping "Open on YouTube" opens the official YouTube app or Safari outside Streams, where Google's privacy policy applies.</li>
+        <li><strong>YouTube:</strong> when you play a camera, the page loads YouTube's embedded player (<code>www.youtube.com</code>). If playback fails, it switches to privacy-enhanced mode (<code>www.youtube-nocookie.com</code>). Preview images come from <code>i.ytimg.com</code>. Your browser connects to Google directly, and the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a> applies.</li>
+        <li><strong>Google Analytics:</strong> analytics cookies are used only if you allow "Analytics" in the cookie banner. The default is off.</li>
+        <li><strong>Google AdSense:</strong> the ad script loads with the page, but ads are shown only if you allow "Ads" in the cookie banner. The ad sits near the bottom of the page and never covers the video player.</li>
+        <li>Cookies and ads across the whole site are covered by the <a href="/privacy/">site privacy policy</a>.</li>
       </ul>
     </section>
 
     <section>
-      <h2>What We Do Not Do</h2>
+      <h2>What Streams does not do</h2>
       <ul>
-        <li>We do not collect personal information, device identifiers, location data, or usage telemetry.</li>
-        <li>We do not embed advertising SDKs, tracking pixels, or third-party analytics frameworks.</li>
-        <li>Streams does not download, record, or redistribute third-party broadcasts.</li>
-        <li>This policy covers the Streams app. This website uses its own site-wide policy described in the <a href="/privacy/">site privacy policy</a>.</li>
+        <li>It does not create accounts or ask you to log in.</li>
+        <li>It does not ask for location, camera, or microphone access.</li>
+        <li>It does not download, record, or redistribute any broadcast. Every video is a live stream its owner published on YouTube, shown through the official player.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Deleting Your Data</h2>
-      <p>You can remove individual custom HLS streams or unstar favorites inside Streams at any time. Uninstalling Streams removes all local <code>UserDefaults</code> data from your device.</p>
+      <h2>Deleting your data</h2>
+      <p>Tap a star again to remove a favorite. Clearing site data for oozoofrog.dev in your browser settings removes your favorites and your cookie choices. You can change your consent at any time from "쿠키 설정" (Cookie settings) at the bottom of the page.</p>
     </section>
 
     <section>
-      <h2>Children</h2>
-      <p>Because Streams collects no personal data from anyone, it collects no personal data from children.</p>
+      <h2>Children's privacy</h2>
+      <p>Streams is not directed at children, and the developer collects no one's personal information.</p>
     </section>
 
     <section>
-      <h2>Changes to This Policy</h2>
-      <p>If this policy changes, we will update this page and the effective date below.</p>
+      <h2>Changes</h2>
+      <p>If this policy changes, this page and the effective date below will be updated.</p>
     </section>
 
     <section>
       <h2>Contact</h2>
-      <p>For privacy questions, please contact <a href="mailto:oozoofrog@oozoofrog.dev">oozoofrog@oozoofrog.dev</a>.</p>
+      <p>Send privacy questions to <a href="mailto:oozoofrog@oozoofrog.dev">oozoofrog@oozoofrog.dev</a>.</p>
     </section>
 
     <section>
-      <h2>Effective Date</h2>
-      <p>December 14, 2026</p>
+      <h2>Effective date</h2>
+      <p>December 16, 2026</p>
     </section>
 
     <nav class="page-nav">
-      <a href="/streams/support/" class="nav-link">Support</a>
+      <a href="/streams/" class="nav-link">Back to the observatory</a>
+      <a href="/streams/support/" class="nav-link">Help</a>
       <a href="/streams/privacy/ko/" class="nav-link">한국어 방침</a>
     </nav>
   </article>

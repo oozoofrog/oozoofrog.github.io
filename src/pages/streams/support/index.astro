@@ -3,9 +3,13 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Streams Support"
-  description="Help with Streams on iPhone, iPad, and HomePod: native HLS playback, AirPlay 2 ambience audio, Siri shortcuts, custom .m3u8 streams, and external wildlife handoff."
+  title="Streams Help"
+  description="Help for the oozoofrog.dev/streams/ observatory: 25 wildlife and 17 night-sky and aurora cameras, the daylight filter, shortcuts, and playback fixes."
   lang="en"
+  alternates={[
+    { hreflang: 'en', href: 'https://oozoofrog.dev/streams/support/' },
+    { hreflang: 'ko', href: 'https://oozoofrog.dev/streams/support/ko/' },
+  ]}
 >
   <div class="support-page">
     <header class="page-header">
@@ -13,55 +17,59 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <a href="/streams/support/" class="locale-pill is-active" hreflang="en" lang="en">EN</a>
         <a href="/streams/support/ko/" class="locale-pill" hreflang="ko" lang="ko">한국어</a>
       </nav>
-      <h1>Streams Support</h1>
-      <p class="intro">Explore live wildlife habitats and your own HTTPS HLS streams across a 3D satellite globe on iPhone and iPad — with AirPlay 2 audio for HomePod. If you need help, email us below.</p>
+      <h1>Streams Help</h1>
+      <p class="intro">How to use the <a href="/streams/">web observatory</a> that maps live YouTube streams from wildlife, night-sky, and aurora cameras around the world on a 3D globe.</p>
     </header>
 
     <section class="faq-section">
       <h2>FAQ</h2>
       <div class="faq-list">
         <details>
-          <summary><span class="icon">▶</span><span class="question">Which Apple devices are supported with one purchase?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">Which devices can I use?</span></summary>
           <div class="answer">
-            <p>One purchase unlocks native apps for iPhone (iOS 26+) and iPad (iPadOS 26+), plus HomePod audio streaming via AirPlay 2 and Siri App Shortcuts.</p>
+            <p>Any recent browser with WebGL2 works, on desktop, iPhone, iPad, or Android, with nothing to install and no sign-up. If your browser lacks WebGL2, you can still pick cameras from the station list instead of the globe.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">How do I play live nature audio on HomePod?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">Which cameras are there?</span></summary>
           <div class="answer">
-            <ol>
-              <li>Add and open any custom HTTPS <code>.m3u8</code> stream you entered on the 3D globe (marked with the green <strong>HLS</strong> badge).</li>
-              <li>Tap the AirPlay icon in the player bar (or in full-screen cinema mode) and choose your HomePod or HomePod mini.</li>
-              <li>Live audio continues playing in the background and can be paused or resumed from Lock Screen controls or Siri.</li>
-            </ol>
+            <p>25 wildlife cameras and 17 night-sky and aurora cameras. Each one is an official live stream its owner published on YouTube. Use the “야생” (wildlife) and “✦ 밤하늘” (night sky) filters at the bottom to split them; on the globe, night-sky cameras use diamond pins.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">How do I add my own HTTPS HLS (.m3u8) camera to the globe?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">When should I watch a night-sky camera?</span></summary>
           <div class="answer">
-            <ol>
-              <li>Tap the <strong>+</strong> button on the globe controls or <strong>HLS 추가</strong> in the channel bar.</li>
-              <li>Enter a title, a valid <code>https://</code> HLS playlist URL (<code>.m3u8</code>), location name, continent, habitat, and latitude/longitude.</li>
-              <li>Tap Add — your custom stream is pinned directly on the 3D globe and stored only on your device.</li>
-            </ol>
+            <p>Stars and auroras show up only when it is night where the camera is. Pick pins marked “밤” (night) in the legend. Auroras are most likely on winter nights at high latitudes, such as Scandinavia, Alaska, and Canada, and appear more often when solar activity is high.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">Why do curated wildlife YouTube channels open outside the app?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">How is the daylight filter worked out?</span></summary>
           <div class="answer">
-            <p>To respect broadcaster rights and YouTube's platform terms for paid apps, Streams never embeds YouTube inside the app. You can still browse all 25 curated worldwide wildlife habitats on the 3D globe with real-time solar elevation and local daylight status, then open any YouTube stream directly in the official YouTube app or Safari.</p>
+            <p>A WebAssembly engine in your browser computes the sun's altitude from the current time and each camera's latitude and longitude. A place counts as daylight when the sun is at or above the horizon (altitude −0.833° or higher). Your own location is never used.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">How does the real-time Daylight filter work?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">There's no sound.</span></summary>
           <div class="answer">
-            <p>Streams computes the astronomical solar elevation angle for each habitat's coordinates and current UTC time on-device (no location permission required). Toggle the sun filter to see only habitats currently experiencing daylight.</p>
+            <p>Browsers only allow muted autoplay, so every stream starts muted. Use the player's mute button to turn the sound on.</p>
           </div>
         </details>
         <details>
-          <summary><span class="icon">▶</span><span class="question">A live stream is offline or unavailable — what can I do?</span></summary>
+          <summary><span class="icon">▶</span><span class="question">Are there keyboard shortcuts?</span></summary>
           <div class="answer">
-            <p>Public outdoor webcams occasionally pause for weather, solar power, or broadcaster maintenance. Tap Retry, open the broadcaster's web page if provided, or email us to report a broken channel.</p>
+            <p><kbd>/</kbd> search, <kbd>←</kbd> <kbd>→</kbd> hop to the next camera east or west, <kbd>R</kbd> random camera, <kbd>D</kbd> daylight only, <kbd>F</kbd> favorite, <kbd>+</kbd> <kbd>−</kbd> zoom, <kbd>Esc</kbd> close.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">How do favorites and sharing work?</span></summary>
+          <div class="answer">
+            <p>Tap the star on the player to add a favorite; it is saved in this browser only. The address bar carries the current camera as <code>?cam=</code>, so sharing the link opens the same camera.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="icon">▶</span><span class="question">Some streams won't play.</span></summary>
+          <div class="answer">
+            <p>Outdoor cameras sometimes pause for weather, power maintenance, or broadcaster reasons, and some channels get a new video address when they restart. If playback fails, the player retries in privacy-enhanced mode, and the “YouTube ↗” link opens the original. Let us know by email about cameras that stay down.</p>
           </div>
         </details>
       </div>
@@ -69,7 +77,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
     <section class="contact-section">
       <h2>Contact</h2>
-      <p class="contact-intro">For support, bug reports, or public HLS channel suggestions, email:</p>
+      <p class="contact-intro">Send bug reports, questions, and camera suggestions to the address below.</p>
       <div class="contact-card">
         <span class="label">Email</span>
         <a href="mailto:oozoofrog@oozoofrog.dev" class="email-link">oozoofrog@oozoofrog.dev</a>
@@ -78,9 +86,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
     <footer class="page-footer">
       <nav class="footer-links">
+        <a href="/streams/">Back to the observatory</a>
+        <span class="separator" aria-hidden="true">•</span>
         <a href="/streams/privacy/">Privacy Policy</a>
         <span class="separator" aria-hidden="true">•</span>
-        <a href="/streams/support/ko/">한국어 지원</a>
+        <a href="/streams/support/ko/">한국어 안내</a>
       </nav>
     </footer>
   </div>
