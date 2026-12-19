@@ -9,7 +9,7 @@ tags: [Swiftal, Design Studio, Mac Pilot, GestureHub, BrowserHub, RemoteDebug, C
 
 *言語：[韓国語](/blog/remote-dev-environment-8-swift-tools/) · [English](/blog/remote-dev-environment-8-swift-tools-en/) · [**日本語**](/blog/remote-dev-environment-8-swift-tools-ja/)*
 
-自宅で起動したままの Mac mini M4 Pro 1台で macOS と iOS のアプリを作り、外出先では iPhone から作業を頼んで結果を確認しています。実際によく止まったのはコードの修正ではなく、デザインレビュー、シミュレーターでのテスト、機密性の高い操作の承認、実機へのインストールでした。これらを1つのエージェントに広い権限でまとめて任せる代わりに、自作の Swift ツール8つと共有の暗号化トランスポートのライブラリ Swiftail を5つの層に分けて配置しました。構成図、実際のポート・プロトコル・MCP の接続、層ごとに境界を置いた理由、まだ計測していない限界を順に書いていきます。
+自宅で起動したままの Mac mini M4 Pro 1台で macOS と iOS のアプリを作り、外出先では iPhone から作業を頼んで結果を確認しています。実際によく止まったのはコードの修正ではなく、デザインレビュー、シミュレーターでのテスト、機密性の高い操作の承認、実機へのインストールでした。これらを1つのエージェントに広い権限でまとめて任せる代わりに、自作の Swift ツール8つと共有暗号化トランスポートライブラリ Swiftail を5つの層に分けて配置しました。構成図、実際のポート・プロトコル・MCP の接続、層ごとに境界を置いた理由、まだ計測していない限界を順に書いていきます。
 
 ## 1つのエージェントに権限を集めず、5層と8つのツールに分けました
 
@@ -26,7 +26,7 @@ tags: [Swiftal, Design Studio, Mac Pilot, GestureHub, BrowserHub, RemoteDebug, C
       <rect x="32" y="70" width="180" height="510" rx="26" fill="#fffdf6" stroke="#1f1f1f" stroke-width="2"/>
       <text x="122" y="100" text-anchor="middle" font-size="18" font-weight="700">iPhone（人）</text>
       <g fill="#f1eadc" stroke="#1f1f1f" stroke-width="1.5"><rect x="44" y="118" width="156" height="50" rx="10"/><rect x="44" y="196" width="156" height="50" rx="10"/><rect x="44" y="274" width="156" height="50" rx="10"/><rect x="44" y="352" width="156" height="50" rx="10"/><rect x="44" y="430" width="156" height="50" rx="10"/></g>
-      <g font-size="14" text-anchor="middle"><text x="122" y="148">デザインを遠隔操作</text><text x="122" y="226">チャットで作業依頼</text><text x="122" y="294">OTA インストール</text><text x="122" y="318">・レビュー</text><text x="122" y="382">Cydeck 画面の中継</text><text x="122" y="460">承認・Face ID</text></g>
+      <g font-size="14" text-anchor="middle"><text x="122" y="148">デザインを遠隔操作</text><text x="122" y="226">チャットで作業依頼</text><text x="122" y="304">OTA 導入・レビュー</text><text x="122" y="382">Cydeck 画面の中継</text><text x="122" y="460">承認・Face ID</text></g>
       <rect x="330" y="70" width="600" height="510" rx="18" fill="none" stroke="#1f1f1f" stroke-width="2"/>
       <text x="350" y="100" font-size="18" font-weight="700">Mac mini M4 Pro · 24 GiB</text>
       <g stroke="#1f1f1f" stroke-width="1.5"><rect x="350" y="110" width="560" height="66" rx="10" fill="#fffdf6"/><rect x="350" y="188" width="560" height="66" rx="10" fill="#fffdf6"/><rect x="350" y="266" width="560" height="66" rx="10" fill="#fffdf6"/><rect x="350" y="344" width="560" height="66" rx="10" fill="#fffdf6"/><rect x="350" y="422" width="560" height="66" rx="10" fill="#f3dfb4"/></g>
@@ -43,7 +43,7 @@ tags: [Swiftal, Design Studio, Mac Pilot, GestureHub, BrowserHub, RemoteDebug, C
       <text x="32" y="614" font-size="14" fill="#56675e">Swiftail 表示：その層のツールに Swiftail を組み込み · 破線：エージェント経由の経路 · 黄色の行：人だけが承認する層</text>
     </svg>
   </div>
-  <figcaption>5つの層と iPhone 側の接点です。線の上の数字はポート番号で、Swiftail 表示のある層のツールは Swiftail を組み込み、同じ暗号化トランスポートを使います。</figcaption>
+  <figcaption>5つの層と iPhone 側の接点です。線の上の表記はポート番号やプロトコルで、Swiftail 表示のある層のツールは Swiftail を組み込み、同じ暗号化トランスポートを使います。</figcaption>
 </figure>
 
 | 層 | ツール | バージョン | 役割 | エージェント側の接点 |
@@ -76,7 +76,7 @@ embedded Go `tsnet` を Swiftail に置き換えた経緯は [33日間の記録]
 | AppKit/CALayer | 35.069 ms | 35.07 ms | |
 | SwiftUI | 440.685 ms | 440.69 ms | |
 
-Swiftal `0.16.0` で入った `SwiftalPreview` は、Mac で動いている Swiftal の画面を iPhone に送り、iPhone のタッチ入力をその画面に返します。Design Studio `v0.3.0` は Mac と iPhone の両方でこの機能を使います。iPhone は Mac の QR コードをポート `4747` で一度だけ読み取り、その後のプロジェクトとキャンバスの通信は Swiftail の tailnet ポート `4748` でやり取りします。iOS の VPN 拡張は必要ありません。すでに信頼した iPhone からのリモートリクエストは、RemoteSudo がポート `4749` で送るペアリング招待を通ります。おかげで外出先でもデザインの下書きを iPhone で直接触り、直すべき点を残せます。
+Swiftal `0.16.0` で入った `SwiftalPreview` は、Mac で動いている Swiftal の画面を iPhone に送り、iPhone のタッチ入力をその画面に返します。Design Studio `v0.3.0` は Mac と iPhone の両方でこの機能を使います。Design Studio のプロジェクトとキャンバスの同期では、iPhone で Mac の QR コードを一度読み取ってポート `4747` でペアリングし、その後の通信は Swiftail の tailnet ポート `4748` でやり取りします。iOS の VPN 拡張は必要ありません。すでに信頼した iPhone からのリモートリクエストは、RemoteSudo がポート `4749` で送るペアリング招待を通ります。おかげで外出先でもデザインの下書きを iPhone で直接触り、直すべき点を残せます。
 
 ## エージェント操作層は、Mac アプリ、Apple 端末、ブラウザを3つのツールに分けます
 
@@ -86,7 +86,7 @@ Swiftal `0.16.0` で入った `SwiftalPreview` は、Mac で動いている Swif
 
 [Mac Pilot](https://github.com/Froloth/mac-pilot)（`mac-cu` `v3.2.0`、GPL-3.0）の MCP ツールは `get_app_state`、`act`、`browser`、`tutor` の4つです。入力はまず AX でバックグラウンドから試みます。`InputSafety` は人が操作を引き取るとエージェントの入力を止め、`Esc` を2回押すと緊急停止します。`ElementGuard` と AX の読み戻し（readback）で、入力の対象と結果を確認します。
 
-Mac Pilot は外部にテレメトリを送りません。`v3.0.0` で OpenAI の `decide` ツールと `verify` 引数を削除しました。OS のセキュリティ画面、システム設定、認証情報のシート、RemoteSudo の Mac UI は、入力の前に拒否します。`tutor` は自分ではクリックも入力もせず、人が操作すべき位置を画面に示すだけです。リモート承認は RemoteSudo を通じて受けますが、使えるのは Apple 署名のビルドだけです。ローカルのコンパニオンプロセスとは、単方向の Companion Protocol v1（`companion-v1.sock`）で通信します。シミュレーターと端末の操作は `v2.0.0` で GestureHub に分離し、`v2.3.0` で自動の引き継ぎを加えました。
+Mac Pilot は外部にテレメトリを送りません。`v3.0.0` で OpenAI の `decide` ツールと `verify` 引数を削除しました。OS のセキュリティ画面、システム設定、認証情報のシート、RemoteSudo の Mac UI は、入力の前に拒否します。`tutor` は自分ではクリックも入力もせず、人が操作すべき位置を画面に示すだけです。リモート承認は RemoteSudo を通じて受けますが、使えるのは Apple 署名のビルドだけです。ローカルのコンパニオンプロセスとは、単方向の Companion Protocol v1（`companion-v1.sock`）で通信します。シミュレーターと端末の操作は Mac Pilot `v2.0.0` で GestureHub に分離し、Mac Pilot `v2.3.0` で自動の引き継ぎを加えました。
 
 ### GestureHub は Xcode シミュレーターと実際の Apple 端末を担当します
 
@@ -100,7 +100,7 @@ Mac Pilot は外部にテレメトリを送りません。`v3.0.0` で OpenAI �
 
 ## ビルドのインストールとハードウェアの観測は、RemoteDebug と Cydeck が分担します
 
-[RemoteDebug](https://github.com/oozoofrog/remotedebug)（`v0.2.0-87`）は、Mac のメニューバーアプリと、iPhone・iPad のユニバーサルアプリ（`RemoteDebugPhone`、`RemoteDebugVPN`）で構成されています。エージェントが Mac で Debug ビルドを公開すると、iPhone アプリが `itms-services` で OTA インストールします。このインストール経路は、アプリに組み込んだ Swiftail と自動 VPN が開きます。iPhone と Mac が同じ Wi-Fi にいれば、Bonjour（`_remotedebug._tcp`）で互いを見つけ、公開鍵をピン留めした TLS 1.3 で直接つなぎます。
+[RemoteDebug](https://github.com/oozoofrog/remotedebug)（`v0.2.0-87`、MIT）は、Mac のメニューバーアプリと、iPhone・iPad のユニバーサルアプリ2つ（`RemoteDebugPhone`、`RemoteDebugVPN`）で構成されています。エージェントが Mac で Debug ビルドを公開すると、iPhone アプリが `itms-services` で OTA インストールします。このインストール経路は、アプリに組み込んだ Swiftail と自動 VPN が開きます。iPhone と Mac が同じ Wi-Fi にいれば、Bonjour（`_remotedebug._tcp`）で互いを見つけ、公開鍵をピン留めした TLS 1.3 で直接つなぎます。
 
 エージェント側の接点は、README の時点で MCP ツール19個と `rd` CLI です。私の環境に実際につながっている MCP スキーマには `remotedebug_feedback_checklist` と `remotedebug_feedback_issue` が加わり、21個あります。ペアリングを承認できるのは人だけです。鍵を含まない招待リンクと6桁の確認コードを使い、信頼済みの端末から承認するときは Face ID、Touch ID、または端末のパスコードを求めます。エージェントは保留中のリクエストを一覧表示したり拒否したりできますが、確認コードは受け取れません。
 
@@ -108,7 +108,7 @@ Mac Pilot は外部にテレメトリを送りません。`v3.0.0` で OpenAI �
 
 [Cydeck](https://github.com/oozoofrog/cydeck)（`v1.15.0`、MIT、旧名 AIStats）は、Swiftal `0.22.0` の純 Metal で描くハードウェアモニターです。`INTERNAL` の断面ビュー、TCC の許可ダイアログが出ない外部デバイス用の6枠（`IMPLANTS`）、`SCAN`・`TRACE`・`ORPHAN` の各ビューがあります。孤児プロセスの終了は、UI で人が確認してから実行されます。`cydeck mcp` はローカル MCP ツールを14個提供します。応答は1件あたり最大4 KiBで、`since` カーソルを渡すと変わった値だけを返すため、エージェントが同じ状態を何度読んでもトークン消費が増えにくくなっています。Metal の画面は Design Studio と RemoteSudo を経由して iPhone に中継します（`--cydeck-relay`、ポート `4751`）。
 
-Stats `v3.1.4` との比較結果は [以前の記事](/blog/aistats-to-cydeck-stats-benchmark-ja/) にあります。改名前の Swiftal `0.6.0` ベースのビルドと Stats をそれぞれ単独で15秒間計測したところ、メニューバーのみの Cydeck は CPU 0.73%、46 MB、Stats は4.21%、74 MBでした。`v1.0.0` 以降のバージョンでは、この比較をやり直していません。
+Stats `v3.1.4` との比較結果は [以前の記事](/blog/aistats-to-cydeck-stats-benchmark-ja/) にあります。改名前の Swiftal `0.6.0` ベースのビルドと Stats をそれぞれ単独で15秒間計測したところ、メニューバーのみの Cydeck は CPU 0.73%、Physical Footprint 46 MB、Stats は CPU 4.21%、Physical Footprint 74 MBでした。`v1.0.0` 以降のバージョンでは、この比較をやり直していません。
 
 ## 信頼境界の層では、RemoteSudo が承認を集め、Swiftail が通信を運びます
 
@@ -116,7 +116,7 @@ Stats `v3.1.4` との比較結果は [以前の記事](/blog/aistats-to-cydeck-s
 
 Mac がロックされると、キャッシュしていた鍵を消します（Zero-Key-When-Locked）。ロック中にリモート承認が来た場合は、承認した端末が要求された項目の鍵だけを RFC 9180 HPKE で封をして Mac に送ります。承認は Any-One-Device-Wins 方式です。`RemoteSudoMac`、`RemoteSudoIOS`、単独で動く `RemoteSudoWatch`、FIDO2 WebAuthn のパスキーセッションに承認リクエストを同時に送り、最初に届いた有効な決定を採用します。リクエストは CloudKit Private DB と組み込みの Swiftail P2P で届けます。エージェントには期限付きの capability lease で権限を貸し、外部の人には一度きりの E2EE Sealed Drop で値を渡します。
 
-リモート画面は Tailscale 上の RFB 3.8 ARD で見ます。リモートディスプレイの解像度は TCP `49583` で切り替えます。このリクエストにはペアリング済みの鍵による署名が必要で、30秒の安全タイマーが過ぎると元の解像度に戻ります。Mac Pilot のリモート承認、Design Studio（`4749`）と Cydeck（`4751`）のペアリングと中継、ホストゲートの承認も、すべて RemoteSudo を通ります。承認の窓口が1つなので、人が確認する画面も1つで済みます。
+リモート画面は Tailscale 上の RFB 3.8 ARD で見ます。リモートディスプレイの解像度は TCP `49583` で切り替えます。このリクエストにはペアリング済みの鍵による署名が必要で、30秒以内に確定しなければ元の解像度に戻ります。Mac Pilot のリモート承認、Design Studio（`4749`）と Cydeck（`4751`）のペアリングと中継、Xcode MCP のフォルダアクセス許可などのホストゲート承認も、すべて RemoteSudo を通ります。承認の窓口が1つなので、人が確認する画面も1つで済みます。
 
 ### Swiftail は3つのツールが共有する暗号化トランスポートのライブラリです
 
@@ -127,7 +127,7 @@ Mac がロックされると、キャッシュしていた鍵を消します（Z
 | `4747`→`4748` | Swiftail、一度きりの QR ペアリング | Design Studio | QR 読み取り後のプロジェクト・キャンバス通信 |
 | `4749` | RemoteSudo のペアリング招待 | Design Studio | 信頼済み iPhone からのリモートリクエスト |
 | `4751` | RemoteSudo の中継 (`--cydeck-relay`) | Cydeck, Design Studio | Cydeck の Metal 画面の中継 |
-| TCP `49583` | ペアリング鍵による署名 | RemoteSudo | ディスプレイ解像度の切り替え、30秒で自動復帰 |
+| TCP `49583` | ペアリング鍵による署名 | RemoteSudo | ディスプレイ解像度の切り替え、30秒未確定で自動復帰 |
 | RFB 3.8 (ARD) | Tailscale | RemoteSudo | リモート画面 |
 | `_remotedebug._tcp` | Bonjour、ピン留めした TLS 1.3 | RemoteDebug | 同じ Wi-Fi での直接接続 |
 | `itms-services` | Swiftail、自動 VPN | RemoteDebug | Debug ビルドの OTA インストール |
@@ -140,7 +140,7 @@ Mac がロックされると、キャッシュしていた鍵を消します（Z
 - Swiftail `0.1.4` は1.0未満のバージョンで、独立した人間のセキュリティ専門家による監査を受けていません。2026年11月17日に AI 支援のレビューを終えただけです。
 - Cydeck と Stats `v3.1.4` の比較（0.73%・46 MB 対 4.21%・74 MB）は、改名前の Swiftal `0.6.0` ベースのビルドをそれぞれ単独で15秒間計測した値です。`v1.15.0` を含む `v1.0.0` 以降のバージョンは、Stats と比較し直していません。
 - Swiftal のセル10,000個のベンチマーク（メインスレッド0.022 ms）は、Apple M4 Pro・macOS 27.2.1 で `-c release` を使って計測した README の1台だけの結果です。ほかのアプリやハードウェアで同じフレーム時間を保証するものではありません。
-- RemoteDebug の README は、同一ネットワークでの直接接続の一部の項目と、2つのアプリ間の VPN 切り替えを、実際の iPhone ではまだ確認していない項目としています。APNs のインラインアクションは実際の iPhone で確認しています。
+- RemoteDebug の README は、VPN の自動オン・オフ、同一ネットワークでの直接接続の一部の項目、2つの iOS アプリ（`RemoteDebugPhone`・`RemoteDebugVPN`）間の VPN 切り替えを、実際の iPhone ではまだ確認していない項目としています。APNs のインラインアクションは実際の iPhone で確認しています。
 - メモリ24 GiBの M4 Pro で8つのツールをすべて同時に動かしたときの合計メモリ、iPhone のバッテリー消費、エンドツーエンドの遅延は計測していません。
 
 ## ほかの環境にも持ち込める3つの境界ルール

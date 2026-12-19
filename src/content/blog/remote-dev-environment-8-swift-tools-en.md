@@ -13,7 +13,7 @@ I build macOS and iOS apps on a Mac mini M4 Pro that stays on at home, and when 
 
 ## Why 5 layers and 8 tools instead of one all-purpose agent
 
-Handing everything to one agent and one big tool is the easiest setup on day one. The cost is that a single tool can then drive the screen, read secrets, and approve device installs. To limit the blast radius when an agent makes a mistake or follows a bad instruction, I had to split what can be done into separate tools and carve out the points where a person must approve in person. So the 5 layers follow responsibility.
+Handing everything to one agent and one big tool is the easiest setup on day one. The cost is that a single tool can then drive the screen, read secrets, and approve device installs. To limit the blast radius when an agent makes a mistake or follows a bad instruction, I had to split what can be done into separate tools and carve out the points where a person must approve directly. So the 5 layers follow responsibility.
 
 These are not the same 5 layers as in [Mac mini 한 대를 다섯 층으로 나눈 AI 에이전트 개발 환경](/blog/eyemac-5-layer-agent-dev-environment/) (Korean only). That post splits the machine by where things run on the hardware: storage, toolchain, MCP bridge, agent runtime, and orchestration. The layers here split by what an agent may do and what only a person may do.
 
@@ -43,12 +43,12 @@ These are not the same 5 layers as in [Mac mini 한 대를 다섯 층으로 나�
       <text x="32" y="614" font-size="14" fill="#56675e">Swiftail tag: that layer's tool embeds Swiftail · dashed line: path through an agent · yellow row: layer only a person approves</text>
     </svg>
   </div>
-  <figcaption>The 5 layers and their iPhone touchpoints. Numbers on the connectors are ports; tools in layers marked Swiftail embed it and share the same encrypted transport.</figcaption>
+  <figcaption>The 5 layers and their iPhone touchpoints. Labels on the connectors show ports or protocols; tools in layers marked Swiftail embed it and share the same encrypted transport.</figcaption>
 </figure>
 
 | Layer | Tool | Version | Role | Agent-facing surface |
 | --- | --- | --- | --- | --- |
-| L1 Co-design and live UI | Design Studio | `v0.3.0` | Design co-design, design environment compiler, linter | `sync-check`, `lint` |
+| L1 Co-design and live UI | Design Studio | `v0.3.0` | Co-design, design environment compiler, linter | `sync-check`, `lint` |
 | L1 Co-design and live UI | Swiftal | `v0.22.0` | Background-layout Metal UI, `SwiftalPreview` | Swift package |
 | L2 Agent actuation | Mac Pilot (`mac-cu`) | `v3.2.0` | AX control of Mac desktop apps | 4 MCP tools |
 | L2 Agent actuation | GestureHub | `v2.3.0` | Multi-touch for simulators and devices | 8 MCP domain tools |
@@ -76,7 +76,7 @@ Screens are drawn with [Swiftal](https://github.com/oozoofrog/Swiftal) `v0.22.0`
 | AppKit/CALayer | 35.069 ms | 35.07 ms | |
 | SwiftUI | 440.685 ms | 440.69 ms | |
 
-`SwiftalPreview`, added in Swiftal `0.16.0`, streams a Swiftal screen running on the Mac to the iPhone and sends the iPhone's touch input back to that screen. Design Studio `v0.3.0` uses it on both the Mac and the iPhone. The iPhone scans the Mac's QR code once on port `4747`; after that, project and canvas traffic flows over Swiftail tailnet port `4748`. No iOS VPN extension is involved. Remote requests from an already trusted iPhone go through a pairing invite that RemoteSudo sends on port `4749`. The result: I can handle a design draft on my iPhone while I am away and leave notes on what to fix.
+`SwiftalPreview`, added in Swiftal `0.16.0`, streams a Swiftal screen running on the Mac to the iPhone and sends the iPhone's touch input back to that screen. Design Studio `v0.3.0` uses it on both the Mac and the iPhone. For project and canvas sync, the iPhone scans the Mac's QR code once to pair on port `4747`; after that, traffic flows over Swiftail tailnet port `4748`. No iOS VPN extension is involved. Remote requests from an already trusted iPhone go through a pairing invite that RemoteSudo sends on port `4749`. The result: I can handle a design draft on my iPhone while I am away and leave notes on what to fix.
 
 ## The agent actuation layer splits Mac apps, Apple devices, and browsers into 3 tools
 
@@ -86,7 +86,7 @@ Each target has its own input path and its own risks. Mac apps go through the Ac
 
 [Mac Pilot](https://github.com/Froloth/mac-pilot) (`mac-cu` `v3.2.0`, GPL-3.0) exposes 4 MCP tools: `get_app_state`, `act`, `browser`, and `tutor`. Input is attempted in the background through AX first. `InputSafety` stops agent input when a person takes over, and pressing `Esc` 2 times is an emergency stop. `ElementGuard` and AX readback confirm the target and the result of each input.
 
-Mac Pilot sends no external telemetry; `v3.0.0` removed the OpenAI `decide` tool and the `verify` argument. OS security prompts, System Settings, credential sheets, and RemoteSudo's Mac UI are refused before any input. `tutor` never clicks or types; it only shows a person where to act. Remote approval goes through RemoteSudo, and only an Apple-signed build can use it. Mac Pilot talks to a local companion process over the one-way Companion Protocol v1 (`companion-v1.sock`). Simulator and device control moved out to GestureHub in `v2.0.0`, and `v2.3.0` added automatic handoff.
+Mac Pilot sends no external telemetry; `v3.0.0` removed the OpenAI `decide` tool and the `verify` argument. OS security prompts, System Settings, credential sheets, and RemoteSudo's Mac UI are refused before any input. `tutor` never clicks or types; it only shows a person where to act. Remote approval goes through RemoteSudo, and only an Apple-signed build can use it. Mac Pilot talks to a local companion process over the one-way Companion Protocol v1 (`companion-v1.sock`). Simulator and device control moved out to GestureHub in Mac Pilot `v2.0.0`, and Mac Pilot `v2.3.0` added automatic handoff.
 
 ### GestureHub owns Xcode simulators and real Apple devices
 
@@ -100,7 +100,7 @@ It also has features for repeatable tests. A simulator `freeze`/`thaw` at 0% CPU
 
 ## RemoteDebug handles build installs and review, and Cydeck handles hardware observation
 
-[RemoteDebug](https://github.com/oozoofrog/remotedebug) (`v0.2.0-87`) is a Mac menu bar app plus universal iPhone and iPad apps (`RemoteDebugPhone`, `RemoteDebugVPN`). When an agent publishes a Debug build on the Mac, the iPhone app installs it over the air with `itms-services`. The embedded Swiftail and an automatic VPN open that install path. When the iPhone and the Mac share a Wi-Fi network, they find each other over Bonjour (`_remotedebug._tcp`) and connect directly over TLS 1.3 with a pinned public key.
+[RemoteDebug](https://github.com/oozoofrog/remotedebug) (`v0.2.0-87`, MIT) is a Mac menu bar app plus 2 universal iPhone and iPad apps (`RemoteDebugPhone`, `RemoteDebugVPN`). When an agent publishes a Debug build on the Mac, the iPhone app installs it over the air with `itms-services`. The embedded Swiftail and an automatic VPN open that install path. When the iPhone and the Mac share a Wi-Fi network, they find each other over Bonjour (`_remotedebug._tcp`) and connect directly over TLS 1.3 with a pinned public key.
 
 On the agent side, the README lists 19 MCP tools plus the `rd` CLI. The MCP schema actually connected in my environment adds `remotedebug_feedback_checklist` and `remotedebug_feedback_issue`, for 21. Only a person can approve pairing. It uses a keyless invite link and a 6-digit confirmation code, and approving from a trusted device requires Face ID, Touch ID, or the device passcode. Agents can list and deny pending requests, but they never receive the confirmation code.
 
@@ -108,7 +108,7 @@ New-build notifications arrive as APNs inline actions, which the README records 
 
 [Cydeck](https://github.com/oozoofrog/cydeck) (`v1.15.0`, MIT, formerly AIStats) is a hardware monitor drawn in pure Metal with Swiftal `0.22.0`. It has an `INTERNAL` cutaway view, a 6-slot external device bay (`IMPLANTS`) that triggers no TCC permission prompts, and `SCAN`, `TRACE`, and `ORPHAN` views. Killing an orphan process runs only after a person confirms it in the UI. `cydeck mcp` offers 14 local MCP tools. Each response is capped at 4 KiB, and passing a `since` cursor returns only what changed, so an agent that polls the same state does not burn tokens as fast. The Metal view is relayed to the iPhone through Design Studio and RemoteSudo (`--cydeck-relay`, port `4751`).
 
-The comparison with Stats `v3.1.4` is in the [earlier post](/blog/aistats-to-cydeck-stats-benchmark-en/). Running each app alone for 15 seconds, the pre-rename build on Swiftal `0.6.0` with only the menu bar on used 0.73% CPU and 46 MB, against 4.21% and 74 MB for Stats. I have not rerun that comparison on `v1.0.0` or later.
+The comparison with Stats `v3.1.4` is in the [earlier post](/blog/aistats-to-cydeck-stats-benchmark-en/). Running each app alone for 15 seconds, the pre-rename build on Swiftal `0.6.0` with only the menu bar on used 0.73% CPU and 46 MB physical footprint, against 4.21% CPU and 74 MB physical footprint for Stats. I have not rerun that comparison on `v1.0.0` or later.
 
 ## In the trust boundary layer, RemoteSudo collects approvals and Swiftail carries the traffic
 
@@ -116,7 +116,7 @@ The comparison with Stats `v3.1.4` is in the [earlier post](/blog/aistats-to-cyd
 
 When the Mac locks, cached keys are evicted (Zero-Key-When-Locked). If a remote approval arrives while it is locked, the approving device seals only the requested item's key with RFC 9180 HPKE and sends it to the Mac. Approval is Any-One-Device-Wins: the request goes out at once to `RemoteSudoMac`, `RemoteSudoIOS`, a standalone `RemoteSudoWatch`, and FIDO2 WebAuthn passkey sessions, and the first valid decision wins. Requests travel over CloudKit Private DB and embedded Swiftail P2P. Agents borrow permissions through time-limited capability leases, and people outside the broker receive values through one-time E2EE Sealed Drops.
 
-The remote screen is RFB 3.8 ARD over Tailscale. Remote display resolution changes go through TCP `49583`. Those requests must be signed with the paired key, and a 30-second safety timer reverts to the original resolution. Remote approval for Mac Pilot, pairing and relay for Design Studio (`4749`) and Cydeck (`4751`), and host-gate approvals all go through RemoteSudo. With one approval channel, there is one screen for a person to check.
+The remote screen is RFB 3.8 ARD over Tailscale. Remote display resolution changes go through TCP `49583`. Those requests must be signed with the paired key, and a 30-second safety timer reverts to the original resolution unless confirmed. Remote approval for Mac Pilot, pairing and relay for Design Studio (`4749`) and Cydeck (`4751`), and host-gate approvals such as Xcode MCP folder access all go through RemoteSudo. With one approval channel, there is one screen for a person to check.
 
 ### Swiftail is the encrypted transport library 3 tools share
 
@@ -127,7 +127,7 @@ The remote screen is RFB 3.8 ARD over Tailscale. Remote display resolution chang
 | `4747`→`4748` | Swiftail, one-time QR pairing | Design Studio | Project and canvas traffic after the QR scan |
 | `4749` | RemoteSudo pairing invite | Design Studio | Remote requests from a trusted iPhone |
 | `4751` | RemoteSudo relay (`--cydeck-relay`) | Cydeck, Design Studio | Cydeck Metal view relay |
-| TCP `49583` | Signed with the paired key | RemoteSudo | Display resolution switch, 30 s auto-revert |
+| TCP `49583` | Signed with the paired key | RemoteSudo | Display resolution switch, 30 s auto-revert if unconfirmed |
 | RFB 3.8 (ARD) | Tailscale | RemoteSudo | Remote screen |
 | `_remotedebug._tcp` | Bonjour, pinned TLS 1.3 | RemoteDebug | Direct connection on the same Wi-Fi |
 | `itms-services` | Swiftail, automatic VPN | RemoteDebug | OTA install of Debug builds |
@@ -140,7 +140,7 @@ The remote screen is RFB 3.8 ARD over Tailscale. Remote display resolution chang
 - Swiftail `0.1.4` is pre-1.0 and has not been audited by independent human security experts. An AI-assisted review was completed on 2026-11-17, and that is all.
 - The Cydeck vs. Stats `v3.1.4` comparison (0.73% and 46 MB vs. 4.21% and 74 MB) was measured on the pre-rename build on Swiftal `0.6.0`, each app running alone for 15 seconds. `v1.0.0` and later, `v1.15.0` included, have not been compared with Stats again.
 - The Swiftal 10,000-cell benchmark (0.022 ms on the main thread) is a single-machine README result from an Apple M4 Pro on macOS 27.2.1 with `-c release`. It does not guarantee the same frame time in other apps or on other hardware.
-- The RemoteDebug README marks some same-network direct-connection checks and VPN switching between the two apps as not yet verified on a real iPhone. APNs inline actions were verified on a real iPhone.
+- The RemoteDebug README marks automatic VPN on/off, some same-network direct-connection checks, and VPN switching between the two iOS apps (`RemoteDebugPhone` and `RemoteDebugVPN`) as not yet verified on a real iPhone. APNs inline actions were verified on a real iPhone.
 - Total memory with all 8 tools running at once on the 24 GiB M4 Pro, iPhone battery drain, and end-to-end latency have not been measured.
 
 ## 3 boundary rules you can reuse in another setup
