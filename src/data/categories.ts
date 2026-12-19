@@ -77,6 +77,9 @@ const categoryMap: Record<string, string> = {
   'aistats-to-cydeck-stats-benchmark': 'tools',
   'aistats-to-cydeck-stats-benchmark-en': 'tools',
   'aistats-to-cydeck-stats-benchmark-ja': 'tools',
+  'remote-dev-environment-8-swift-tools': 'tools',
+  'remote-dev-environment-8-swift-tools-en': 'tools',
+  'remote-dev-environment-8-swift-tools-ja': 'tools',
 
   // 유니코드 (2)
   'unicode': 'unicode',

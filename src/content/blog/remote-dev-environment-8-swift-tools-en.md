@@ -1,0 +1,150 @@
+---
+title: "Designing, Testing, and Installing Apple Apps from an iPhone: How 8 Custom Swift Tools Interlock Across 5 Layers"
+summary: "To design, test, observe, approve, and install Apple apps remotely with one home Mac mini M4 Pro and an iPhone, I did not give one agent sweeping permissions. I split 8 Swift tools I built into 5 layers: co-design and live UI, agent actuation, build and OTA install, hardware telemetry, and trust and secrets. This post covers why each split exists, the port and protocol wiring, the shared transport library Swiftail, and what is still unmeasured."
+date: 2026-12-19 11:59:00 +0900
+public: true
+categories: [AI, macOS, iOS]
+tags: [Swiftal, Design Studio, Mac Pilot, GestureHub, BrowserHub, RemoteDebug, Cydeck, RemoteSudo, Swiftail, MCP, English]
+---
+
+*Read in: [한국어](/blog/remote-dev-environment-8-swift-tools/) · [**English**](/blog/remote-dev-environment-8-swift-tools-en/) · [日本語](/blog/remote-dev-environment-8-swift-tools-ja/)*
+
+I build macOS and iOS apps on a Mac mini M4 Pro that stays on at home, and when I am out I hand out work and check results from my iPhone. The steps that actually stalled were rarely the code edits: they were design review, simulator testing, approving sensitive actions, and installing builds on a real device. Instead of giving one agent broad permissions to do all of that, I split the work across 8 Swift tools I built and a shared encrypted transport library, Swiftail, arranged in 5 layers. Below are the architecture map, the real port, protocol, and MCP wiring, the reason behind each boundary, and the limits I have not measured yet.
+
+## Why 5 layers and 8 tools instead of one all-purpose agent
+
+Handing everything to one agent and one big tool is the easiest setup on day one. The cost is that a single tool can then drive the screen, read secrets, and approve device installs. To limit the blast radius when an agent makes a mistake or follows a bad instruction, I had to split what can be done into separate tools and carve out the points where a person must approve in person. So the 5 layers follow responsibility.
+
+These are not the same 5 layers as in [Mac mini 한 대를 다섯 층으로 나눈 AI 에이전트 개발 환경](/blog/eyemac-5-layer-agent-dev-environment/) (Korean only). That post splits the machine by where things run on the hardware: storage, toolchain, MCP bridge, agent runtime, and orchestration. The layers here split by what an agent may do and what only a person may do.
+
+<figure class="tech-diagram">
+  <div class="tech-diagram__scroll" tabindex="0">
+    <svg viewBox="0 0 960 640" role="img" aria-label="On the left is the iPhone a person holds; on the right is the home Mac mini M4 Pro with 24 GiB. The Mac holds 5 layers from top to bottom. L1 co-design and live UI: Design Studio and Swiftal. L2 agent actuation: Mac Pilot, GestureHub, BrowserHub. L3 build, OTA install, and review: RemoteDebug. L4 hardware telemetry: Cydeck. L5 trust, secrets, and remote approval: RemoteSudo. At the bottom, the Swiftail 0.1.4 shared encrypted transport is embedded in the L1, L3, and L5 tools. The iPhone reaches each layer through ports 4747→4748 and 4749, chat through an agent, itms-services, port 4751, and port 49583 with RFB 3.8. L5 is the layer only a person approves." fill="#1f1f1f" font-size="16">
+      <defs><marker id="rdev-arrow-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f1f1f"/></marker></defs>
+      <rect width="960" height="640" fill="#fbf7ee"/>
+      <text x="32" y="44" font-size="22" font-weight="700">From an iPhone to the Mac mini at home</text>
+      <rect x="32" y="70" width="180" height="510" rx="26" fill="#fffdf6" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="122" y="100" text-anchor="middle" font-size="18" font-weight="700">iPhone (person)</text>
+      <g fill="#f1eadc" stroke="#1f1f1f" stroke-width="1.5"><rect x="44" y="118" width="156" height="50" rx="10"/><rect x="44" y="196" width="156" height="50" rx="10"/><rect x="44" y="274" width="156" height="50" rx="10"/><rect x="44" y="352" width="156" height="50" rx="10"/><rect x="44" y="430" width="156" height="50" rx="10"/></g>
+      <g font-size="14" text-anchor="middle"><text x="122" y="148">Remote design control</text><text x="122" y="226">Hand out work in chat</text><text x="122" y="304">OTA install · review</text><text x="122" y="382">Cydeck screen relay</text><text x="122" y="460">Approve · Face ID</text></g>
+      <rect x="330" y="70" width="600" height="510" rx="18" fill="none" stroke="#1f1f1f" stroke-width="2"/>
+      <text x="350" y="100" font-size="18" font-weight="700">Mac mini M4 Pro · 24 GiB</text>
+      <g stroke="#1f1f1f" stroke-width="1.5"><rect x="350" y="110" width="560" height="66" rx="10" fill="#fffdf6"/><rect x="350" y="188" width="560" height="66" rx="10" fill="#fffdf6"/><rect x="350" y="266" width="560" height="66" rx="10" fill="#fffdf6"/><rect x="350" y="344" width="560" height="66" rx="10" fill="#fffdf6"/><rect x="350" y="422" width="560" height="66" rx="10" fill="#f3dfb4"/></g>
+      <g font-size="17" font-weight="700"><text x="366" y="138">L1 Co-design · live UI</text><text x="366" y="216">L2 Agent actuation</text><text x="366" y="294">L3 Build · OTA install · review</text><text x="366" y="372">L4 Hardware telemetry</text><text x="366" y="450">L5 Trust · secrets · remote approval</text></g>
+      <g font-size="15"><text x="366" y="162">Design Studio · Swiftal</text><text x="366" y="240">Mac Pilot · GestureHub · BrowserHub</text><text x="366" y="318">RemoteDebug · a person approves pairing</text><text x="366" y="396">Cydeck</text><text x="366" y="474">RemoteSudo · only a person approves</text></g>
+      <g fill="#d5e1e8" stroke="#7f97a8" stroke-width="1.5"><rect x="790" y="130" width="104" height="26" rx="13"/><rect x="790" y="286" width="104" height="26" rx="13"/><rect x="790" y="442" width="104" height="26" rx="13"/></g>
+      <g font-size="14" text-anchor="middle"><text x="842" y="148">Swiftail</text><text x="842" y="304">Swiftail</text><text x="842" y="460">Swiftail</text></g>
+      <g font-size="14" text-anchor="end" fill="#56675e"><text x="894" y="226">Per-target FIFO queues</text><text x="894" y="382">Responses ≤ 4 KiB</text></g>
+      <rect x="350" y="506" width="560" height="56" rx="10" fill="#d5e1e8" stroke="#7f97a8" stroke-width="1.5"/>
+      <text x="630" y="530" text-anchor="middle" font-size="16" font-weight="700">Swiftail 0.1.4 · shared encrypted transport</text>
+      <text x="630" y="551" text-anchor="middle" font-size="14">Embedded in RemoteDebug · RemoteSudo · Design Studio</text>
+      <g stroke="#1f1f1f" stroke-width="2" marker-start="url(#rdev-arrow-en)" marker-end="url(#rdev-arrow-en)"><line x1="202" y1="143" x2="348" y2="143"/><line x1="202" y1="221" x2="348" y2="221" stroke-dasharray="6 6"/><line x1="202" y1="299" x2="348" y2="299"/><line x1="202" y1="377" x2="348" y2="377"/><line x1="202" y1="455" x2="348" y2="455"/></g>
+      <g font-size="13" text-anchor="middle"><text x="275" y="135">4747→4748 · 4749</text><text x="275" y="213">Through an agent</text><text x="275" y="291">itms-services</text><text x="275" y="369">4751</text><text x="275" y="447">49583 · RFB 3.8</text></g>
+      <text x="32" y="614" font-size="14" fill="#56675e">Swiftail tag: that layer's tool embeds Swiftail · dashed line: path through an agent · yellow row: layer only a person approves</text>
+    </svg>
+  </div>
+  <figcaption>The 5 layers and their iPhone touchpoints. Numbers on the connectors are ports; tools in layers marked Swiftail embed it and share the same encrypted transport.</figcaption>
+</figure>
+
+| Layer | Tool | Version | Role | Agent-facing surface |
+| --- | --- | --- | --- | --- |
+| L1 Co-design and live UI | Design Studio | `v0.3.0` | Design co-design, design environment compiler, linter | `sync-check`, `lint` |
+| L1 Co-design and live UI | Swiftal | `v0.22.0` | Background-layout Metal UI, `SwiftalPreview` | Swift package |
+| L2 Agent actuation | Mac Pilot (`mac-cu`) | `v3.2.0` | AX control of Mac desktop apps | 4 MCP tools |
+| L2 Agent actuation | GestureHub | `v2.3.0` | Multi-touch for simulators and devices | 8 MCP domain tools |
+| L2 Agent actuation | BrowserHub | pre-`1.0.0` | Unified browser engines | `browser` tool |
+| L3 Build, OTA install, review | RemoteDebug | `v0.2.0-87` | OTA installs of Debug builds, Review tab | 19 MCP tools, `rd` |
+| L4 Hardware telemetry | Cydeck | `v1.15.0` | Hardware monitor, Metal HUD | 14 MCP tools |
+| L5 Trust, secrets, remote approval | RemoteSudo | `v0.7.0` | Secret brokering, remote approval, remote screen | 15 MCP tools |
+| Shared transport | Swiftail | `0.1.4` | Pure Swift tailnet node | Embedded in L1, L3, L5 tools |
+
+The two names are close, so first the distinction. **Swiftal** is a macOS UI kit: you declare views in a SwiftUI-style DSL and it draws them with Metal. **Swiftail** is a networking library that implements a Tailscale tailnet node in pure Swift. In this post, Swiftal is about drawing screens, and Swiftail is about encrypted transport between devices.
+
+The story of replacing embedded Go `tsnet` with Swiftail is in the [33-day chronicle](/blog/remote-mac-ai-trust-and-swiftail-en/). Cydeck's benchmark method is in [From AIStats to Cydeck](/blog/aistats-to-cydeck-stats-benchmark-en/). This post covers what neither of those does: the whole layout and how the tools connect.
+
+## The co-design and live UI layer pins design decisions to files and streams Mac screens to the iPhone
+
+Design Studio (`v0.3.0`), part of [Design Workbench](https://github.com/oozoofrog/design-workbench), is a Mac, iPad, and iPhone app where I, not a designer, settle a service-specific design environment together with an agent. It is pure Swift 6, with no Node.js or npm dependency and no localhost HTTP server. The Mac app reads project files in-process, so there is one less local port open to remote access.
+
+Co-design runs in 4 phases. Specimen compares candidates; then an HTML draft with real content opens in `WKWebView` through the `dw-draft://` scheme. A SceneKit 3D phase follows, and the final pass happens on a Figma-class vector Canvas (`.dwcanvas`, `.design-env/canvas.json`). Once I lock the decisions, Studio compiles `PRODUCT.md`, `DESIGN.md`, W3C DTCG `tokens.json` and `tokens.3d.json`, CSS and Tailwind v4, SwiftUI with `Assets.xcassets`, Three.js and RealityKit tokens, and a project-specific agent skill. A deterministic linter (`sync-check`, `lint`) checks that code follows the locked tokens and blocks it when it drifts. BrowserHub's menu bar app already runs its tokens through this linter.
+
+Screens are drawn with [Swiftal](https://github.com/oozoofrog/Swiftal) `v0.22.0`. View evaluation and layout run on the `swiftal.layout` serial queue, so the main thread does no layout work. Ordinary shapes go through a single instanced Metal SDF uber-shader, and live telemetry samples go straight into GPU buffers via `GPURingStream`. The README benchmark eagerly builds 10,000 grid cells in a `-c release` build on an Apple M4 Pro running macOS 27.2.1.
+
+| Implementation (10,000 cells) | Main thread | Total | Notes |
+| --- | ---: | ---: | --- |
+| Swiftal | 0.022 ms | 8.04 ms | 1 draw/frame, GPU 0.602 ms, 3,819 FPS pipelined |
+| AppKit/CALayer | 35.069 ms | 35.07 ms | |
+| SwiftUI | 440.685 ms | 440.69 ms | |
+
+`SwiftalPreview`, added in Swiftal `0.16.0`, streams a Swiftal screen running on the Mac to the iPhone and sends the iPhone's touch input back to that screen. Design Studio `v0.3.0` uses it on both the Mac and the iPhone. The iPhone scans the Mac's QR code once on port `4747`; after that, project and canvas traffic flows over Swiftail tailnet port `4748`. No iOS VPN extension is involved. Remote requests from an already trusted iPhone go through a pairing invite that RemoteSudo sends on port `4749`. The result: I can handle a design draft on my iPhone while I am away and leave notes on what to fix.
+
+## The agent actuation layer splits Mac apps, Apple devices, and browsers into 3 tools
+
+Each target has its own input path and its own risks. Mac apps go through the Accessibility (AX) API, simulators and devices through the same input path Xcode uses, and web pages through a browser engine. Putting all three into one tool would stretch that tool's permissions across all three areas, so there are 3 tools. They share three rules: background-first execution, per-target FIFO queues, and boundaries that only a person can cross.
+
+### Mac Pilot drives Mac desktop apps only
+
+[Mac Pilot](https://github.com/Froloth/mac-pilot) (`mac-cu` `v3.2.0`, GPL-3.0) exposes 4 MCP tools: `get_app_state`, `act`, `browser`, and `tutor`. Input is attempted in the background through AX first. `InputSafety` stops agent input when a person takes over, and pressing `Esc` 2 times is an emergency stop. `ElementGuard` and AX readback confirm the target and the result of each input.
+
+Mac Pilot sends no external telemetry; `v3.0.0` removed the OpenAI `decide` tool and the `verify` argument. OS security prompts, System Settings, credential sheets, and RemoteSudo's Mac UI are refused before any input. `tutor` never clicks or types; it only shows a person where to act. Remote approval goes through RemoteSudo, and only an Apple-signed build can use it. Mac Pilot talks to a local companion process over the one-way Companion Protocol v1 (`companion-v1.sock`). Simulator and device control moved out to GestureHub in `v2.0.0`, and `v2.3.0` added automatic handoff.
+
+### GestureHub owns Xcode simulators and real Apple devices
+
+[GestureHub](https://github.com/Froloth/GestureHub) (`v2.3.0`, GPL-3.0, macOS 26 or later) covers the Xcode Simulator, real Apple devices, and a 3D foldable `iPhone Duo` stage rigged with 31 bones. The `iPhone Duo` live screens update zero-copy in 0.05 ms. It sends real multi-touch with up to 10 fingers, past the Simulator's 2-finger limit.
+
+It also has features for repeatable tests. A simulator `freeze`/`thaw` at 0% CPU takes under 10 ms, and APFS CoW snapshots roll state back. The Mach-O `LC_UUID` install cache answers in under 5 ms, and a Vision OCR tap finds text and taps it in 0.26 s. There is a proxy-free `URLSession` mock, a Speedscope-format CPU profiler, a HIG-based `ax audit`, a Safari-free `WKWebView` inspector, and the `SensorReplay` SDK. MCP v2 groups everything into 8 domain tools, and the tool schema is 48% smaller than the 41 legacy tools. Web Hub (`gesturectl serve`) and `gesturectl-remote` allow control from a browser or another OS.
+
+### BrowserHub is still moving the browser paths into one place
+
+[BrowserHub](https://github.com/Froloth/BrowserHub) (GPL-3.0) is merging the 3 browser routes of `mac-cu` (`apple_events`, `extension`, `devtools`) with `FrolothBrowser` on the `docs/agent-browser-plan` branch. From `FrolothBrowser` it brings the `automated_chrome` engine, `@eN` snapshot references, the `t`/`h` switch that lets a person take over, and the native pixel portal `ABPortal`. The `chromium` and `webkit` engines are experimental. A single daemon keeps a FIFO write queue per engine and never calls `Runtime.enable`. The menu bar app's tokens are checked by the Design Workbench linter. It has not reached `1.0.0`, and until it does, the README says to use the `browser` tool of `mac-cu`.
+
+## RemoteDebug handles build installs and review, and Cydeck handles hardware observation
+
+[RemoteDebug](https://github.com/oozoofrog/remotedebug) (`v0.2.0-87`) is a Mac menu bar app plus universal iPhone and iPad apps (`RemoteDebugPhone`, `RemoteDebugVPN`). When an agent publishes a Debug build on the Mac, the iPhone app installs it over the air with `itms-services`. The embedded Swiftail and an automatic VPN open that install path. When the iPhone and the Mac share a Wi-Fi network, they find each other over Bonjour (`_remotedebug._tcp`) and connect directly over TLS 1.3 with a pinned public key.
+
+On the agent side, the README lists 19 MCP tools plus the `rd` CLI. The MCP schema actually connected in my environment adds `remotedebug_feedback_checklist` and `remotedebug_feedback_issue`, for 21. Only a person can approve pairing. It uses a keyless invite link and a 6-digit confirmation code, and approving from a trusted device requires Face ID, Touch ID, or the device passcode. Agents can list and deny pending requests, but they never receive the confirmation code.
+
+New-build notifications arrive as APNs inline actions, which the README records as verified on a real iPhone. `RemoteDebugFeedback` delivers diagnostics to the Mac as encrypted `.afdiag` files. The iPhone's **검토** (Review) tab sends the checklist and option choices a person makes on an agent's draft back to the Mac agent. The answer travels over a Webhook that only reaches the Mac's loopback address, and agents get no tool that decides on a person's behalf.
+
+[Cydeck](https://github.com/oozoofrog/cydeck) (`v1.15.0`, MIT, formerly AIStats) is a hardware monitor drawn in pure Metal with Swiftal `0.22.0`. It has an `INTERNAL` cutaway view, a 6-slot external device bay (`IMPLANTS`) that triggers no TCC permission prompts, and `SCAN`, `TRACE`, and `ORPHAN` views. Killing an orphan process runs only after a person confirms it in the UI. `cydeck mcp` offers 14 local MCP tools. Each response is capped at 4 KiB, and passing a `since` cursor returns only what changed, so an agent that polls the same state does not burn tokens as fast. The Metal view is relayed to the iPhone through Design Studio and RemoteSudo (`--cydeck-relay`, port `4751`).
+
+The comparison with Stats `v3.1.4` is in the [earlier post](/blog/aistats-to-cydeck-stats-benchmark-en/). Running each app alone for 15 seconds, the pre-rename build on Swiftal `0.6.0` with only the menu bar on used 0.73% CPU and 46 MB, against 4.21% and 74 MB for Stats. I have not rerun that comparison on `v1.0.0` or later.
+
+## In the trust boundary layer, RemoteSudo collects approvals and Swiftail carries the traffic
+
+[RemoteSudo](https://github.com/Froloth/RemoteSudo) (`v0.7.0` build 66, MIT, formerly `kc-secret` and `FrolothRemote`) ships 2 CLIs, `remote-sudo` and `kc-secret`. None of its 15 MCP tools return secrets in plaintext. The `kc-secret run` broker injects a secret, runs the command, and masks the value as `[REDACTED]` in the output. The CLI and the daemon verify each other's process with `LOCAL_PEERTOKEN` and `SecCodeCopyGuestWithAttributes`.
+
+When the Mac locks, cached keys are evicted (Zero-Key-When-Locked). If a remote approval arrives while it is locked, the approving device seals only the requested item's key with RFC 9180 HPKE and sends it to the Mac. Approval is Any-One-Device-Wins: the request goes out at once to `RemoteSudoMac`, `RemoteSudoIOS`, a standalone `RemoteSudoWatch`, and FIDO2 WebAuthn passkey sessions, and the first valid decision wins. Requests travel over CloudKit Private DB and embedded Swiftail P2P. Agents borrow permissions through time-limited capability leases, and people outside the broker receive values through one-time E2EE Sealed Drops.
+
+The remote screen is RFB 3.8 ARD over Tailscale. Remote display resolution changes go through TCP `49583`. Those requests must be signed with the paired key, and a 30-second safety timer reverts to the original resolution. Remote approval for Mac Pilot, pairing and relay for Design Studio (`4749`) and Cydeck (`4751`), and host-gate approvals all go through RemoteSudo. With one approval channel, there is one screen for a person to check.
+
+### Swiftail is the encrypted transport library 3 tools share
+
+[Swiftail](https://github.com/oozoofrog/Swiftail) (`0.1.4`, BSD-3-Clause) is written in Swift 6 strict concurrency with no third-party packages and no C code. Noise ts2021, WireGuard, DERP, STUN/disco, `SwiftailNetstack`, `utun`, MagicDNS, ACME DNS-01, and Tailnet Lock are all implemented in Swift. RemoteDebug, RemoteSudo `v0.7.0`, and Design Studio `v0.3.0` embed it and share the same encrypted mesh transport. The decision to move from Go `tsnet` to Swiftail, and the measurements that followed, are in the [33-day chronicle](/blog/remote-mac-ai-trust-and-swiftail-en/).
+
+| Port or name | Transport | Tool | Purpose |
+| --- | --- | --- | --- |
+| `4747`→`4748` | Swiftail, one-time QR pairing | Design Studio | Project and canvas traffic after the QR scan |
+| `4749` | RemoteSudo pairing invite | Design Studio | Remote requests from a trusted iPhone |
+| `4751` | RemoteSudo relay (`--cydeck-relay`) | Cydeck, Design Studio | Cydeck Metal view relay |
+| TCP `49583` | Signed with the paired key | RemoteSudo | Display resolution switch, 30 s auto-revert |
+| RFB 3.8 (ARD) | Tailscale | RemoteSudo | Remote screen |
+| `_remotedebug._tcp` | Bonjour, pinned TLS 1.3 | RemoteDebug | Direct connection on the same Wi-Fi |
+| `itms-services` | Swiftail, automatic VPN | RemoteDebug | OTA install of Debug builds |
+| `companion-v1.sock` | Local Unix socket, one-way | Mac Pilot | Companion Protocol v1 |
+| Loopback Webhook | Mac loopback address only | RemoteDebug | Review tab decisions |
+
+## Limits and what is not measured
+
+- BrowserHub has not reached `1.0.0` and is still migrating features on the `docs/agent-browser-plan` branch. Its README says to use the `browser` tool of `mac-cu` until `1.0.0` ships.
+- Swiftail `0.1.4` is pre-1.0 and has not been audited by independent human security experts. An AI-assisted review was completed on 2026-11-17, and that is all.
+- The Cydeck vs. Stats `v3.1.4` comparison (0.73% and 46 MB vs. 4.21% and 74 MB) was measured on the pre-rename build on Swiftal `0.6.0`, each app running alone for 15 seconds. `v1.0.0` and later, `v1.15.0` included, have not been compared with Stats again.
+- The Swiftal 10,000-cell benchmark (0.022 ms on the main thread) is a single-machine README result from an Apple M4 Pro on macOS 27.2.1 with `-c release`. It does not guarantee the same frame time in other apps or on other hardware.
+- The RemoteDebug README marks some same-network direct-connection checks and VPN switching between the two apps as not yet verified on a real iPhone. APNs inline actions were verified on a real iPhone.
+- Total memory with all 8 tools running at once on the 24 GiB M4 Pro, iPhone battery drain, and end-to-end latency have not been measured.
+
+## 3 boundary rules you can reuse in another setup
+
+1. Give each target its own tool. Targets differ in input paths and risks, so one tool's permissions should not spill over to another target. When several agents use the same target, a per-target FIFO queue sets the order.
+2. Make approvals and pairing finish only on a person's device. Agents may create requests and read the pending list, but they cannot receive confirmation codes or approve on a person's behalf. RemoteDebug's 6-digit confirmation code and RemoteSudo's Any-One-Device-Wins approval follow this rule.
+3. Let the tool limit the shape and size of what an agent receives. Secrets arrive as leases and `[REDACTED]` output instead of plaintext; hardware state arrives under a 4 KiB cap with `since` deltas.
