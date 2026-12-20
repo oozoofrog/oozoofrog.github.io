@@ -57,7 +57,7 @@ tags: [Swiftal, Design Studio, Mac Pilot, GestureHub, BrowserHub, RemoteDebug, C
 | L3 빌드·OTA 설치·검토 | RemoteDebug | `v0.2.0-87` | Debug 빌드 OTA 설치, 검토 탭 | MCP 도구 19개, `rd` |
 | L4 하드웨어 텔레메트리 | Cydeck | `v1.16.0` | 하드웨어 모니터, Metal HUD | MCP 도구 14개 |
 | L5 신뢰·비밀·원격 승인 | RemoteSudo | `v0.7.0` | 비밀 값 중개, 원격 승인, 원격 화면 | MCP 도구 15개 |
-| 공유 전송 | Swiftail | `0.1.4` | 순수 Swift tailnet 노드 | L1·L3·L5 도구에 내장 |
+| 공유 전송 | Swiftail | `0.1.4` | 순수 Swift tailnet 노드 | L1·L3(0.1.3 고정)·L5 도구에 내장 |
 
 두 이름이 비슷하므로 먼저 구분하겠습니다. **Swiftal**은 SwiftUI 스타일 DSL로 화면을 선언하고 Metal로 그리는 macOS UI 키트입니다. **Swiftail**은 Tailscale의 tailnet 노드를 순수 Swift로 구현한 네트워크 라이브러리입니다. 이 글에서 Swiftal은 화면을 그리는 도구이고, Swiftail은 기기 사이의 암호화 전송을 맡는 라이브러리입니다.
 
@@ -79,20 +79,20 @@ embedded Go `tsnet`을 Swiftail로 바꾸기로 한 과정은 [33일 연대기](
 
 ### SwiftalPreview는 Screen Recording 권한이나 VNC 없이 Mac Metal 뷰만 iPhone으로 보냅니다
 
-책상 밖에서 Mac의 네이티브 Metal UI를 확인하고 조작할 때 VNC로 전체 화면을 넘기면 대역폭이 많이 들고, macOS Screen Recording 권한을 열어야 하며, 다른 창과 알림까지 모두 노출됩니다. `SwiftalPreview`는 이 문제를 줄이기 위해 도입했습니다. `v0.15.0`에서 처음 들어갔고 `v0.23.0`에서 제로 카피 비디오 캡처와 QUIC 전송 파이프라인을 갖췄습니다. Mac에서 명시적으로 고른 `SwiftalHostView` Metal 표면 하나만 내보내기 때문에 다른 창, 메뉴, 위에 겹친 네이티브 텍스트 입력 필드는 Mac 밖으로 나가지 않습니다. Screen Recording 권한을 쓰지 않고, Design Studio의 페어링 Hub 경로에서는 iOS `NEPacketTunnelProvider` VPN 확장도 설치하지 않습니다. 상용 `CydeckMenu` 바이너리에는 `SwiftalPreview`를 링크하지 않고, 개발 확인 전용 `CydeckPreview`만 게시자로 분리해 둡니다.
+책상 밖에서 Mac의 네이티브 Metal UI를 확인하고 조작할 때 VNC로 전체 화면을 넘기면 대역폭이 많이 들고, macOS Screen Recording 권한을 열어야 하며, 다른 창과 알림까지 모두 노출됩니다. `SwiftalPreview`는 이 문제를 줄이기 위해 도입했습니다. `v0.15.0`에서 처음 들어갔고 `v0.23.0`에서 제로 카피 비디오 캡처와 QUIC 전송 파이프라인을 갖췄습니다. Mac에서 명시적으로 고른 `SwiftalHostView` Metal 표면 하나만 내보내기 때문에 다른 창, 메뉴, 위에 겹친 네이티브 텍스트 입력 필드는 Mac 밖으로 나가지 않습니다. Screen Recording 권한을 쓰지 않고, Design Studio의 페어링 Hub 경로에서는 iOS `NEPacketTunnelProvider` VPN 확장도 설치하지 않습니다. 배포용 `CydeckMenu` 바이너리에는 `SwiftalPreview`를 링크하지 않고, 개발 확인 전용 `CydeckPreview`만 게시자로 분리해 둡니다.
 
 `v0.23.0` 캡처 경로는 생산자 쪽에서 CPU 픽셀 복사를 없애고, 정지 화면의 선명도는 무손실 LZFSE 프레임으로 보완합니다.
 
-| 캡처 경로 | 백킹 저장소와 전송 방식 | 생산자 CPU 복사 | 최대 FPS | 인코딩 |
+| 캡처 경로 | 캡처 버퍼 구성 | 생산자 CPU 복사 | 최대 FPS | 인코딩 |
 | --- | --- | --- | --- | --- |
 | `PreviewSurfaceTap` (`v0.23.0`) | `IOSurface` 기반 `32BGRA` `CVPixelBuffer` (`CVPixelBufferPool`, 최소 6개, `inFlightLimit = 2`) | 0회 | 60 fps | `VideoToolbox` HEVC (8/14/22 Mbps) + 150 ms 무손실 LZFSE (최대 4 MiB) |
 | `PreviewFrameTap` (`.tcpLossless`) | 공유 `MTLBuffer` blit + CPU 행 패딩 제거 | 프레임마다 CPU 복사 | 15 fps | 무손실 LZFSE `CGImage` (최대 4 MiB) |
 
-`PreviewSurfaceTap`은 Liquid Glass, CRT, 3D, 파티클을 모두 거친 최종 Metal 패스를 `IOSurface` 기반 `32BGRA` `CVPixelBuffer`에 바로 렌더링합니다. 이어서 `LiveVideoSenderPipeline`이 하드웨어 `VideoToolbox` HEVC(`RealTime = true`, B-frame 미사용, `MaxFrameDelayCount = 1`, `MaxKeyFrameInterval = 120`, 해상도 구간별 고정 Bitrate 8/14/22 Mbps)로 인코딩합니다. `maxInFlight = 2` 슬롯이 차면 인코딩 전에 초과 프레임을 버려 GOP 참조 사슬을 깨뜨리지 않습니다. 손실 압축은 화면이 멈춘 뒤 작은 UI 글자와 얇은 테두리를 뭉갤 수 있습니다. 그래서 움직임이 150 ms 동안 멈추면 무손실 LZFSE 정착 프레임(최대 4 MiB) 한 장을 보냅니다. 이 프레임에는 단조 증가하는 `generation` 번호를 붙여 오래된 정착 프레임이 더 최신 비디오를 덮어쓰지 못하게 합니다. iPhone에서는 `VTDecompressionSession`이 디코딩 결과를 `IOSurface`에 바로 쓰고 `CALayer.contents`에 연결합니다.
+`PreviewSurfaceTap`은 Liquid Glass, CRT, 3D, 파티클을 모두 거친 최종 Metal 패스를 `IOSurface` 기반 `32BGRA` `CVPixelBuffer`에 바로 렌더링합니다. 이어서 `LiveVideoSenderPipeline`이 하드웨어 `VideoToolbox` HEVC(`RealTime = true`, B-frame 미사용, `MaxFrameDelayCount = 1`, `MaxKeyFrameInterval = 120`, 해상도 구간별 고정 비트레이트 8/14/22 Mbps)로 인코딩합니다. `maxInFlight = 2` 슬롯이 차면 인코딩 전에 초과 프레임을 버려 GOP 참조 체인을 깨뜨리지 않습니다. 손실 압축은 화면이 멈춘 뒤 작은 UI 글자와 얇은 테두리를 뭉갤 수 있습니다. 그래서 움직임이 150 ms 동안 멈추면 무손실 LZFSE settle 프레임(움직임이 멈춘 뒤 보내는 정지 보정 프레임, 최대 4 MiB) 한 장을 보냅니다. 이 프레임에는 단조 증가하는 `generation` 번호를 붙여 오래된 settle 프레임이 더 최신 비디오를 덮어쓰지 못하게 합니다. iPhone에서는 `VTDecompressionSession`이 디코딩 결과를 `IOSurface`에 바로 쓰고 `CALayer.contents`에 연결합니다.
 
-독립 실행 `SwiftalPreview`의 기본 모드는 `.automatic`입니다. 같은 포트에 QUIC(`NWProtocolQUIC`, ALPN `swiftal-live-q1`, TLS 1.3, `.perGOP` 단방향 스트림으로 새 키프레임이 오래된 GOP 스트림을 즉시 취소하고 `AUX1` 스트림으로 정착 프레임 전송)과 TCP(`ChaCha20-Poly1305` HKDF 방향별 키, `{"cap":"hevc1"}` 업그레이드)를 함께 엽니다. Design Studio에서는 QR 코드로 포트 `4747`에서 페어링한 뒤 포트 `4748`의 페어링 Hub API·SSE·라이브 프리뷰 터널을 씁니다. iPhone에서 대상을 고르면 `POST /v1/hub/live-preview/start`가 `CydeckPreview` 같은 게시자의 `.json` 파일을 `.request`로 원자적으로 바꿔 점유하고, 120초 TTL의 일회용 32바이트(64자리 hex) peer 고정 `tunnelToken`을 발급한 뒤 `POST /v1/hub/live-preview/tunnel`로 연결합니다. 다만 `.inProcess` `Swiftail`은 원시 UDP QUIC이 아니라 TCP `ByteStreamConnection` 스트림만 노출하므로, 페어링 Hub `4748`은 iOS VPN 확장 없이 `PreviewLiveSession(transport: .tcpVideo)`로 `.tcpVideo`를 씁니다. 포트 `4749`는 RemoteSudo가 승인하는 원격 페어링과 복구 경로이고, 포트 `4751`→`127.0.0.1:54751`은 임시 Cydeck 라이브 뷰 중계입니다(이 경로의 iOS 독립 클라이언트 `LiveRelayClient`는 OS `NWConnection`을 쓰므로 기기에 tailnet 라우팅이 필요합니다). 버전 출처도 구분해야 합니다. `Swiftal` `v0.23.0`은 태그가 붙은 릴리스이지만, Design Studio의 페어링 `HubLivePreview`와 `.tcpVideo` 업그레이드는 태그 `v0.3.0`(빌드 18) 위의 로컬 `design-workbench` 작업 트리(빌드 21)에 아직 미커밋 상태로 있습니다.
+독립 실행 `SwiftalPreview`의 기본 모드는 `.automatic`입니다. 같은 포트에 QUIC(`NWProtocolQUIC`, ALPN `swiftal-live-q1`, TLS 1.3, `.perGOP` 단방향 스트림으로 새 키프레임이 오래된 GOP 스트림을 즉시 취소하고 `AUX1` 스트림으로 settle 프레임 전송)과 TCP(`ChaCha20-Poly1305` HKDF 방향별 키, `{"cap":"hevc1"}` 업그레이드)를 함께 엽니다. Design Studio에서는 QR 코드로 포트 `4747`에서 페어링한 뒤 포트 `4748`의 페어링 Hub API·SSE·라이브 프리뷰 터널을 씁니다. iPhone에서 대상을 고르면 `POST /v1/hub/live-preview/start`가 `CydeckPreview` 같은 게시자의 `.json` 파일을 `.request`로 원자적으로 바꿔 점유하고, 120초 TTL의 일회용 32바이트(64자리 hex) peer 고정 `tunnelToken`을 발급한 뒤 `POST /v1/hub/live-preview/tunnel`로 연결합니다. 다만 `.inProcess` `Swiftail`은 raw UDP QUIC이 아니라 TCP `ByteStreamConnection` 스트림만 노출하므로, 페어링 Hub `4748`은 iOS VPN 확장 없이 `PreviewLiveSession(transport: .tcpVideo)`로 `.tcpVideo`를 씁니다. 포트 `4749`는 RemoteSudo가 승인하는 원격 페어링과 복구 경로이고, 포트 `4751`→`127.0.0.1:54751`은 임시 Cydeck 라이브 뷰 중계입니다(이 경로의 iOS 독립 클라이언트 `LiveRelayClient`는 OS `NWConnection`을 쓰므로 기기에 tailnet 라우팅이 필요합니다). 버전 출처도 구분해야 합니다. `Swiftal` `v0.23.0`은 태그가 붙은 릴리스이지만, Design Studio의 페어링 `HubLivePreview`와 `.tcpVideo` 업그레이드는 태그 `v0.3.0`(빌드 18) 위의 로컬 `design-workbench` 작업 트리(빌드 21)에 아직 미커밋 상태로 있습니다.
 
-입력 왕복은 프로세스 안에서만 끝납니다. iPhone의 `LiveTouch`는 비율을 유지한 레터박스 사각형 안의 터치만 정규화 좌표 `[0, 1]` × `[0, 1]`로 바꾸고, 탭(8 pt 미만, 0.4초 미만), 스크롤(0.4초 전 8 pt 이상 이동), 드래그(0.4초 이상 유지 뒤 8 pt 이상 이동)를 구분해 JSON `LiveEvent` 6종(`down`, `drag`, `up`, `hover`, `leave`, `scroll`, 레코드 최대 4,096 B, 큐 최대 256건)으로 보냅니다. Mac에서는 `LiveInput.apply(_:to:)`가 `SwiftalMetalView`와 `SwiftalEngine`의 핸들러(`setGlassPointer`, `handleTap`, `handlePointer`, `handleHover`, `handleScroll`)를 직접 호출합니다. `CGEvent`를 전혀 만들지 않기 때문에 Mac의 실제 마우스 커서나 다른 창의 포커스를 빼앗지 않습니다.
+터치·포인터 입력도 프로세스 안에서만 처리됩니다. iPhone의 `LiveTouch`는 비율을 유지한 레터박스 사각형 안의 터치만 정규화 좌표 `[0, 1]` × `[0, 1]`로 바꾸고, 탭(8 pt 미만, 0.4초 미만), 스크롤(0.4초 전 8 pt 이상 이동), 드래그(0.4초 이상 유지 뒤 8 pt 이상 이동)를 구분해 JSON `LiveEvent` 형식(전체 6종 `down`, `drag`, `up`, `hover`, `leave`, `scroll` 중 `hover`는 macOS 뷰어 전용이라 iPhone은 제외, 레코드 최대 4,096 B, 큐 최대 256건)으로 보냅니다. Mac에서는 `LiveInput.apply(_:to:)`가 `SwiftalMetalView`와 `SwiftalEngine`의 핸들러(`setGlassPointer`, `handleTap`, `handlePointer`, `handleHover`, `handleScroll`)를 직접 호출합니다. `CGEvent`를 전혀 만들지 않기 때문에 Mac의 실제 마우스 커서나 다른 창의 포커스를 빼앗지 않습니다.
 
 ## 에이전트 조작 계층은 Mac 앱, Apple 기기, 브라우저를 도구 3개로 나눕니다
 
@@ -122,7 +122,7 @@ Mac Pilot은 외부 텔레메트리를 보내지 않습니다. `v3.0.0`에서 Op
 
 새 빌드 알림은 APNs 인라인 동작으로 받습니다. README는 이 동작을 실제 iPhone에서 확인했다고 적고 있습니다. `RemoteDebugFeedback`은 진단 정보를 암호화한 `.afdiag` 파일로 Mac에 전달합니다. iPhone의 **검토** 탭은 에이전트가 올린 초안에서 사람이 고른 체크리스트와 선택지를 Mac 에이전트에게 돌려보냅니다. 회신은 Mac 루프백 주소로만 가는 Webhook으로 전달하고, 사람 대신 결정하는 도구는 에이전트에게 주지 않습니다.
 
-[Cydeck](https://github.com/oozoofrog/cydeck)(`v1.16.0`, MIT, 이전 이름 AIStats, 저장소 `aistats`)은 Swiftal `v0.23.0`의 순수 Metal로 그리는 하드웨어 모니터입니다. `INTERNAL` 단면 화면, TCC 권한 요청이 없는 외부 장치 칸 6개(`IMPLANTS`), `SCAN`·`TRACE`·`ORPHAN` 화면이 있습니다. 고아 프로세스 종료는 UI에서 사람이 확인해야 실행됩니다. `cydeck mcp`는 로컬 MCP 도구 14개를 제공합니다. 응답 하나는 최대 4 KiB이고, `since` 커서를 넘기면 바뀐 값만 돌려주므로 에이전트가 같은 상태를 반복해서 읽어도 토큰 사용량이 덜 늘어납니다. 상용 `CydeckMenu`는 `SwiftalPreview`를 링크하지 않고 `aistats`도 Swiftail에 직접 의존하지 않으며, 개발용 화면 중계(`--cydeck-relay`, 포트 `4751`)는 Design Studio의 Swiftail 리스너와 RemoteSudo를 거쳐 iPhone으로 전달합니다.
+[Cydeck](https://github.com/oozoofrog/cydeck)(`v1.16.0`, MIT, 이전 이름 AIStats, 저장소 `aistats`)은 Swiftal `v0.23.0`의 순수 Metal로 그리는 하드웨어 모니터입니다. `INTERNAL` 단면 화면, TCC 권한 요청이 없는 외부 장치 칸 6개(`IMPLANTS`), `SCAN`·`TRACE`·`ORPHAN` 화면이 있습니다. 고아 프로세스 종료는 UI에서 사람이 확인해야 실행됩니다. `cydeck mcp`는 로컬 MCP 도구 14개를 제공합니다. 응답 하나는 최대 4 KiB이고, `since` 커서를 넘기면 바뀐 값만 돌려주므로 에이전트가 같은 상태를 반복해서 읽어도 토큰 사용량이 덜 늘어납니다. 배포용 `CydeckMenu`는 `SwiftalPreview`를 링크하지 않고 `aistats`도 Swiftail에 직접 의존하지 않으며, 개발용 화면 중계(`--cydeck-relay`, 포트 `4751`)는 Design Studio의 Swiftail 리스너와 RemoteSudo를 거쳐 iPhone으로 전달합니다.
 
 Stats `v3.1.4`와 비교한 결과는 [이전 글](/blog/aistats-to-cydeck-stats-benchmark/)에 있습니다. 이름을 바꾸기 전 Swiftal `0.6.0` 기반 버전과 Stats를 각각 15초씩 단독 실행해 재 보니, 메뉴 바만 켠 Cydeck은 CPU 0.73%와 Physical Footprint 46 MB, Stats는 CPU 4.21%와 Physical Footprint 74 MB였습니다. `v1.0.0` 이후 버전으로는 이 비교를 다시 하지 않았습니다.
 
@@ -138,28 +138,28 @@ Mac이 잠기면 캐시한 키를 지웁니다(Zero-Key-When-Locked). 잠긴 상
 
 [Swiftail](https://github.com/oozoofrog/Swiftail)(`0.1.4`, BSD-3-Clause)은 Swift 6 strict concurrency로 작성했고 서드파티 패키지와 C 코드를 쓰지 않습니다. Noise ts2021, WireGuard, DERP, STUN/disco, `SwiftailNetstack`, `utun`, MagicDNS, ACME DNS-01, Tailnet Lock을 모두 Swift로 구현했습니다. RemoteDebug, RemoteSudo `v0.7.0`, Design Studio `v0.3.0`이 이 라이브러리를 내장해 같은 암호화 메시 전송을 씁니다. Go `tsnet`에서 Swiftail로 옮긴 결정과 그 뒤의 측정은 [33일 연대기](/blog/remote-mac-ai-trust-and-swiftail/)에 있습니다.
 
-여기서 DERP 릴레이 처리는 단순한 예비 기능이 아닙니다. Design Studio가 Mac과 iPhone에 Swiftail을 `.inProcess`로 내장하면 iOS `NEPacketTunnelProvider` VPN 확장이 필요 없어지고, iOS에서 VPN 하나만 동시에 켤 수 있는 제약을 피할 수 있습니다. 반면 RemoteDebug는 Safari와 `itms-services`가 포트 `443`으로 가도록 OS 수준 라우팅이 필요할 때 `.utun`을 씁니다. `.inProcess` 모드에는 OS 레벨 Tailscale 데몬이 없으므로 앱 안의 `TailnetNode`가 통신사 CGNAT, 대칭형 NAT, UDP를 막는 카페·회사 방화벽, IPv6 전용 + CLAT 셀룰러(`pdp_ip0`), Wi-Fi와 셀룰러 전환을 직접 견뎌야 합니다.
+여기서 DERP 릴레이 처리는 단순한 예비 기능이 아닙니다. Design Studio가 Mac과 iPhone에 Swiftail을 `.inProcess`로 내장하면 iOS `NEPacketTunnelProvider` VPN 확장이 필요 없어지고, iOS에서 VPN 하나만 동시에 켤 수 있는 제약을 피할 수 있습니다. 반면 RemoteDebug는 iOS에서 Safari와 `itms-services`가 포트 `443`으로 가도록 OS 수준 라우팅이 필요할 때 `.utun`을 씁니다. `.inProcess` 모드에는 OS 수준 Tailscale 데몬이 없으므로 앱 안의 `TailnetNode`가 통신사 CGNAT, 대칭형 NAT, UDP를 막는 카페·회사 방화벽, IPv6 전용 + CLAT 셀룰러(`pdp_ip0`), Wi-Fi와 셀룰러 전환을 직접 견뎌야 합니다.
 
-연결 생명주기는 초기 전송부터 DERP를 먼저 쓰는 구조입니다. 콜드 스타트 직후에는 아웃바운드 TLS 포트 `443`(`GET /derp HTTP/1.1`, `Upgrade: DERP`)로 데이터를 바로 보내고, 동시에 STUN(`3478`)과 disco(`Ping`, `Pong`, `CallMeMaybe`)로 직접 UDP 경로를 탐색합니다. 실제 tailnet 100 MiB 전송 로그에도 `"relayed for the first 3 seconds and then direct"`라고 남아 있습니다. UDP `Pong`이 후보 경로를 검증하면 `PeerPathState`가 `bestAddr`를 승격하고 `trustDuration = 6.5 s`, `heartbeatInterval = 3 s`를 잡아 UDP 전용으로 전환합니다. 6.5초가 지나 신뢰가 만료되면 `planSend`가 UDP와 `homeDERP` 양쪽으로 이중 전송하며 다시 탐색하고, `pingTimeout = 5 s` 동안 응답이 없으면 `bestAddr`를 비우고 DERP 전용으로 돌아갑니다. Wi-Fi와 셀룰러가 바뀌거나 비행기 모드를 끄면 호스트 앱이 `setDefaultInterface(_:)`를 호출합니다. 그러면 `DefaultLink`가 기본 인터페이스의 주소 변화를 확인해 오래된 DERP 연결을 닫고, 새 물리 인터페이스에서 `homeRegion`을 다시 열고, UDP를 재바인딩하며, 직접 경로 신뢰를 초기화한 뒤 지연(backoff) 없이 control 연결을 다시 맺습니다.
+연결 생명주기는 초기 전송부터 DERP를 먼저 쓰는 구조입니다. 콜드 스타트 직후에는 아웃바운드 TLS 포트 `443`(`GET /derp HTTP/1.1`, `Upgrade: DERP`)로 데이터를 바로 보내고, 동시에 STUN(`3478`)과 disco(`Ping`, `Pong`, `CallMeMaybe`)로 직접 UDP 경로를 탐색합니다. 실제 tailnet 100 MiB 전송 로그에도 `"relayed for the first 3 seconds and then direct"`라고 남아 있습니다. UDP `Pong`이 후보 경로를 검증하면 `PeerPathState`가 `bestAddr`를 승격하고 `trustDuration = 6.5 s`, `heartbeatInterval = 3 s`를 잡아 UDP 전용으로 전환합니다. 6.5초가 지나 신뢰가 만료되면 `planSend`가 UDP와 `homeDERP` 양쪽으로 이중 전송하며 다시 탐색하고, 보낸 ping이 `pingTimeout = 5 s` 안에 응답을 못 받으면 `bestAddr`를 비우고 DERP 전용으로 돌아갑니다. Wi-Fi와 셀룰러가 바뀌거나 비행기 모드를 끄면 호스트 앱이 `setDefaultInterface(_:)`를 호출합니다. 그러면 `DefaultLink`가 기본 인터페이스의 주소 변화를 확인해 오래된 DERP 연결을 닫고, 새 물리 인터페이스에서 `homeRegion`을 다시 열고, UDP를 재바인딩하며, 직접 경로 신뢰를 초기화한 뒤 백오프(backoff) 없이 control 연결을 다시 맺습니다.
 
 이 경로는 실제 iPhone 14 Pro 셀룰러 환경에서 검증했습니다. 초기의 단일 IPv4 DERP 다이얼은 `supportsIPv4=false`, `supportsIPv6=true`, `192.0.0.x` CLAT 환경에서 66초 동안 HTTPS 프로브 18/18건이 모두 실패했습니다. IPv4와 IPv6를 동시에 다이얼하도록 고친 뒤에는 같은 초에 DERP 리전 7에 연결됐고, HTTPS 프로브가 약 4초 만에 복구됐습니다(릴레이 첫 성공 0.26초, 76초 동안 연속 59/59건 성공). CLAT 위 직접 UDP 연결은 5초 뒤에 붙었습니다. Wi-Fi에서 셀룰러로, 셀룰러에서 Wi-Fi로 바뀔 때는 약 4초, 비행기 모드 해제 뒤 `en0` 복귀는 약 2초 만에 회복됐습니다.
 
-DERP 릴레이를 거쳐도 종단간 암호화(E2EE)는 모듈 의존성 수준에서 강제됩니다. `SwiftailDERP`는 `SwiftailWireGuard`와 `SwiftailEngine`을 아예 import하지 않습니다. `Magicsock`이 불투명한 암호문을 `DERPConnection.send`(`443` TLS 위 `[0x04] || len || 32B peer NodePublicKey || ciphertext`)에 넘기기 전에, `WireGuardDevice`가 모든 IP 패킷을 `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s`(`CryptoKit.ChaChaPoly.seal`)로 봉인합니다. 따라서 DERP 릴레이 서버는 노드 공개 키, 프레임 길이, 패킷 타이밍만 볼 수 있고 평문 IP 헤더, 포트, Payload는 보지 못합니다.
+DERP 릴레이를 거쳐도 종단 간 암호화(E2EE)는 모듈 의존성 수준에서 강제됩니다. `SwiftailDERP`는 `SwiftailWireGuard`와 `SwiftailEngine`을 아예 import하지 않습니다. `Magicsock`이 암호문을 `DERPConnection.send`(`443` TLS 위 `[0x04] || len || 32B peer NodePublicKey || ciphertext`)에 넘기기 전에, `WireGuardDevice`가 모든 IP 패킷을 `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s`(`CryptoKit.ChaChaPoly.seal`)로 봉인합니다. 따라서 DERP 릴레이 서버는 노드 공개 키, 프레임 길이, 패킷 타이밍만 볼 수 있고 평문 IP 헤더, 포트, 페이로드는 보지 못합니다.
 
 ### Swiftail 0.1.4의 DERP 아웃박스 배칭은 루프백 처리량을 2.75배 높였습니다
 
-Swiftail `0.1.4`는 리전별 DERP 쓰기를 `DERPOutbox` Batch(최대 32 datagram 또는 64 KiB TLS 쓰기)로 묶습니다. 연결이 유지되는 동안에는 폭주 구간에서 오래된 패킷을 버리지 않고 Backpressure를 걸어 대기합니다. 연결이 닫히면 용량 대기를 5초 Timeout까지 붙들지 않고 즉시 취소하며, 수신 이벤트도 한 번의 패스에서 모아 비웁니다.
+Swiftail `0.1.4`는 리전별 DERP 쓰기를 `DERPOutbox` 배치(batch)로 묶으며 최대 32 datagram 또는 64 KiB TLS 쓰기로 제한합니다. 연결이 유지되는 동안에는 폭주 구간에서 오래된 패킷을 버리지 않고 백프레셔(backpressure)를 걸어 대기합니다. 연결이 닫히면 용량 대기를 5초 타임아웃까지 붙들지 않고 즉시 취소하며, 수신 이벤트도 한 번의 패스에서 모아 비웁니다.
 
-로컬 루프백 Go `tailnet` 하네스(12코어 Apple Silicon Mac, `SWIFTAIL_RUN_BENCHMARKS=1`, `swift test -c release`, `bytes+sha256-ok` 검증을 통과한 100 MiB Payload, 교차 실행 5회 중앙값, `swift-to-go`, `setNeverDirectUDP(enabled: true)`로 DERP 전용 고정)에서 잰 결과는 아래와 같습니다.
+로컬 루프백 Go `tailnet` 하네스(12코어 Apple Silicon Mac, `SWIFTAIL_RUN_BENCHMARKS=1`, `swift test -c release`, `bytes+sha256-ok` 검증을 통과한 100 MiB 페이로드, 교차 실행 5회 중앙값, `swift-to-go`, `setNeverDirectUDP(enabled: true)`로 DERP 전용 고정)에서 잰 결과는 아래와 같습니다.
 
-| 단계 (DERP 전용 100 MiB) | Throughput | 소요 시간 | CPU 시간 |
+| 단계 (DERP 전용 100 MiB) | 처리량 | 소요 시간 | CPU 시간 |
 | --- | ---: | ---: | --- |
 | 기준선 (`S2(b)` off) | 38.01 MiB/s | 2.631 s | Swift CPU 6.86 s |
 | `BinaryCoding` + `S2(b)` SACK + RFC 3042 | 44.49 MiB/s | - | - |
 | `0.1.4` DERP 배칭 | 104.50 MiB/s | 0.957 s (0.947~0.961 s) | Swift CPU 1.99 s |
 | 같은 실행 `go-to-go` 대조군 | 107.52 MiB/s | 0.930 s | Go CPU 6.94 s (Go 하네스 전체 프로세스) |
 
-Throughput은 2.75배 높아졌고 Swift CPU 시간은 3.45배 줄어, 같은 실행의 `go-to-go` 대조군(107.52 MiB/s, 0.930 s)에 근접했습니다. 다만 Go CPU 6.94 s는 Go 피어 2개와 로컬 DERP 서버가 모두 든 Go 하네스 전체 프로세스 기준이므로, 단일 피어인 Swift CPU 1.99 s와 1대1로 비교하면 안 됩니다. 또한 RemoteDebug와 Design Studio는 현재 Swiftail `0.1.3`에 고정되어 있으므로, `0.1.4` DERP 배칭은 Swiftail 라이브러리 자체에는 들어 있지만 두 앱에는 아직 포함되지 않았습니다.
+처리량은 2.75배 높아졌고 Swift CPU 시간은 3.45배 줄어, 같은 실행의 `go-to-go` 대조군(107.52 MiB/s, 0.930 s)에 근접했습니다. 다만 Go CPU 6.94 s는 Go 피어 2개와 로컬 DERP 서버가 모두 든 Go 하네스 전체 프로세스 기준이므로, 단일 피어인 Swift CPU 1.99 s와 1대1로 비교하면 안 됩니다. RemoteDebug와 Design Studio는 현재 Swiftail `0.1.3`에 고정되어 있으므로, `0.1.4` DERP 배칭은 Swiftail 라이브러리 자체에는 들어 있지만 두 앱에는 아직 포함되지 않았습니다.
 
 | 포트·이름 | 전송 방식 | 관련 도구 | 용도 |
 | --- | --- | --- | --- |
@@ -179,10 +179,10 @@ Throughput은 2.75배 높아졌고 Swift CPU 시간은 3.45배 줄어, 같은 �
 
 - BrowserHub는 아직 `1.0.0` 전이고 `docs/agent-browser-plan` 브랜치에서 기능을 옮기는 중입니다. README는 `1.0.0`이 나올 때까지 `mac-cu`의 `browser` 도구를 쓰라고 안내합니다.
 - `SwiftalPreview`는 단일 `SwiftalHostView` Metal 표면만 공유합니다. 일반 AppKit/SwiftUI 앱, 데스크톱 픽셀, 메뉴, 위에 겹친 네이티브 텍스트 입력 필드는 보이지 않습니다. 입력도 단일 포인터만 지원해 멀티터치·핀치, 우클릭, 키보드/IME, 원격 뷰포트·DPR 크기 변경은 지원하지 않으며 비율이 다르면 레터박스로 표시합니다.
-- iOS `SwiftalPreview`는 포그라운드 전용입니다. 백그라운드로 내려가면 `PreviewLiveSession`이 끝나고, `IOSPairedHubClient`는 15초 유예 뒤 `.inProcess` Swiftail을 정지합니다. 세션은 단일 뷰어 기준 최대 15분이고, HEVC Bitrate는 혼잡 기반 ABR 없이 8/14/22 Mbps 고정 구간입니다. Design Studio의 `HubLivePreview`와 `.tcpVideo` 업그레이드는 태그 `v0.3.0`(빌드 18) 위의 로컬 `design-workbench` 작업 트리(빌드 21)에 있으며, 페어링 Hub `4748`은 QUIC의 GOP별 스트림 격리가 없는 TCP 스트림으로 동작합니다. 임시 Cydeck 중계 `4751`은 iOS에서 기기 tailnet 라우팅이 필요합니다.
+- iOS `SwiftalPreview`는 포그라운드 전용입니다. 백그라운드로 내려가면 `PreviewLiveSession`이 끝나고, `IOSPairedHubClient`는 15초 유예 뒤 `.inProcess` Swiftail을 정지합니다. 세션은 단일 뷰어 기준 최대 15분이고, HEVC 비트레이트는 혼잡 기반 ABR 없이 8/14/22 Mbps 고정 구간입니다. Design Studio의 `HubLivePreview`와 `.tcpVideo` 업그레이드는 태그 `v0.3.0`(빌드 18) 위의 로컬 `design-workbench` 작업 트리(빌드 21)에 있으며, 페어링 Hub `4748`은 QUIC의 GOP별 스트림 격리가 없는 TCP 스트림으로 동작합니다. 임시 Cydeck 중계 `4751`은 iOS에서 기기 tailnet 라우팅이 필요합니다.
 - `SwiftalBench --preview`와 `--video` 루프백 수치, 실제 Wi-Fi·Tailscale 직접 UDP·셀룰러 DERP 환경의 FPS, iPhone 터치-투-포톤 지연 시간, iPhone 배터리·메모리 사용량은 측정하지 않았습니다.
-- Swiftail `0.1.4`는 1.0 이전 버전이고 비공식 Tailscale control Protocol을 구현하며, 독립적인 사람 보안 전문가의 감사를 받지 않았습니다(2026년 11월 17일에 AI 보조 리뷰를 마쳤을 뿐입니다). RemoteDebug와 Design Studio는 현재 `0.1.3`을 고정하고 있어 `0.1.4` DERP 배칭을 아직 쓰지 않습니다.
-- Swiftail의 외부 UDP/STUN은 IPv4 전용이므로 CLAT 없는 순수 IPv6 전용 셀룰러에서는 IPv6 TCP `443` DERP에 머무릅니다. UDP/STUN이 막혀 있을 때 HTTPS 지연 프로브는 하지 않고, 호스트 앱이 `setDefaultInterface(_:)`를 직접 호출해야 합니다. 상용 WAN Tailscale DERP Throughput, `go-to-swift`와 양방향 DERP 전용 100 MiB 전송, `0.1.4` 이후 실기기 셀룰러 재측정은 아직 하지 않았습니다.
+- Swiftail `0.1.4`는 1.0 이전 버전이고 비공식 Tailscale control 프로토콜을 구현하며, 독립적인 사람 보안 전문가의 감사를 받지 않았습니다(2026년 11월 17일에 AI 보조 리뷰를 마쳤을 뿐입니다). RemoteDebug와 Design Studio는 현재 `0.1.3`을 고정하고 있어 `0.1.4` DERP 배칭을 아직 쓰지 않습니다.
+- Swiftail의 외부 UDP/STUN은 IPv4 전용이므로 CLAT 없는 순수 IPv6 전용 셀룰러에서는 IPv6 TCP `443` DERP에 머무릅니다. UDP/STUN이 막혀 있을 때 HTTPS 지연 프로브는 하지 않고, 호스트 앱이 `setDefaultInterface(_:)`를 직접 호출해야 합니다. 실제 WAN Tailscale DERP 처리량, `go-to-swift`와 양방향 DERP 전용 100 MiB 전송, `0.1.4` 이후 실기기 셀룰러 재측정은 아직 하지 않았습니다.
 - Cydeck과 Stats `v3.1.4`의 비교(0.73%·46 MB 대 4.21%·74 MB)는 이름을 바꾸기 전 Swiftal `0.6.0` 기반 버전을 15초씩 단독 실행해 잰 값입니다. `v1.16.0`을 포함한 `v1.0.0` 이후 버전은 Stats와 다시 비교하지 않았습니다.
 - Swiftal의 셀 10,000개 벤치마크(메인 스레드 0.022 ms)는 Apple M4 Pro, macOS 27.2.1에서 `-c release`로 잰 README의 단일 장비 결과입니다. 다른 앱과 다른 하드웨어에서 같은 프레임 시간을 보장하지 않습니다.
 - RemoteDebug README는 자동 VPN 켜기·끄기, 같은 네트워크 직접 연결의 일부 항목, 두 iOS 앱(`RemoteDebugPhone`·`RemoteDebugVPN`) 사이의 VPN 전환을 실제 iPhone에서 아직 확인하지 않은 항목으로 표시합니다. APNs 인라인 동작은 실제 iPhone에서 확인했습니다.

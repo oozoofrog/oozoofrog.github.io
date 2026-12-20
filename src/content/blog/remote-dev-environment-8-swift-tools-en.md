@@ -57,7 +57,7 @@ These are not the same 5 layers as in [Mac mini 한 대를 다섯 층으로 나�
 | L3 Build, OTA install, review | RemoteDebug | `v0.2.0-87` | OTA installs of Debug builds, Review tab | 19 MCP tools, `rd` |
 | L4 Hardware telemetry | Cydeck | `v1.16.0` | Hardware monitor, Metal HUD | 14 MCP tools |
 | L5 Trust, secrets, remote approval | RemoteSudo | `v0.7.0` | Secret brokering, remote approval, remote screen | 15 MCP tools |
-| Shared transport | Swiftail | `0.1.4` | Pure Swift tailnet node | Embedded in L1, L3, L5 tools |
+| Shared transport | Swiftail | `0.1.4` | Pure Swift tailnet node | Embedded in L1 & L3 (pinned to 0.1.3) and L5 tools |
 
 The two names are close, so first the distinction. **Swiftal** is a macOS UI kit: you declare views in a SwiftUI-style DSL and it draws them with Metal. **Swiftail** is a networking library that implements a Tailscale tailnet node in pure Swift. In this post, Swiftal is about drawing screens, and Swiftail is about encrypted transport between devices.
 
@@ -83,7 +83,7 @@ Checking and operating a live Mac Metal UI away from the desk over VNC wastes ba
 
 The `v0.23.0` capture path eliminates CPU pixel copies on the producer side and pairs hardware video encoding with a lossless LZFSE settle frame.
 
-| Capture path | Backing store and transport | Producer CPU copy | Max FPS | Encoding |
+| Capture path | Backing store and buffer setup | Producer CPU copy | Max FPS | Encoding |
 | --- | --- | --- | --- | --- |
 | `PreviewSurfaceTap` (`v0.23.0`) | `IOSurface`-backed `32BGRA` `CVPixelBuffer` (`CVPixelBufferPool`, min 6, `inFlightLimit = 2`) | 0 | 60 fps | `VideoToolbox` HEVC (8/14/22 Mbps) + 150 ms lossless LZFSE (max 4 MiB) |
 | `PreviewFrameTap` (`.tcpLossless`) | Shared `MTLBuffer` blit + CPU row-depadding | CPU copy per frame | 15 fps | Lossless LZFSE `CGImage` (max 4 MiB) |
@@ -92,7 +92,7 @@ The `v0.23.0` capture path eliminates CPU pixel copies on the producer side and 
 
 Standalone `SwiftalPreview` defaults to `.automatic`: it binds both QUIC (`NWProtocolQUIC`, ALPN `swiftal-live-q1`, TLS 1.3, `.perGOP` unidirectional streams so a new keyframe immediately cancels stale GOP streams, plus `AUX1` settle streams) and TCP (`ChaCha20-Poly1305` with HKDF directional keys and `{"cap":"hevc1"}` upgrade). Inside Design Studio, port `4747` handles one-time QR pairing and port `4748` runs the paired Hub API, SSE feed, and live-preview tunnel. Tapping a target calls `POST /v1/hub/live-preview/start`, which atomically renames a publisher's `.json` metadata file (such as `CydeckPreview`) to `.request`, mints a single-use 32-byte (64-hex) peer-bound `tunnelToken` with a 120 s TTL, and connects over `POST /v1/hub/live-preview/tunnel`. Because `.inProcess` `Swiftail` exposes TCP `ByteStreamConnection` streams rather than raw UDP QUIC, paired Hub `4748` runs `PreviewLiveSession(transport: .tcpVideo)` over `.tcpVideo` with no iOS VPN extension. Port `4749` handles RemoteSudo-gated remote pairing and recovery, while port `4751`→`127.0.0.1:54751` carries the ad-hoc Cydeck live-view relay (its standalone iOS `LiveRelayClient` uses OS `NWConnection`, so it needs device-level tailnet routing). Regarding version provenance: `Swiftal` `v0.23.0` is tagged, whereas Design Studio's paired `HubLivePreview` and `.tcpVideo` upgrade sit uncommitted in the local `design-workbench` working tree (build 21) on top of tagged `v0.3.0` (build 18).
 
-Touch input stays strictly in-process. On the iPhone, `LiveTouch` maps touches inside the aspect-fit letterbox rectangle to normalized `[0, 1]` × `[0, 1]` coordinates (ignoring the bars) and classifies Tap (under 8 pt and 0.4 s), Scroll (8 pt or more before 0.4 s), and Drag (0.4 s hold before 8 pt) into 6 JSON `LiveEvent` kinds (`down`, `drag`, `up`, `hover`, `leave`, `scroll`; 4,096 B record cap, 256-event queue cap). On the Mac, `LiveInput.apply(_:to:)` calls `SwiftalMetalView` and `SwiftalEngine` callbacks directly (`setGlassPointer`, `handleTap`, `handlePointer`, `handleHover`, `handleScroll`). It creates zero `CGEvent` objects, so the Mac's physical mouse cursor and active window focus stay untouched.
+Touch input stays strictly in-process. On the iPhone, `LiveTouch` maps touches inside the aspect-fit letterbox rectangle to normalized `[0, 1]` × `[0, 1]` coordinates (ignoring the bars) and classifies Tap (under 8 pt and 0.4 s), Scroll (8 pt or more before 0.4 s), and Drag (0.4 s hold before 8 pt) into JSON `LiveEvent` records (out of 6 kinds `down`, `drag`, `up`, `hover`, `leave`, `scroll`, `hover` is macOS-viewer-only and not emitted by iPhone; 4,096 B record cap, 256-event queue cap). On the Mac, `LiveInput.apply(_:to:)` calls `SwiftalMetalView` and `SwiftalEngine` callbacks directly (`setGlassPointer`, `handleTap`, `handlePointer`, `handleHover`, `handleScroll`). It creates zero `CGEvent` objects, so the Mac's physical mouse cursor and active window focus stay untouched.
 
 ## The agent actuation layer splits Mac apps, Apple devices, and browsers into 3 tools
 
